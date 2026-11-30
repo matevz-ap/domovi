@@ -1393,5 +1393,10 @@
     "date": "2026-11-29",
     "freeSpots": 22,
     "activeApplications": 47547
+  },
+  {
+    "date": "2026-11-30",
+    "freeSpots": 22,
+    "activeApplications": 47526
   }
 ]
