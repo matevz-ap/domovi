@@ -23,10 +23,10 @@ const columns = [
   { key: "kind", label: "Vrsta", class: "hidden sm:table-cell", type: "text" },
   { key: "region", label: "Regija", class: "hidden lg:table-cell", type: "text" },
   { key: "capacity", label: "Postelje", class: "hidden text-right sm:table-cell", type: "num" },
-  { key: "free", label: "Prosto", class: "text-right", type: "num" },
+  { key: "free", label: "Prosto", class: "text-right pr-4 sm:pr-2", type: "num" },
   { key: "active", label: "Prošnje", class: "hidden text-right sm:table-cell", type: "num" },
   { key: "price", label: "Cena od", class: "hidden text-right md:table-cell", type: "num" },
-  { key: "pressure", label: "Prošnje na posteljo", class: "text-right pr-4 sm:pr-6 sm:w-[28%] sm:min-w-40", type: "num" },
+  { key: "pressure", label: "Prošnje na posteljo", class: "hidden text-right pr-4 sm:table-cell sm:pr-6 sm:w-[28%] sm:min-w-40", type: "num" },
 ];
 const types: FacilityType[] = ["J", "Z", "P"];
 ---
@@ -55,14 +55,16 @@ const types: FacilityType[] = ["J", "Z", "P"];
           <Input type="search" placeholder="Išči po imenu ali kraju …" class="data-[size=default]:pl-9" data-filter-q autocomplete="off" />
         </label>
         <div class="flex flex-wrap items-center gap-3">
-          <NativeSelect data-filter-region aria-label="Regija" class="min-w-44" size="default">
+          <div class="flex w-full gap-3 sm:w-auto">
+          <NativeSelect data-filter-region aria-label="Regija" class="min-w-0 flex-1 sm:min-w-44 sm:flex-none" size="default">
             <NativeSelectOption value="">Vse regije</NativeSelectOption>
             {regionsSorted.map((r) => <NativeSelectOption value={r.name}>{r.name}</NativeSelectOption>)}
           </NativeSelect>
-          <NativeSelect data-filter-chain aria-label="Izvajalec" class="min-w-40" size="default">
+          <NativeSelect data-filter-chain aria-label="Izvajalec" class="min-w-0 flex-1 sm:min-w-40 sm:flex-none" size="default">
             <NativeSelectOption value="">Vsi izvajalci</NativeSelectOption>
             {facilityChainOptions.map((o) => <NativeSelectOption value={o.value}>{o.label} ({o.count})</NativeSelectOption>)}
           </NativeSelect>
+          </div>
           <ToggleGroup variant="outline" defaultValue="all" data-filter-type aria-label="Vrsta zavoda">
             <ToggleGroupItem value="all" class="px-3 text-xs">Vsi</ToggleGroupItem>
             {
@@ -75,7 +77,7 @@ const types: FacilityType[] = ["J", "Z", "P"];
           </ToggleGroup>
           <ToggleGroup variant="outline" data-filter-free aria-label="Samo prosta mesta">
             <ToggleGroupItem value="free" class="gap-2 px-3 text-xs data-[state=on]:bg-free/15 data-[state=on]:text-free">
-              <span class="size-2 rounded-full bg-free"></span> S prostimi mesti
+              <span class="size-2 rounded-full bg-free"></span><span class="sm:hidden">Prosto</span><span class="hidden sm:inline">S prostimi mesti</span>
             </ToggleGroupItem>
           </ToggleGroup>
         </div>
@@ -123,13 +125,11 @@ const types: FacilityType[] = ["J", "Z", "P"];
                   class={free > 0 ? (f.type === "P" ? "bg-special/[0.06]" : "bg-free/[0.06]") : undefined}
                 >
                   <td class="whitespace-normal py-3 pl-4 sm:max-w-md sm:pl-6">
-                    <div class="flex items-start gap-2">
-                      <span class="type-tag sm:hidden" tabindex="0" data-tip={legend?.[f.type] ?? typeLabel[f.type]}>{f.type}</span>
-                      <div class="min-w-0">
-                        <a href={`/dom/${f.slug}/`} class="font-medium leading-snug underline-offset-2 hover:underline">{f.name}</a>
-                        <p class="text-xs text-muted-foreground lg:hidden"><abbr class="font-mono no-underline" title={f.region}>{regionCode(f.region)}</abbr></p>
-                      </div>
-                    </div>
+                    <a href={`/dom/${f.slug}/`} class="font-medium leading-snug underline-offset-2 hover:underline">{f.name}</a>
+                    <p class="mt-1 flex items-center gap-1.5 text-xs text-muted-foreground lg:hidden">
+                      <span class="type-tag mt-0 h-4 w-5 text-[10px] sm:hidden" tabindex="0" data-tip={legend?.[f.type] ?? typeLabel[f.type]}>{f.type}</span>
+                      <abbr class="font-mono no-underline" title={f.region}>{regionCode(f.region)}</abbr>
+                    </p>
                   </td>
                   <td class="hidden sm:table-cell">
                     <span class="inline-flex cursor-help items-center gap-2" tabindex="0" data-tip={legend?.[f.type] ?? typeLabel[f.type]}>
@@ -139,7 +139,7 @@ const types: FacilityType[] = ["J", "Z", "P"];
                   </td>
                   <td class="m hidden lg:table-cell">{f.region}</td>
                   <td class="r hidden sm:table-cell">{fmt(f.capacity)}</td>
-                  <td class="text-right">
+                  <td class="pr-4 text-right sm:pr-2">
                     {f.freeSpots === null ? (
                       <span class="text-muted-foreground">—</span>
                     ) : free > 0 && f.type === "P" ? (
@@ -168,7 +168,7 @@ const types: FacilityType[] = ["J", "Z", "P"];
                       <span class="text-muted-foreground">—</span>
                     )}
                   </td>
-                  <td class="pr-4 sm:pr-6">
+                  <td class="hidden pr-4 sm:table-cell sm:pr-6">
                     {f.pressure === null ? (
                       <span class="text-xs text-muted-foreground">ni podatka</span>
                     ) : (

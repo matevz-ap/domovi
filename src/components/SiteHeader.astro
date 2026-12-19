@@ -13,7 +13,7 @@ const links = [
     class="mx-auto flex h-14 max-w-7xl items-center gap-6 overflow-x-auto px-4 text-sm font-medium [scrollbar-width:none] sm:gap-7 sm:px-6 lg:px-8"
     aria-label="Razdelki"
   >
-    <a href="/" class="shrink-0 text-foreground">Zemljevid</a>
+    <a href="/" class="hidden shrink-0 text-foreground lg:block">Zemljevid</a>
     {
       links.map((l) => (
         <a href={l.href} class="shrink-0 text-muted-foreground transition-colors hover:text-foreground">

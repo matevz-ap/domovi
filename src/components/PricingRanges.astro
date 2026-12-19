@@ -118,16 +118,18 @@ const filterAttrs = (p: PricingRow) => ({
                   autocomplete="off"
                 />
               </label>
-              <NativeSelect data-pricing-region aria-label="Regija" class="min-w-44" size="default">
+              <div class="flex gap-3">
+              <NativeSelect data-pricing-region aria-label="Regija" class="min-w-0 flex-1 sm:min-w-44 sm:flex-none" size="default">
                 <NativeSelectOption value="">Vse regije</NativeSelectOption>
                 {regionsSorted.map((r) => <NativeSelectOption value={r.name}>{r.name}</NativeSelectOption>)}
               </NativeSelect>
-              <NativeSelect data-pricing-provider aria-label="Izvajalec" class="min-w-44" size="default">
+              <NativeSelect data-pricing-provider aria-label="Izvajalec" class="min-w-0 flex-1 sm:min-w-44 sm:flex-none" size="default">
                 <NativeSelectOption value="">Vsi izvajalci</NativeSelectOption>
                 {pricingProviders.map((o) => (
                   <NativeSelectOption value={o.value}>{o.label} ({o.count})</NativeSelectOption>
                 ))}
               </NativeSelect>
+              </div>
             </div>
           </div>
 
