@@ -1,4 +1,5 @@
 {
+  "slug": "dom-upokojencev-postojna",
   "name": "Dom upokojencev Postojna",
   "address": {
     "street": "Rožna ulica",
@@ -40,6 +41,7 @@
     }
   ],
   "absence_deduction_daily": 0,
+  "pricing_page": "https://du-po.si/ponudba/ceniki/",
   "_metadata": {
     "source": "https://du-po.si/wp-content/uploads/2025/12/Cenik-do.pdf",
     "extractedAt": "2026-01-23T23:23:22.505Z",

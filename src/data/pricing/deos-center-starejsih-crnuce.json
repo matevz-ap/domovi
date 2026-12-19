@@ -1,5 +1,6 @@
 {
-  "name": "DEOS d.o.o., CENTER STAREJŠIH ČRNUČE",
+  "slug": "deos-center-starejsih-crnuce",
+  "name": "DEOS, Center starejših Črnuče",
   "address": {
     "street": "Cesta Ceneta Štuparja",
     "number": "141",
@@ -45,6 +46,7 @@
     }
   ],
   "absence_deduction_daily": 3.5,
+  "pricing_page": "https://www.deos.si/crnuce/",
   "_metadata": {
     "source": "https://www.deos.si/wp-content/uploads/2025/12/07-CR-CENIK-DO-1.12.2025.pdf",
     "extractedAt": "2026-01-23T23:22:10.946Z",

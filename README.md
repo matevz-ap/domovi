@@ -38,7 +38,7 @@ Vsi ukazi se izvajajo iz korenskega direktorija projekta:
 | `npm run build`           | Zgradi produkcijsko verzijo v `./dist/`           |
 | `npm run preview`         | Predogled zgrajene strani                         |
 | `npm run extract-data`    | Izvleče podatke iz uradnega PDF vira              |
-| `npm run extract-pricing` | Izvleče podatke o cenah                           |
+| `npm run extract-pricing` | Izvleče podatke o cenah (viri v `scripts/pricing-sources.json`) |
 
 ---
 

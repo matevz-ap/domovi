@@ -1,5 +1,6 @@
 {
-  "name": "SeneCura Central d.o.o. PE Pivka",
+  "slug": "senecura-pivka",
+  "name": "SeneCura Pivka",
   "address": {
     "street": "Pivka",
     "number": "n/a",
@@ -30,6 +31,7 @@
     }
   ],
   "absence_deduction_daily": 3.41,
+  "pricing_page": "https://pivka.senecura.si/ceniki/",
   "_metadata": {
     "source": "https://pivka.senecura.si/wp-content/uploads/sites/272/2025/12/Cenik-DO-Pivka.pdf",
     "extractedAt": "2026-01-23T23:23:32.561Z",

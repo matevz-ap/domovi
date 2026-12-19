@@ -8,7 +8,8 @@ const __dirname = path.dirname(__filename);
 const OPENROUTER_API_KEY = process.env.OPEN_ROUTER;
 const MODEL = process.env.MODEL || "anthropic/claude-sonnet-4";
 const PROMPT = fs.readFileSync(path.join(__dirname, "pricing-prompt.txt"), "utf-8");
-const CENIKI = JSON.parse(fs.readFileSync(path.join(__dirname, "pricing-urls.json"), "utf-8"));
+const SOURCES_PATH = path.join(__dirname, "pricing-sources.json");
+const SOURCES = JSON.parse(fs.readFileSync(SOURCES_PATH, "utf-8"));
 
 if (!OPENROUTER_API_KEY) {
   console.error("Error: OPEN_ROUTER environment variable is required");
@@ -66,7 +67,7 @@ const SCHEMA = {
   required: ["name", "address", "effective_date", "room_pricing", "absence_deduction_daily"],
 };
 
-async function extractPricingFromPdf(fileUrl) {
+async function extractPricingFromPdf(fileUrl, pdfEngine = "pdf-text") {
   console.log("Extracting pricing from:", fileUrl);
 
   const response = await fetch("https://openrouter.ai/api/v1/chat/completions", {
@@ -103,7 +104,8 @@ async function extractPricingFromPdf(fileUrl) {
         },
       ],
       plugins: [
-        { id: "file-parser", pdf: { engine: "pdf-text" } },
+        // Scanned PDFs need "mistral-ocr"; set pdf_engine on the source entry.
+        { id: "file-parser", pdf: { engine: pdfEngine } },
       ],
     }),
   });
@@ -137,46 +139,69 @@ async function extractPricingFromPdf(fileUrl) {
   return parsed;
 }
 
-function slugify(name) {
-  return name
-    .toLowerCase()
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-+|-+$/g, "");
+/**
+ * Usage:
+ *   node scripts/extract-pricing-data.js             all sources except status "manual"
+ *   node scripts/extract-pricing-data.js --missing   only sources with status "missing" or "error"
+ *   node scripts/extract-pricing-data.js <slug>...   only the given sources
+ */
+function selectSources(args) {
+  const slugs = args.filter((a) => !a.startsWith("--"));
+  if (slugs.length) {
+    const unknown = slugs.filter((slug) => !SOURCES.some((s) => s.slug === slug));
+    if (unknown.length) {
+      console.error("Unknown slug(s):", unknown.join(", "));
+      process.exit(1);
+    }
+    return SOURCES.filter((s) => slugs.includes(s.slug));
+  }
+  const runnable = SOURCES.filter((s) => s.status !== "manual" && s.pdf_url);
+  if (args.includes("--missing")) {
+    return runnable.filter((s) => s.status === "missing" || s.status === "error");
+  }
+  return runnable;
 }
 
 async function main() {
   const pricingDir = path.join(__dirname, "..", "src", "data", "pricing");
+  fs.mkdirSync(pricingDir, { recursive: true });
 
-  // Ensure directory exists
-  if (!fs.existsSync(pricingDir)) {
-    fs.mkdirSync(pricingDir, { recursive: true });
-  }
-
-  for (const url of CENIKI) {
+  for (const source of selectSources(process.argv.slice(2))) {
+    if (!source.pdf_url) {
+      console.warn(`Skipping ${source.slug}: no pdf_url`);
+      continue;
+    }
     try {
-      const pricing = await extractPricingFromPdf(url);
+      const { name: _extractedName, ...pricing } = await extractPricingFromPdf(
+        source.pdf_url,
+        source.pdf_engine,
+      );
 
       const output = {
+        slug: source.slug,
+        name: source.name,
         ...pricing,
+        pricing_page: source.pricing_page,
         _metadata: {
-          source: url,
+          source: source.pdf_url,
           extractedAt: new Date().toISOString(),
           script: "extract-pricing-data.js",
         },
       };
 
-      // Save with slugified name
-      const filename = `${slugify(pricing.name)}.json`;
-      const outputPath = path.join(pricingDir, filename);
-      fs.writeFileSync(outputPath, JSON.stringify(output, null, 2));
+      const outputPath = path.join(pricingDir, `${source.slug}.json`);
+      fs.writeFileSync(outputPath, JSON.stringify(output, null, 2) + "\n");
       console.log("Saved:", outputPath);
+
+      source.status = "ok";
+      source.effective_date = pricing.effective_date;
     } catch (error) {
-      console.error(`Error extracting from ${url}:`, error.message);
+      console.error(`Error extracting ${source.slug} (${source.pdf_url}):`, error.message);
+      source.status = "error";
     }
   }
 
+  fs.writeFileSync(SOURCES_PATH, JSON.stringify(SOURCES, null, 2) + "\n");
   console.log("Pricing extraction complete!");
 }
 

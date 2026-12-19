@@ -1,5 +1,6 @@
 {
-  "name": "DOM STAREJŠIH OBČANOV ILIRSKA BISTRICA",
+  "slug": "dso-ilirska-bistrica",
+  "name": "Dom starejših občanov Ilirska Bistrica",
   "address": {
     "street": "KIDRIČEVA ULICA",
     "number": "15",
@@ -55,6 +56,7 @@
     }
   ],
   "absence_deduction_daily": 0,
+  "pricing_page": "https://www.dso-ilb.si/ceniki-vloge-in-obrazci",
   "_metadata": {
     "source": "https://www.dso-ilb.si/wp-content/uploads/2025/12/CenikDO2025.pdf",
     "extractedAt": "2026-01-23T23:23:11.801Z",

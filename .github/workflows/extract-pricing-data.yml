@@ -2,6 +2,11 @@ name: Extract Pricing Data
 
 on:
   workflow_dispatch: # Manual trigger only
+    inputs:
+      args:
+        description: 'Slugs to extract, or "--missing" (empty = all non-manual sources)'
+        required: false
+        default: ""
 
 jobs:
   extract-pricing:
@@ -23,12 +28,12 @@ jobs:
         env:
           OPEN_ROUTER: ${{ secrets.OPEN_ROUTER }}
           MODEL: ${{ vars.MODEL }}
-        run: node scripts/extract-pricing-data.js
+        run: node scripts/extract-pricing-data.js ${{ inputs.args }}
 
       - name: Check for changes
         id: git-check
         run: |
-          git add src/data/pricing/*.json
+          git add src/data/pricing/*.json scripts/pricing-sources.json
           git diff --cached --exit-code || echo "changed=true" >> $GITHUB_OUTPUT
 
       - name: Commit and push changes

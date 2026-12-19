@@ -49,10 +49,15 @@ export interface RoomPrice {
 }
 
 export interface PricingEntry {
+  slug: string;
   name: string;
   address: { city: string };
   effective_date: string;
   room_pricing: RoomPrice[];
+  absence_deduction_daily: number | null;
+  /** Page on the home's website that lists its price lists. */
+  pricing_page: string | null;
+  _metadata: { source: string | null; extractedAt: string; script: string };
 }
 
 export interface TrendPoint {

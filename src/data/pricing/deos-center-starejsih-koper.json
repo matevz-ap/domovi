@@ -1,5 +1,6 @@
 {
-  "name": "DEOS d.o.o., CENTER STAREJŠIH KOPER",
+  "slug": "deos-center-starejsih-koper",
+  "name": "DEOS, Center starejših Koper",
   "address": {
     "street": "Ulica Istrskega odreda",
     "number": "1A",
@@ -45,6 +46,7 @@
     }
   ],
   "absence_deduction_daily": 3.5,
+  "pricing_page": "https://www.deos.si/koper/",
   "_metadata": {
     "source": "https://www.deos.si/wp-content/uploads/2025/12/10-KP-CENIK-DO-1.12.2025.pdf",
     "extractedAt": "2026-01-23T23:23:04.709Z",

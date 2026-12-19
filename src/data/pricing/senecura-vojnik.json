@@ -1,5 +1,6 @@
 {
-  "name": "Senecura Vojnik d.o.o.",
+  "slug": "senecura-vojnik",
+  "name": "SeneCura Vojnik",
   "address": {
     "street": "Vojnik",
     "number": "1",
@@ -45,6 +46,7 @@
     }
   ],
   "absence_deduction_daily": 3.41,
+  "pricing_page": "https://vojnik.senecura.si/ceniki/",
   "_metadata": {
     "source": "https://vojnik.senecura.si/wp-content/uploads/sites/267/2025/12/Cenik-DO-01122025.pdf",
     "extractedAt": "2026-01-23T23:22:53.816Z",

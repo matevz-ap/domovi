@@ -30,7 +30,7 @@ const columns = [
   { key: "capacity", label: "Postelje", class: "hidden text-right sm:table-cell", type: "num" },
   { key: "free", label: "Prosto", class: "text-right", type: "num" },
   { key: "active", label: "Prošnje", class: "hidden text-right sm:table-cell", type: "num" },
-  { key: "pressure", label: "Pritisk", class: "pr-4 sm:pr-6 sm:w-[28%] sm:min-w-40", type: "num" },
+  { key: "pressure", label: "Prošnje na posteljo", class: "pr-4 sm:pr-6 sm:w-[28%] sm:min-w-40", type: "num" },
 ];
 const types: FacilityType[] = ["J", "Z", "P"];
 ---
@@ -39,9 +39,9 @@ const types: FacilityType[] = ["J", "Z", "P"];
   <div class="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
     <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
       <div>
-        <p class="eyebrow">Vsi domovi</p>
+        <p class="eyebrow">Domovi</p>
         <h2 class="mt-3 font-display text-4xl font-medium tracking-tight text-balance sm:text-5xl">
-          Poišči svoj dom.
+          Seznam vseh domov
         </h2>
       </div>
       <p class="max-w-md text-sm leading-relaxed text-muted-foreground">

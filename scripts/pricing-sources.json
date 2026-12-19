@@ -1,0 +1,207 @@
+[
+  {
+    "slug": "dom-starejsih-hrastnik",
+    "name": "Dom starejših Hrastnik",
+    "website": "https://www.dom-hrastnik.si",
+    "pricing_page": "https://www.dom-hrastnik.si/splosne-informacije/cenik/",
+    "pdf_url": "https://www.dom-hrastnik.si/wp-content/uploads/2022/12/cenik-do-1-12-2025.pdf",
+    "effective_date": "2025-12-01",
+    "last_checked": "2026-12-19",
+    "status": "ok"
+  },
+  {
+    "slug": "deos-center-starejsih-crnuce",
+    "name": "DEOS, Center starejših Črnuče",
+    "website": "https://www.deos.si",
+    "pricing_page": "https://www.deos.si/crnuce/",
+    "pdf_url": "https://www.deos.si/wp-content/uploads/2025/12/07-CR-CENIK-DO-1.12.2025.pdf",
+    "effective_date": "2025-12-01",
+    "last_checked": null,
+    "status": "ok"
+  },
+  {
+    "slug": "deos-center-starejsih-koper",
+    "name": "DEOS, Center starejših Koper",
+    "website": "https://www.deos.si",
+    "pricing_page": "https://www.deos.si/koper/",
+    "pdf_url": "https://www.deos.si/wp-content/uploads/2025/12/10-KP-CENIK-DO-1.12.2025.pdf",
+    "effective_date": "2025-12-01",
+    "last_checked": null,
+    "status": "ok"
+  },
+  {
+    "slug": "center-za-starejse-obcane-lucija",
+    "name": "Center za starejše občane Lucija",
+    "website": "https://center-lucija.si",
+    "pricing_page": "https://center-lucija.si/cenik/",
+    "pdf_url": "https://center-lucija.si/wp-content/uploads/2026/01/cenik-dolgotrajne-oskrbe-zadnji.pdf",
+    "effective_date": "2025-12-01",
+    "last_checked": null,
+    "status": "ok"
+  },
+  {
+    "slug": "dom-starejsih-sentjur",
+    "name": "Dom starejših Šentjur",
+    "website": "https://www.dom-starejsih-sentjur.si",
+    "pricing_page": "https://www.dom-starejsih-sentjur.si/ceniki/",
+    "pdf_url": "https://www.dom-starejsih-sentjur.si/wp-content/uploads/2025/12/cenik-nastanitve-in-prehrane.pdf",
+    "effective_date": null,
+    "last_checked": null,
+    "status": "missing"
+  },
+  {
+    "slug": "dom-ob-savinji-celje",
+    "name": "Dom ob Savinji Celje",
+    "website": "https://www.domobsavinji.si",
+    "pricing_page": "https://www.domobsavinji.si/obrazci-vloge-in-ceniki",
+    "pdf_url": "https://www.domobsavinji.si/sites/default/files/Cenik%20Dolgotrajna%20oskrba%20-%20nastanitev%20in%20prehrana%201.12.2025.pdf",
+    "effective_date": null,
+    "last_checked": null,
+    "status": "missing"
+  },
+  {
+    "slug": "dom-sv-jozefa-celje",
+    "name": "Dom sv. Jožefa Celje",
+    "website": "https://www.jozef.si",
+    "pricing_page": "https://www.jozef.si/cenik-socialno-varstvenih-in-dodatnih-storitev/",
+    "pdf_url": "https://www.jozef.si/wp-content/uploads/2019/01/Cenik-nastanitve-in-prehrane-DO.pdf",
+    "effective_date": null,
+    "last_checked": null,
+    "status": "missing"
+  },
+  {
+    "slug": "lambrechtov-dom-slovenske-konjice",
+    "name": "Lambrechtov dom Slovenske Konjice",
+    "website": "https://www.lambrechtov-dom.si",
+    "pricing_page": "https://www.lambrechtov-dom.si/cenik/",
+    "pdf_url": "https://www.lambrechtov-dom.si/wp-content/uploads/2025/12/Cenik-nastanitve-in-prehrane-pri-izvajalcu-DO-v-instituciji-01.12.2025.pdf",
+    "effective_date": null,
+    "last_checked": null,
+    "status": "missing"
+  },
+  {
+    "slug": "dom-upokojencev-smarje-pri-jelsah",
+    "name": "Dom upokojencev Šmarje pri Jelšah",
+    "website": "http://www.dusmarje.si",
+    "pricing_page": "http://www.dusmarje.si/si/472/ceniki.aspx",
+    "pdf_url": "http://www.dusmarje.si/Files/pdf/53536.pdf",
+    "effective_date": "2025-12-01",
+    "last_checked": null,
+    "status": "ok"
+  },
+  {
+    "slug": "dom-lipa-store",
+    "name": "Dom Lipa Štore",
+    "website": "http://www.domlipa.si",
+    "pricing_page": "http://www.domlipa.si/ceniki/",
+    "pdf_url": "http://www.domlipa.si/wp-content/uploads/2025/12/cenik-nastanitve-in-prehrane.pdf",
+    "effective_date": null,
+    "last_checked": null,
+    "status": "missing"
+  },
+  {
+    "slug": "dom-upokojencev-polzela",
+    "name": "Dom upokojencev Polzela",
+    "website": "https://dupolzela.si",
+    "pricing_page": "https://dupolzela.si/ceniki/",
+    "pdf_url": "https://dupolzela.si/wp-content/uploads/2025/11/Cenik-nastanitve-in-prehrane-dolgotrajne-oskrbe-1.12.2025.pdf",
+    "effective_date": null,
+    "last_checked": null,
+    "status": "missing"
+  },
+  {
+    "slug": "senecura-vojnik",
+    "name": "SeneCura Vojnik",
+    "website": "https://vojnik.senecura.si",
+    "pricing_page": "https://vojnik.senecura.si/ceniki/",
+    "pdf_url": "https://vojnik.senecura.si/wp-content/uploads/sites/267/2025/12/Cenik-DO-01122025.pdf",
+    "effective_date": "2025-12-01",
+    "last_checked": null,
+    "status": "ok"
+  },
+  {
+    "slug": "senecura-pivka",
+    "name": "SeneCura Pivka",
+    "website": "https://pivka.senecura.si",
+    "pricing_page": "https://pivka.senecura.si/ceniki/",
+    "pdf_url": "https://pivka.senecura.si/wp-content/uploads/sites/272/2025/12/Cenik-DO-Pivka.pdf",
+    "effective_date": "2025-12-01",
+    "last_checked": null,
+    "status": "ok"
+  },
+  {
+    "slug": "zavod-sv-rafaela-vransko",
+    "name": "Zavod sv. Rafaela Vransko",
+    "website": "https://www.nasdom-vransko.com",
+    "pricing_page": "https://www.nasdom-vransko.com/dolgotrajna-oskrba",
+    "pdf_url": "https://static1.squarespace.com/static/63e670c8029b8054ba145c38/t/6925f45194149a0ab175a541/1764095057684/Cenik+nastanitve+in+prehrane+pri+izvajalcu+DO+od+1.12.2025+dalje.pdf",
+    "pdf_engine": "mistral-ocr",
+    "effective_date": null,
+    "last_checked": null,
+    "status": "missing",
+    "notes": "Scanned PDF, needs OCR."
+  },
+  {
+    "slug": "dso-ilirska-bistrica",
+    "name": "Dom starejših občanov Ilirska Bistrica",
+    "website": "https://www.dso-ilb.si",
+    "pricing_page": "https://www.dso-ilb.si/ceniki-vloge-in-obrazci",
+    "pdf_url": "https://www.dso-ilb.si/wp-content/uploads/2025/12/CenikDO2025.pdf",
+    "effective_date": "2025-12-01",
+    "last_checked": null,
+    "status": "ok"
+  },
+  {
+    "slug": "dom-upokojencev-izola",
+    "name": "Dom upokojencev Izola",
+    "website": "https://dom-izola.si",
+    "pricing_page": "https://dom-izola.si/ceniki-storitev-2/",
+    "pdf_url": "https://dom-izola.si/wp-content/uploads/2025/12/CENIK-od-1.12.2025-DOsk-1.pdf",
+    "effective_date": null,
+    "last_checked": null,
+    "status": "missing"
+  },
+  {
+    "slug": "dom-upokojencev-postojna",
+    "name": "Dom upokojencev Postojna",
+    "website": "https://du-po.si",
+    "pricing_page": "https://du-po.si/ponudba/ceniki/",
+    "pdf_url": "https://du-po.si/wp-content/uploads/2025/12/Cenik-do.pdf",
+    "effective_date": "2025-12-01",
+    "last_checked": null,
+    "status": "ok"
+  },
+  {
+    "slug": "talita-kum-postojna",
+    "name": "Talita Kum zavod Postojna",
+    "website": "https://talitakum.si",
+    "pricing_page": "https://talitakum.si/cenik/",
+    "pdf_url": "https://talitakum.si/wp-content/uploads/2025/12/cenik-DO.pdf",
+    "pdf_engine": "mistral-ocr",
+    "effective_date": "2025-12-01",
+    "last_checked": "2026-12-19",
+    "status": "ok",
+    "notes": "Scanned PDF, needs OCR. Data entered by hand from the PDF on 2026-12-19; the earlier automatic extraction made up a 'Vič-Rudnik' price list."
+  },
+  {
+    "slug": "dom-upokojencev-ptuj",
+    "name": "Dom upokojencev Ptuj",
+    "website": "https://www.dom-upokojencev.si",
+    "pricing_page": "https://www.dom-upokojencev.si/ceniki/",
+    "pdf_url": "https://www.dom-upokojencev.si/wp-content/uploads/2025/12/Cenik-nastanitve-in-prehrane-dolgotrajne-oskrbe-vse-enote-1.-12.-2025.pdf",
+    "effective_date": "2025-12-01",
+    "last_checked": null,
+    "status": "ok"
+  },
+  {
+    "slug": "dom-za-starejse-lasko",
+    "name": "Dom za starejše Laško",
+    "website": null,
+    "pricing_page": null,
+    "pdf_url": null,
+    "effective_date": "2025-12-01",
+    "last_checked": null,
+    "status": "manual",
+    "notes": "Entered by hand; original source not recorded."
+  }
+]

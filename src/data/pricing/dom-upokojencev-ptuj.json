@@ -1,4 +1,5 @@
 {
+  "slug": "dom-upokojencev-ptuj",
   "name": "Dom upokojencev Ptuj",
   "address": {
     "street": "Volkmerjeva cesta",
@@ -55,6 +56,7 @@
     }
   ],
   "absence_deduction_daily": 3.54,
+  "pricing_page": "https://www.dom-upokojencev.si/ceniki/",
   "_metadata": {
     "source": "https://www.dom-upokojencev.si/wp-content/uploads/2025/12/Cenik-nastanitve-in-prehrane-dolgotrajne-oskrbe-vse-enote-1.-12.-2025.pdf",
     "extractedAt": "2026-01-23T23:23:37.778Z",
