@@ -16,7 +16,9 @@ import PriceRoomTypes from "@/components/pricing/PriceRoomTypes.astro";
 import {
   fmtEur,
   pricing,
+  pricingAll,
   pricingCoverage,
+  ZSV_NOTE,
   pricingExtent,
   pricingProviders,
   regionStats,
@@ -24,8 +26,8 @@ import {
 } from "@/lib/data";
 
 // round axis to nice 100 € steps
-const axisMin = Math.floor(pricingExtent.min / 100) * 100;
-const axisMax = Math.ceil(pricingExtent.max / 100) * 100;
+const axisMin = Math.floor(Math.min(...pricingAll.map((p) => p.min)) / 100) * 100;
+const axisMax = Math.ceil(Math.max(...pricingAll.map((p) => p.max)) / 100) * 100;
 const span = axisMax - axisMin || 1;
 const pos = (v: number) => ((v - axisMin) / span) * 100;
 const tickStep = span > 800 ? 200 : 100;
@@ -45,6 +47,8 @@ const fmtDate = (iso: string | null) => {
   const [y, m, d] = iso.split("-");
   return `${Number(d)}. ${Number(m)}. ${y}`;
 };
+// axis covers old-system lists too, so their bars stay on the chart
+const listed = pricingAll;
 const regionsSorted = [...regionStats].sort((a, b) => a.name.localeCompare(b.name, "sl"));
 
 // filter attributes shared by the range rows and the table rows
@@ -151,7 +155,7 @@ const filterAttrs = (p: PricingRow) => ({
               </div>
 
               <ul style={`--tick:${r2((tickStep / span) * 100)}%`} class="max-h-[min(70vh,720px)] divide-y divide-border/70 overflow-y-auto overscroll-contain">
-                {pricing.map((p) => (
+                {listed.map((p) => (
                   <li
                     {...filterAttrs(p)}
                     class="grid grid-cols-1 items-center gap-x-6 gap-y-2 py-3.5 md:grid-cols-[18rem_minmax(0,1fr)]"
@@ -178,10 +182,16 @@ const filterAttrs = (p: PricingRow) => ({
                               nov cenik
                             </Badge>
                           )}
+                          {p.isZsv && (
+                            <Badge variant="outline" size="sm" shape="pill" class="shrink-0 cursor-help border-special/40 text-special" tabindex="0" data-tip={`${ZSV_NOTE} Prikazana je ${p.care_level ?? "najnižja kategorija oskrbe"}.`}>
+                              stari sistem*
+                            </Badge>
+                          )}
                         </p>
                         <p class="text-xs text-muted-foreground">
                           {p.address.city}
                           {p.effective_date && <span> · velja od {fmtDate(p.effective_date)}</span>}
+                          {p.isZsv && p.care_level && <span> · z oskrbo ({p.care_level})</span>}
                         </p>
                       </div>
                       <p class="shrink-0 font-mono text-xs text-muted-foreground md:hidden num">
@@ -221,7 +231,7 @@ const filterAttrs = (p: PricingRow) => ({
                 <span class="inline-flex items-center gap-2"><span class="size-2.5 rounded-full bg-foreground/70" />ostale vrste sob</span>
                 <span class="inline-flex items-center gap-2"><span class="size-2.5 rounded-full bg-wait" />najdražja soba</span>
                 <span class="ml-auto">
-                  Prikazanih <strong class="font-mono text-foreground num" data-pricing-count>{pricing.length}</strong> od {pricing.length} cenikov.
+                  Prikazanih <strong class="font-mono text-foreground num" data-pricing-count>{listed.length}</strong> od {listed.length} cenikov.
                   Mesec = 30,417 dni.
                 </span>
               </div>
@@ -239,17 +249,25 @@ const filterAttrs = (p: PricingRow) => ({
                     <TableHead class="pr-4 text-right font-mono text-[0.68rem] uppercase tracking-[0.14em] text-muted-foreground sm:pr-6">Na mesec</TableHead>
                   </TableRow>
                 </TableHeader>
-                {pricing.map((p) => (
+                {listed.map((p) => (
                   <tbody class="dtable ptable" data-pricing-row={p.slug}>
                     {p.room_pricing.map((room, idx) => (
                       <tr>
                         <td>
                           {idx === 0 && (
                             <>
-                              <p class="font-medium">{p.name}</p>
+                              <p class="font-medium">
+                                {p.name}
+                                {p.isZsv && (
+                                  <Badge variant="outline" size="sm" shape="pill" class="ml-1.5 cursor-help border-special/40 align-middle text-special" tabindex="0" data-tip={`${ZSV_NOTE} Prikazana je ${p.care_level ?? "najnižja kategorija oskrbe"}.`}>
+                                    stari sistem*
+                                  </Badge>
+                                )}
+                              </p>
                               <p class="text-xs text-muted-foreground">
                                 {p.address.city}
                                 {p.effective_date && <span> · od {fmtDate(p.effective_date)}</span>}
+                                {p.isZsv && p.care_level && <span> · z oskrbo ({p.care_level})</span>}
                               </p>
                               {p.sourceUrl && (
                                 <a
@@ -305,6 +323,15 @@ const filterAttrs = (p: PricingRow) => ({
         <p class="leading-relaxed text-muted-foreground">
           Cene so povzete iz cenikov na spletnih straneh domov in lahko vsebujejo napake.
           Pred odločitvijo preverite cenik na strani doma.
+          {pricingAll.some((p) => p.isZsv) && (
+            <>
+              <br />
+              <span class="text-foreground">* Stari sistem:</span> posebni socialnovarstveni zavodi (npr. SVZ Hrastovec)
+              niso vključeni v dolgotrajno oskrbo, zato stanovalci plačajo celotno ceno po starem sistemu, ki že vključuje
+              oskrbo. Prikazana je najnižja kategorija (Oskrba I), višje so dražje. Ti ceniki niso upoštevani v primerjavah,
+              grafih in povprečjih.
+            </>
+          )}
         </p>
       </div>
     </section>

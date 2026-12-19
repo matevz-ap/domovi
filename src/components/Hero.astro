@@ -108,12 +108,13 @@ const intro = `prostih postelj od ${fmt(headline.capacity)}`;
       <span class="block text-[clamp(5.5rem,13vw,9rem)] font-medium leading-[0.8] tracking-[-0.065em] num" data-big>
         {fmt(headline.freeSpots)}
       </span>
-      <span class="mt-4 block max-w-[17rem] text-base font-medium leading-snug text-muted-foreground" data-small>
-        {intro}
+      <span class="mt-4 block min-h-[2lh] text-base font-medium leading-snug text-muted-foreground">
+        <span class="block" data-small>{intro}</span>
+        <span class="block" data-detail></span>
       </span>
     </h1>
 
-    <div class="mt-6 flex flex-wrap gap-x-5 gap-y-1 font-mono text-xs text-muted-foreground lg:absolute lg:bottom-0 lg:right-0 lg:mt-0 lg:block lg:text-right lg:leading-loose">
+    <div class="mt-6 flex flex-wrap gap-x-5 gap-y-1 font-mono text-xs text-muted-foreground lg:absolute lg:bottom-[1.375rem] lg:right-0 lg:mt-0 lg:block lg:text-right lg:leading-[1.375rem]">
       <p class="flex items-center gap-2 lg:justify-end">
         manj prošenj
         <span class="flex gap-1" aria-hidden="true">
@@ -128,7 +129,7 @@ const intro = `prostih postelj od ${fmt(headline.capacity)}`;
   </div>
 </section>
 
-<style>
+<style is:global>
   .dotmap a {
     outline: none;
   }
@@ -166,17 +167,20 @@ const intro = `prostih postelj od ${fmt(headline.capacity)}`;
   document.querySelectorAll<HTMLElement>("[data-dotmap]").forEach((root) => {
     const big = root.querySelector<HTMLElement>("[data-big]")!;
     const small = root.querySelector<HTMLElement>("[data-small]")!;
+    const detail = root.querySelector<HTMLElement>("[data-detail]")!;
     const initial = { big: big.textContent, small: small.textContent };
     const show = (a: SVGAElement | null) => {
       if (!a) {
         big.textContent = initial.big;
         small.textContent = initial.small;
+        detail.textContent = "";
         return;
       }
       const { name, free, pressure, count } = a.dataset;
       const n = Number(free);
       big.textContent = String(n);
-      small.textContent = `${n === 1 ? "prosta postelja" : "prostih postelj"} v regiji ${name} · ${pressure} prošnje na posteljo · ${count} domov`;
+      small.textContent = `${n === 1 ? "prosta postelja" : "prostih postelj"} v regiji ${name}`;
+      detail.textContent = `${pressure} prošnje na posteljo · ${count} domov`;
     };
     root.querySelectorAll<SVGAElement>("a[data-name]").forEach((a) => {
       a.addEventListener("mouseenter", () => show(a));

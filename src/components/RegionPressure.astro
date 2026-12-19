@@ -2,7 +2,7 @@
 import { Badge } from "@/components/ui/badge";
 import Sparkline from "./Sparkline.astro";
 import ArrowRight from "@lucide/astro/icons/arrow-right";
-import { fmt, fmtPct, fmtSigned, regionStats } from "@/lib/data";
+import { fmt, fmtPct, fmtSigned, headline, regionStats } from "@/lib/data";
 
 const maxPressure = Math.max(...regionStats.map((r) => r.pressure));
 const fmt1 = (n: number) => n.toLocaleString("sl-SI", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
@@ -18,7 +18,7 @@ const fmt1 = (n: number) => n.toLocaleString("sl-SI", { minimumFractionDigits: 1
     </div>
     <p class="max-w-md text-sm leading-relaxed text-muted-foreground">
       Razvrščeno po številu <strong class="text-foreground">aktivnih prošenj na posteljo</strong>. Kliknite regijo za
-      seznam njenih domov.
+      seznam njenih domov. Posebni zavodi ({headline.specialCount}) niso upoštevani.
     </p>
   </div>
 

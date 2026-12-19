@@ -4,26 +4,26 @@
  * under a monthly budget. Curves are drawn at build time; the slider only moves a marker.
  */
 import { fmtEur, pricing } from "@/lib/data";
-import { layouts, median, r2, range } from "@/lib/price-chart";
+import { PLOT, median, pct, r2, range, sparse, xPath } from "@/lib/price-chart";
 
 const N = pricing.length;
 const lo = Math.floor(Math.min(...pricing.map((p) => p.min)) / 50) * 50;
 const hi = Math.ceil(Math.max(...pricing.map((p) => p.max)) / 100) * 100;
 const start = Math.round(median(pricing.map((p) => p.min)) / 10) * 10;
 const H = 200;
-const pad = { l: 28, r: 8, t: 10, b: 22 };
-
-const geo = (w: number) => {
-  const X = (v: number) => r2(pad.l + ((v - lo) / (hi - lo)) * (w - pad.l - pad.r));
-  const Y = (n: number) => r2(H - pad.b - (n / N) * (H - pad.t - pad.b));
-  const step = (values: number[]) => {
-    const v = [...values].sort((a, b) => a - b);
-    let d = `M${X(lo)},${Y(0)}`;
-    v.forEach((x, i) => (d += `H${X(x)}V${Y(i + 1)}`));
-    return d + `H${X(hi)}`;
-  };
-  return { X, Y, any: step(pricing.map((p) => p.min)), all: step(pricing.map((p) => p.max)) };
+const pad = { t: 10, b: 22 };
+const PX = xPath(lo, hi);
+const Y = (n: number) => r2(H - pad.b - (n / N) * (H - pad.t - pad.b));
+// step curves in the stretched nested svg's coordinates
+const step = (values: number[]) => {
+  const v = [...values].sort((a, b) => a - b);
+  let d = `M0,${Y(0)}`;
+  v.forEach((x, i) => (d += `H${PX(x)}V${Y(i + 1)}`));
+  return d + `H${PLOT}`;
 };
+const any = step(pricing.map((p) => p.min));
+const all = step(pricing.map((p) => p.max));
+const at = (v: number) => pct(v - lo, hi - lo);
 ---
 
 <div data-budget data-lo={lo} data-hi={hi} data-n={N} data-prices={JSON.stringify(pricing.map((p) => [p.min, p.max]))}>
@@ -34,30 +34,28 @@ const geo = (w: number) => {
   </label>
   <p class="mt-3 text-sm leading-relaxed text-muted-foreground" data-budget-text aria-live="polite"></p>
 
-  {
-    layouts(true).map(({ cls, w }) => {
-      const g = geo(w);
-      return (
-        <svg class={`mt-4 w-full ${cls}`} viewBox={`0 0 ${w} ${H}`} data-budget-svg data-w={w} data-l={pad.l} data-r={pad.r} role="img" aria-label="Število domov pod izbranim proračunom">
-          {range(Math.ceil(lo / 100) * 100, hi, w < 500 ? 200 : 100).map((v) => (
-            <>
-              <line x1={g.X(v)} x2={g.X(v)} y1={pad.t} y2={H - pad.b} class="stroke-border" />
-              <text x={g.X(v)} y={H - 6} text-anchor="middle" class="fill-muted-foreground font-mono text-[10px]">{fmtEur(v)}</text>
-            </>
-          ))}
-          {[0, Math.round(N / 2), N].map((n) => (
-            <text x={pad.l - 6} y={g.Y(n) + 3} text-anchor="end" class="fill-muted-foreground font-mono text-[10px]">{n}</text>
-          ))}
-          <path d={`${g.any}V${g.Y(0)}Z`} class="fill-free/15" />
-          <path d={g.any} fill="none" class="stroke-free" stroke-width="2" />
-          <path d={g.all} fill="none" class="stroke-wait" stroke-width="2" />
-          <line data-budget-line y1={pad.t} y2={H - pad.b} class="stroke-foreground" stroke-dasharray="3 3" />
-          <circle data-budget-dot r="4" class="fill-free" />
-          <text data-budget-label class="fill-foreground text-[11px]" />
-        </svg>
-      );
-    })
-  }
+  <!-- padding holds the y-axis labels, drawn outside the (overflow-visible) svg -->
+  <div class="mt-4 pl-7 pr-2">
+    <svg class="w-full overflow-visible" height={H} data-budget-svg data-t={pad.t} data-b={pad.b} role="img" aria-label="Število domov pod izbranim proračunom">
+      {range(Math.ceil(lo / 100) * 100, hi, 100).map((v, i) => (
+        <g class={sparse(i)}>
+          <line x1={at(v)} x2={at(v)} y1={pad.t} y2={H - pad.b} class="stroke-border" />
+          <text x={at(v)} y={H - 6} text-anchor="middle" class="fill-muted-foreground font-mono text-[10px]">{fmtEur(v)}</text>
+        </g>
+      ))}
+      {[0, Math.round(N / 2), N].map((n) => (
+        <text x="-6" y={Y(n) + 3} text-anchor="end" class="fill-muted-foreground font-mono text-[10px]">{n}</text>
+      ))}
+      <svg width="100%" height={H} viewBox={`0 0 ${PLOT} ${H}`} preserveAspectRatio="none" fill="none" stroke-width="2">
+        <path d={`${any}V${Y(0)}Z`} class="fill-free/15" />
+        <path d={any} class="stroke-free" vector-effect="non-scaling-stroke" />
+        <path d={all} class="stroke-wait" vector-effect="non-scaling-stroke" />
+      </svg>
+      <line data-budget-line y1={pad.t} y2={H - pad.b} class="stroke-foreground" stroke-dasharray="3 3" />
+      <circle data-budget-dot r="4" class="fill-free" />
+      <text data-budget-label class="fill-foreground text-[11px]" />
+    </svg>
+  </div>
 
   <div class="mt-3 flex flex-wrap gap-x-6 gap-y-2 text-xs text-muted-foreground">
     <span class="inline-flex items-center gap-2"><span class="h-0.5 w-5 bg-free"></span>dom ima vsaj eno sobo pod proračunom</span>
@@ -89,19 +87,21 @@ const geo = (w: number) => {
             (all ? `, v <b class="text-foreground">${all}</b> bi si lahko privoščili katerokoli sobo.` : ", nobena soba pa ni pod to ceno v vseh domovih.");
 
       for (const svg of svgs) {
-        const w = Number(svg.dataset.w), l = Number(svg.dataset.l), r = Number(svg.dataset.r);
-        const [, , , h] = svg.getAttribute("viewBox")!.split(" ").map(Number);
-        const x = l + ((b - lo) / (hi - lo)) * (w - l - r);
-        const y = h - 22 - (any / n) * (h - 10 - 22);
+        const t = Number(svg.dataset.t), bottom = Number(svg.dataset.b);
+        const h = svg.height.baseVal.value;
+        const f = (b - lo) / (hi - lo);
+        const x = `${(f * 100).toFixed(2)}%`;
+        const y = h - bottom - (any / n) * (h - t - bottom);
         const line = svg.querySelector("[data-budget-line]")!;
-        line.setAttribute("x1", String(x));
-        line.setAttribute("x2", String(x));
+        line.setAttribute("x1", x);
+        line.setAttribute("x2", x);
         const dot = svg.querySelector("[data-budget-dot]")!;
-        dot.setAttribute("cx", String(x));
+        dot.setAttribute("cx", x);
         dot.setAttribute("cy", String(y));
         const label = svg.querySelector<SVGTextElement>("[data-budget-label]")!;
-        const right = x > w * 0.7;
-        label.setAttribute("x", String(right ? x - 8 : x + 8));
+        const right = f > 0.7;
+        label.setAttribute("x", x);
+        label.setAttribute("dx", right ? "-8" : "8");
         label.setAttribute("y", String(Math.max(22, y - 8)));
         label.setAttribute("text-anchor", right ? "end" : "start");
         label.textContent = `${any} domov`;

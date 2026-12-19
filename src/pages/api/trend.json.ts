@@ -1,4 +1,4 @@
 import type { APIRoute } from "astro";
-import { trend } from "@/lib/data";
+import { SPECIAL_NOTE, trend } from "@/lib/data";
 
-export const GET: APIRoute = () => Response.json({ scope: "Slovenija", points: trend });
+export const GET: APIRoute = () => Response.json({ scope: "Slovenija", note: SPECIAL_NOTE, points: trend });

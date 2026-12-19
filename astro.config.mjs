@@ -10,6 +10,7 @@ const FONTS = [
     name: "Inter",
     cssVariable: "--font-sans",
     weights: ["100 900"],
+    styles: ["normal"],
     subsets: ["latin", "latin-ext"],
   },
   {
@@ -17,6 +18,7 @@ const FONTS = [
     name: "JetBrains Mono",
     cssVariable: "--font-mono-family",
     weights: ["400 700"],
+    styles: ["normal"],
     subsets: ["latin", "latin-ext"],
   },
 ];

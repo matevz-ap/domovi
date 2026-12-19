@@ -4,6 +4,7 @@ import { Badge } from "@/components/ui/badge";
 import { Tooltip, TooltipTrigger, TooltipContent } from "@/components/ui/tooltip";
 import MapPin from "@lucide/astro/icons/map-pin";
 import { facilitiesWithSpots, fmt, fmtPct, headline, typeLabel } from "@/lib/data";
+import Info from "@lucide/astro/icons/info";
 
 const CELLS = 1000;
 const bedsPerCell = headline.capacity / CELLS;
@@ -30,19 +31,19 @@ const freeStart = 613;
           <ul class="space-y-3">
             {facilitiesWithSpots.map((f) => (
               <li>
-                <Card class="group gap-0 py-0 shadow-none transition hover:-translate-y-0.5 hover:shadow-md">
+                <Card class="group relative gap-0 py-0 shadow-none transition hover:-translate-y-0.5 hover:shadow-md focus-within:ring-2 focus-within:ring-ring">
                   <div class="flex items-center gap-4 p-4">
                     <div class="grid size-14 shrink-0 place-items-center rounded-xl bg-free/12 text-free ring-1 ring-free/20">
                       <span class="font-display text-2xl font-semibold num">{f.freeSpots}</span>
                     </div>
                     <div class="min-w-0 flex-1">
-                      <p class="truncate font-medium" title={f.name}>{f.name}</p>
+                      <a href={`/dom/${f.slug}/`} class="block truncate font-medium outline-none after:absolute after:inset-0 after:rounded-[inherit] group-hover:underline underline-offset-2" title={f.name}>{f.name}</a>
                       <div class="mt-1 flex items-center gap-1.5 text-xs text-muted-foreground">
                         <MapPin class="size-3.5" /> {f.region}
                         <span aria-hidden="true">·</span>
                         <Tooltip>
                           <TooltipTrigger asChild>
-                            <Badge variant="outline" size="sm" class="cursor-help font-mono">
+                            <Badge variant="outline" size="sm" class="relative z-10 cursor-help font-mono">
                               {f.type}
                             </Badge>
                           </TooltipTrigger>
@@ -61,6 +62,12 @@ const freeStart = 613;
           </ul>
         )
       }
+      <div role="note" class="mt-4 flex items-start gap-3 rounded-lg border border-special/30 bg-special/5 px-4 py-3 text-sm">
+        <Info class="mt-0.5 size-4 shrink-0 text-special" />
+        <p class="leading-relaxed text-muted-foreground">
+          Posebni zavodi za odrasle s posebnimi potrebami niso všteti.
+        </p>
+      </div>
     </div>
 
     <div>

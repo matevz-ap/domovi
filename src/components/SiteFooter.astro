@@ -1,5 +1,5 @@
 ---
-import { extractedAt, legend, source } from "@/lib/data";
+import { extractedAt, source } from "@/lib/data";
 const updated = new Date(extractedAt).toLocaleString("sl-SI", {
   dateStyle: "long",
   timeStyle: "short",
@@ -8,11 +8,11 @@ const updated = new Date(extractedAt).toLocaleString("sl-SI", {
 ---
 
 <footer class="border-t border-border bg-foreground text-background">
-  <div class="mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-[1.2fr_1fr_1fr] lg:px-8">
+  <div class="mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-[1.2fr_1fr] lg:px-8">
     <div>
       <p class="text-lg font-semibold tracking-tight">domovi</p>
       <p class="mt-4 max-w-sm text-sm leading-relaxed opacity-70">
-        Neodvisen pregled razpoložljivosti domov za starejše v Sloveniji. Podatki se samodejno posodabljajo vsak dan.
+        Neodvisen pregled razpoložljivosti domov za starejše v Sloveniji. Podatki se vsak dan samodejno pridobijo iz javnega vira in so lahko netočni ali zastareli, zato jih pred odločitvijo preverite neposredno pri domu.
       </p>
     </div>
     <div class="text-sm">
@@ -27,19 +27,6 @@ const updated = new Date(extractedAt).toLocaleString("sl-SI", {
       </a>
       <p class="mt-3 opacity-70">Zadnja posodobitev: {updated}</p>
       <p class="mt-3 text-xs opacity-50">Meje regij: Eurostat GISCO, © EuroGeographics.</p>
-    </div>
-    <div class="text-sm">
-      <p class="font-mono text-[0.7rem] uppercase tracking-[0.18em] opacity-60">Legenda</p>
-      <dl class="mt-3 space-y-1.5 opacity-80">
-        {
-          Object.entries(legend ?? {}).map(([k, v]) => (
-            <div class="flex gap-2">
-              <dt class="font-mono font-semibold">{k}</dt>
-              <dd>{v}</dd>
-            </div>
-          ))
-        }
-      </dl>
     </div>
   </div>
 </footer>

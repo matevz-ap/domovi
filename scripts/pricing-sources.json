@@ -416,14 +416,16 @@
     "slug": "dom-dr-janka-benedika-radovljica",
     "name": "Dom dr. Janka Benedika Radovljica",
     "facilities": [
-      "KRANJ:6.1"
+      "KRANJ:6.1",
+      "KRANJ:6.2"
     ],
     "website": "https://djb.si",
     "pricing_page": "https://djb.si/ceniki/",
     "pdf_url": "https://djb.si/wp-content/uploads/2025/11/CENIK-NASTANITEV-IN-PREHRANE-DO-_1.12.2025.pdf",
     "effective_date": "2025-12-01",
     "last_checked": "2026-12-19",
-    "status": "ok"
+    "status": "ok",
+    "notes": "One DO list for the whole institution; Naklo unit coverage assumed. Also publishes a ZSV list (1.5.2026) for residents who stayed in the old system."
   },
   {
     "slug": "css-skofja-loka",
@@ -1166,11 +1168,11 @@
     ],
     "website": "https://www.hrastovec.org",
     "pricing_page": "https://www.hrastovec.org/index.php/cenik",
-    "pdf_url": null,
-    "effective_date": null,
+    "pdf_url": "https://www.hrastovec.org/images/2026/Cenik_storitev_institucionalnega_varstva_starejs%CC%8Cih_-od_1.3.2026.pdf",
+    "effective_date": "2026-03-01",
     "last_checked": "2026-12-19",
     "status": "zsv-only",
-    "notes": "No DO accommodation/food list found; only ZSV lists from 1.3.2026. Old-system list: https://www.hrastovec.org/images/2026/Cenik_storitev_institucionalnega_varstva_starejših_-od_1.3.2026.pdf"
+    "notes": "Special social care institution (adults with special needs), outside the DO system: residents still pay the full ZSV price incl. care. Shown on site from the elderly-care list at Oskrba I (higher categories up to Oskrba IV cost more). Separate list for adults with special needs: https://www.hrastovec.org/images/2026/Cenik_storitev_institucionalnega_varstva_odraslih_s_posebni_potrebami-od_1.3.2026.pdf. PDF URLs need the decomposed 'š' (s%CC%8C)."
   },
   {
     "slug": "dom-janka-skrabana-beltinci",

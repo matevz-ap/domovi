@@ -53,6 +53,7 @@
   --color-free-foreground: var(--free-foreground);
   --color-wait: var(--wait);
   --color-wait-foreground: var(--wait-foreground);
+  --color-special: var(--special);
   --color-paper: var(--paper);
 }
 
@@ -82,6 +83,8 @@
   --wait-foreground: oklch(0.97 0.004 106);
   --free: oklch(0.62 0.15 152);
   --free-foreground: oklch(0.99 0 0);
+  /* special institutions: listed, not counted */
+  --special: oklch(0.56 0.14 250);
   /* faintest map dot, as % of ink mixed into the background */
   --dot-min: 24%;
   --dot-max: 100%;
@@ -125,8 +128,9 @@
   --wait-foreground: oklch(0.17 0.003 106);
   --free: oklch(0.72 0.16 152);
   --free-foreground: oklch(0.17 0.003 106);
-  --dot-min: 34%;
-  --dot-max: 74%;
+  --special: oklch(0.72 0.12 250);
+  --dot-min: 16%;
+  --dot-max: 54%;
   --chart-1: oklch(0.88 0.006 106);
   --chart-2: oklch(0.72 0.16 152);
   --chart-3: oklch(0.6 0.006 106);
@@ -278,6 +282,16 @@
   }
   .ptable td:nth-child(4) {
     @apply pr-4 font-semibold sm:pr-6;
+  }
+
+  /* free-beds pill in the facility table (FacilityExplorer) */
+  .free-pill {
+    @apply -mr-[calc(0.5rem+1px)] inline-flex h-6 items-center justify-center whitespace-nowrap rounded-full border border-free/25 bg-free/15 px-2 py-0.5 font-mono text-sm font-medium text-free;
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: "tnum" 1, "ss01" 1;
+  }
+  .free-pill.sp {
+    @apply cursor-help border-special/30 bg-special/15 text-special;
   }
 
   /* facility type marker (FacilityExplorer) */

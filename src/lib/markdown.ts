@@ -14,6 +14,9 @@ import {
   pricing,
   pricingByFacility,
   pricingGaps,
+  pricingZsv,
+  ZSV_NOTE,
+  SPECIAL_NOTE,
   regionStats,
   reportDate,
   reportIsoDate,
@@ -72,7 +75,9 @@ export const facilitySentence = (f: FacilityRow) => {
 };
 
 const priceSentence = (p: PricingRow | undefined) =>
-  p
+  p?.isZsv
+    ? `Cena po starem sistemu, ki že vključuje oskrbo (${p.care_level ?? "najnižja kategorija"}), je od ${fmtEur(p.min)} do ${fmtEur(p.max)} na mesec (cenik velja od ${p.effective_date ? slDate(p.effective_date) : "—"}). ${ZSV_NOTE}`
+    : p
     ? `Mesečna cena oskrbe (nastanitev in prehrana) je od ${fmtEur(p.min)} do ${fmtEur(p.max)}, glede na tip sobe (cenik velja od ${p.effective_date ? slDate(p.effective_date) : "—"}).`
     : "Cenik tega doma ni na voljo v naši zbirki.";
 
@@ -93,7 +98,7 @@ const headlineMd = () =>
     mdTable(
       ["Kazalnik", "Vrednost"],
       [
-        ["Domovi in zavodi", fmt(headline.facilityCount)],
+        ["Domovi (brez posebnih zavodov)", fmt(headline.facilityCount)],
         ["Vseh postelj", fmt(headline.capacity)],
         ["Prostih mest", fmt(headline.freeSpots)],
         ["Zasedenost", fmtPct(headline.occupancy)],
@@ -106,6 +111,7 @@ const headlineMd = () =>
     ),
     "",
     "Opomba: en prosilec lahko odda prošnjo v več domov, zato je prošenj več kot prosilcev.",
+    `Opomba: ${SPECIAL_NOTE} Aktivni prosilci so uradna številka in vključujejo tudi prosilce za posebne zavode.`,
   ].join("\n");
 
 const freeMd = () => {
@@ -149,7 +155,7 @@ const facilitiesMd = () => {
     "## Vsi domovi po regijah",
     "",
     `Vrsta: ${Object.entries(legend ?? {}).map(([k, v]) => `${k} = ${v}`).join("; ")}.`,
-    "Cena od = najcenejša soba na mesec (nastanitev in prehrana).",
+    "Cena od = najcenejša soba na mesec (nastanitev in prehrana). * = cena po starem sistemu, ki že vključuje oskrbo (posebni zavod zunaj dolgotrajne oskrbe).",
     "",
     ...byRegion.flatMap((r) => [
       `### ${r.name}`,
@@ -166,7 +172,7 @@ const facilitiesMd = () => {
               num(f.capacity),
               num(f.freeSpots),
               num(f.activeApplications),
-              p ? fmtEur(p.min) : "—",
+              p ? `${fmtEur(p.min)}${p.isZsv ? "*" : ""}` : "—",
             ];
           }),
       ),
@@ -203,6 +209,25 @@ const pricingFullMd = () =>
       ),
       "",
     ]),
+    ...(pricingZsv.length
+      ? [
+          "## Ceniki po starem sistemu",
+          "",
+          ZSV_NOTE,
+          "",
+          ...pricingZsv.flatMap((p) => [
+            `### ${p.name} (${p.address.city})`,
+            "",
+            `Cenik velja od: ${p.effective_date ?? "—"} · Kategorija: ${p.care_level ?? "—"}${p.sourceUrl ? ` · Vir: ${p.sourceUrl}` : ""}`,
+            "",
+            mdTable(
+              ["Tip sobe", "Na dan", "Na mesec"],
+              p.room_pricing.map((r) => [r.room_type, eur2(r.daily_rate), eur2(r.monthly_rate)]),
+            ),
+            "",
+          ]),
+        ]
+      : []),
     pricingGaps.length ? "### Domovi brez objavljenega cenika dolgotrajne oskrbe" : "",
     "",
     ...pricingGaps.map((g) => `- ${g.name}${g.regions.length ? ` (${g.regions.join(", ")})` : ""}${g.url ? ` — ${g.url}` : ""}`),
@@ -211,7 +236,7 @@ const pricingFullMd = () =>
 export const faq = () => [
   {
     q: "Koliko prostih mest je v domovih za starejše v Sloveniji?",
-    a: `Na dan ${reportDate} je v ${fmt(headline.facilityCount)} domovih in zavodih skupaj ${fmt(headline.capacity)} postelj, prostih pa je ${fmt(headline.freeSpots)} (zasedenost ${fmtPct(headline.occupancy)}).`,
+    a: `Na dan ${reportDate} je v ${fmt(headline.facilityCount)} domovih in zavodih skupaj ${fmt(headline.capacity)} postelj, prostih pa je ${fmt(headline.freeSpots)} (zasedenost ${fmtPct(headline.occupancy)}). Posebni zavodi za odrasle s posebnimi potrebami niso všteti.`,
   },
   {
     q: "Koliko ljudi čaka na dom za starejše?",

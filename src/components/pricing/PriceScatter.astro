@@ -4,14 +4,16 @@
  * land on the same spot and are drawn as one ring with a count.
  */
 import { fmtEur, pricing, type PricingRow } from "@/lib/data";
-import { layouts, markOf, r2, range, tone } from "@/lib/price-chart";
+import { markOf, r2, range, sparse, tone, xAt } from "@/lib/price-chart";
 
 const H = 280;
-const pad = { l: 40, r: 10, t: 12, b: 22 };
+const pad = { t: 12, b: 22 };
 const x0 = Math.floor(Math.min(...pricing.map((p) => p.min)) / 50) * 50;
 const x1 = Math.ceil(Math.max(...pricing.map((p) => p.min)) / 50) * 50;
 const y0 = Math.floor(Math.min(...pricing.map((p) => p.max)) / 100) * 100;
 const y1 = Math.ceil(Math.max(...pricing.map((p) => p.max)) / 100) * 100;
+const X = xAt(x0, x1);
+const Y = (v: number) => r2(H - pad.b - ((v - y0) / (y1 - y0)) * (H - pad.t - pad.b));
 
 const groups = new Map<string, PricingRow[]>();
 for (const p of pricing) {
@@ -20,73 +22,71 @@ for (const p of pricing) {
 }
 // big rings first so single dots stay on top and hoverable
 const marks = [...groups.values()].sort((a, b) => b.length - a.length);
-const radius = (p: PricingRow) => 3 + Math.sqrt(p.room_pricing.length) * 1.5;
+const radius = (p: PricingRow) => r2(3 + Math.sqrt(p.room_pricing.length) * 1.5);
 const tip = (homes: PricingRow[]) =>
   homes.length === 1
     ? `${homes[0].address.city}\n${fmtEur(homes[0].min)} – ${fmtEur(homes[0].max)}, ${homes[0].room_pricing.length} vrst sob`
     : `${fmtEur(homes[0].min)} – ${fmtEur(homes[0].max)}\n${homes.map((h) => h.name).join("\n")}`;
 ---
 
-{
-  layouts().map(({ cls, w }) => {
-    const X = (v: number) => r2(pad.l + ((v - x0) / (x1 - x0)) * (w - pad.l - pad.r));
-    const Y = (v: number) => r2(H - pad.b - ((v - y0) / (y1 - y0)) * (H - pad.t - pad.b));
-    return (
-      <svg class={`w-full ${cls}`} viewBox={`0 0 ${w} ${H}`} role="img" aria-label="Najcenejša proti najdražji sobi po domovih">
-        {range(x0, x1, w < 500 ? 100 : 50).map((v) => (
-          <>
-            <line x1={X(v)} x2={X(v)} y1={pad.t} y2={H - pad.b} class="stroke-border" />
-            <text x={X(v)} y={H - 6} text-anchor="middle" class="fill-muted-foreground font-mono text-[10px]">{fmtEur(v)}</text>
-          </>
-        ))}
-        {range(y0, y1, 100).map((v) => (
-          <>
-            <line x1={pad.l} x2={w - pad.r} y1={Y(v)} y2={Y(v)} class="stroke-border" />
-            <text x={pad.l - 6} y={Y(v) + 3} text-anchor="end" class="fill-muted-foreground font-mono text-[10px]">{v}</text>
-          </>
-        ))}
-        <text x={pad.l + 6} y={pad.t + 10} class="fill-muted-foreground text-[10px]">↑ najdražja soba</text>
-        {marks.map((homes) => {
-          const p = homes[0];
-          const many = homes.length > 1;
-          return (
-            <g
-              class="scatter-mark"
-              data-price-mark={markOf(homes)}
-              data-tip-title={many ? `${homes.length} domov z enakim cenikom` : p.name}
-              data-tip={tip(homes)}
-              tabindex="0"
-              aria-label={many ? `${homes.length} domov: ${fmtEur(p.min)} do ${fmtEur(p.max)}` : `${p.name}: ${fmtEur(p.min)} do ${fmtEur(p.max)}`}
-            >
-              <circle
-                cx={X(p.min)}
-                cy={Y(p.max)}
-                r={many ? radius(p) + 4 : radius(p)}
-                fill={tone(p.min)}
-                fill-opacity={many ? 0.3 : 0.85}
-                stroke={many ? tone(p.min) : "none"}
-                stroke-width="1.5"
-              />
-              {many && (
-                <text x={X(p.min)} y={Y(p.max) + 3.5} text-anchor="middle" class="pointer-events-none fill-foreground text-[10px] font-semibold">
-                  {homes.length}
-                </text>
-              )}
-            </g>
-          );
-        })}
-      </svg>
-    );
-  })
-}
+<!-- padding holds the y-axis labels, drawn outside the (overflow-visible) svg -->
+<div class="pl-10 pr-2.5">
+  <svg class="w-full overflow-visible" height={H} role="img" aria-label="Najcenejša proti najdražji sobi po domovih">
+    {range(x0, x1, 50).map((v, i) => (
+      <g class={sparse(i)}>
+        <line x1={X(v)} x2={X(v)} y1={pad.t} y2={H - pad.b} class="stroke-border" />
+        <text x={X(v)} y={H - 6} text-anchor="middle" class="fill-muted-foreground font-mono text-[10px]">{fmtEur(v)}</text>
+      </g>
+    ))}
+    {range(y0, y1, 100).map((v) => (
+      <>
+        <line x1="0" x2="100%" y1={Y(v)} y2={Y(v)} class="stroke-border" />
+        <text x="-6" y={Y(v) + 3} text-anchor="end" class="fill-muted-foreground font-mono text-[10px]">{v}</text>
+      </>
+    ))}
+    <text x="6" y={pad.t + 10} class="fill-muted-foreground text-[10px]">↑ najdražja soba</text>
+    {marks.map((homes) => {
+      const p = homes[0];
+      const many = homes.length > 1;
+      return (
+        <g
+          class={many ? "scatter-mark many" : "scatter-mark"}
+          data-price-mark={markOf(homes)}
+          data-tip-title={many ? `${homes.length} domov z enakim cenikom` : p.name}
+          data-tip={tip(homes)}
+          tabindex="0"
+          aria-label={many ? `${homes.length} domov: ${fmtEur(p.min)} do ${fmtEur(p.max)}` : `${p.name}: ${fmtEur(p.min)} do ${fmtEur(p.max)}`}
+          style={`color:${tone(p.min)}`}
+        >
+          <circle cx={X(p.min)} cy={Y(p.max)} r={many ? radius(p) + 4 : radius(p)} />
+          {many && (
+            <text x={X(p.min)} y={Y(p.max) + 3.5} text-anchor="middle" class="pointer-events-none fill-foreground text-[10px] font-semibold">
+              {homes.length}
+            </text>
+          )}
+        </g>
+      );
+    })}
+  </svg>
+</div>
 <p class="mt-2 text-xs text-muted-foreground">
   Velikost pike = število vrst sob. Obroč s številko = več domov z enakim cenikom.
 </p>
 
-<style>
+<!-- global: a scoped style would stamp a data-astro-cid attribute on every mark -->
+<style is:global>
   .scatter-mark {
     transition: opacity 200ms;
     outline: none;
+  }
+  .scatter-mark circle {
+    fill: currentColor;
+    fill-opacity: 0.85;
+    stroke-width: 1.5;
+  }
+  .scatter-mark.many circle {
+    fill-opacity: 0.3;
+    stroke: currentColor;
   }
   .scatter-mark:hover circle,
   .scatter-mark:focus-visible circle {

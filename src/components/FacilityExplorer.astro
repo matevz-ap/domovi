@@ -1,6 +1,5 @@
 ---
 import { Card } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select";
@@ -8,22 +7,26 @@ import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { Table, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import Search from "@lucide/astro/icons/search";
 import ChevronsUpDown from "@lucide/astro/icons/chevrons-up-down";
-import { facilities, fmt, fmtEur, legend, pricingByFacility, regionStats, typeLabel, type FacilityType } from "@/lib/data";
+import { facilities, facilityChain, facilityChainOptions, fmt, fmtEur, legend, pricingByFacility, regionCode, regionStats, typeLabel, ZSV_NOTE, type FacilityType } from "@/lib/data";
 
 const regionsSorted = [...regionStats].sort((a, b) => a.name.localeCompare(b.name, "sl"));
 const maxPressure = Math.max(...facilities.map((f) => f.pressure ?? 0));
 const fmt1 = (n: number) => n.toLocaleString("sl-SI", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 
-const rows = [...facilities].sort((a, b) => (b.pressure ?? -1) - (a.pressure ?? -1));
+// default: most free beds first, ties broken by pressure (stable client-side sort keeps this order)
+const rows = [...facilities].sort(
+  (a, b) => (b.freeSpots ?? -1) - (a.freeSpots ?? -1) || (b.pressure ?? -1) - (a.pressure ?? -1),
+);
 
 const columns = [
   { key: "name", label: "Dom", class: "pl-4 sm:pl-6", type: "text" },
+  { key: "kind", label: "Vrsta", class: "hidden sm:table-cell", type: "text" },
   { key: "region", label: "Regija", class: "hidden lg:table-cell", type: "text" },
   { key: "capacity", label: "Postelje", class: "hidden text-right sm:table-cell", type: "num" },
   { key: "free", label: "Prosto", class: "text-right", type: "num" },
   { key: "active", label: "Prošnje", class: "hidden text-right sm:table-cell", type: "num" },
   { key: "price", label: "Cena od", class: "hidden text-right md:table-cell", type: "num" },
-  { key: "pressure", label: "Prošnje na posteljo", class: "pr-4 sm:pr-6 sm:w-[28%] sm:min-w-40", type: "num" },
+  { key: "pressure", label: "Prošnje na posteljo", class: "text-right pr-4 sm:pr-6 sm:w-[28%] sm:min-w-40", type: "num" },
 ];
 const types: FacilityType[] = ["J", "Z", "P"];
 ---
@@ -39,6 +42,7 @@ const types: FacilityType[] = ["J", "Z", "P"];
       </div>
       <p class="max-w-md text-sm leading-relaxed text-muted-foreground">
         {facilities.length} domov in zavodov. Iščite po imenu ali kraju, filtrirajte in razvrščajte s klikom na glavo stolpca.
+        Posebni zavodi (P) so v seznamu, niso pa upoštevani v seštevkih in trendih.
       </p>
     </div>
 
@@ -48,12 +52,16 @@ const types: FacilityType[] = ["J", "Z", "P"];
         <label class="relative flex-1">
           <span class="sr-only">Išči dom</span>
           <Search class="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
-          <Input type="search" placeholder="Išči po imenu ali kraju …" class="data-[size=default]:h-10 data-[size=default]:pl-9" data-filter-q autocomplete="off" />
+          <Input type="search" placeholder="Išči po imenu ali kraju …" class="data-[size=default]:pl-9" data-filter-q autocomplete="off" />
         </label>
         <div class="flex flex-wrap items-center gap-3">
           <NativeSelect data-filter-region aria-label="Regija" class="min-w-44" size="default">
             <NativeSelectOption value="">Vse regije</NativeSelectOption>
             {regionsSorted.map((r) => <NativeSelectOption value={r.name}>{r.name}</NativeSelectOption>)}
+          </NativeSelect>
+          <NativeSelect data-filter-chain aria-label="Izvajalec" class="min-w-40" size="default">
+            <NativeSelectOption value="">Vsi izvajalci</NativeSelectOption>
+            {facilityChainOptions.map((o) => <NativeSelectOption value={o.value}>{o.label} ({o.count})</NativeSelectOption>)}
           </NativeSelect>
           <ToggleGroup variant="outline" defaultValue="all" data-filter-type aria-label="Vrsta zavoda">
             <ToggleGroupItem value="all" class="px-3 text-xs">Vsi</ToggleGroupItem>
@@ -78,15 +86,16 @@ const types: FacilityType[] = ["J", "Z", "P"];
           <TableRow class="hover:bg-transparent">
             {
               columns.map((c) => (
-                <TableHead class={`h-11 ${c.class}`} aria-sort={c.key === "pressure" ? "descending" : "none"} data-col={c.key}>
+                <TableHead class={`h-11 ${c.class}`} aria-sort={c.key === "free" ? "descending" : "none"} data-col={c.key}>
                   <button
                     type="button"
                     data-sort={c.key}
                     data-sort-type={c.type}
                     class={`inline-flex items-center gap-1 font-mono text-[0.68rem] uppercase tracking-[0.14em] text-muted-foreground hover:text-foreground ${c.class.includes("text-right") ? "flex-row-reverse" : ""}`}
                   >
-                    {c.label}
-                    <ChevronsUpDown class="size-3 opacity-60" />
+                    {/* trailing letter-spacing would push right-aligned labels off the digit edge */}
+                    <span class={c.class.includes("text-right") ? "-mr-[0.14em]" : undefined}>{c.label}</span>
+                    <ChevronsUpDown class="size-3 shrink-0 opacity-60" />
                   </button>
                 </TableHead>
               ))
@@ -104,29 +113,39 @@ const types: FacilityType[] = ["J", "Z", "P"];
                   data-name={f.name}
                   data-region={f.region}
                   data-type={f.type}
+                  data-chain={facilityChain(f) ?? ""}
+                  data-kind={typeLabel[f.type]}
                   data-capacity={f.capacity}
                   data-free={f.freeSpots ?? -1}
                   data-active={f.activeApplications ?? -1}
                   data-pressure={f.pressure ?? -1}
                   data-price={price?.min ?? -1}
-                  class={free > 0 ? "bg-free/[0.06]" : undefined}
+                  class={free > 0 ? (f.type === "P" ? "bg-special/[0.06]" : "bg-free/[0.06]") : undefined}
                 >
                   <td class="whitespace-normal py-3 pl-4 sm:max-w-md sm:pl-6">
                     <div class="flex items-start gap-2">
-                      <span class="type-tag" tabindex="0" data-tip={legend?.[f.type] ?? typeLabel[f.type]}>{f.type}</span>
+                      <span class="type-tag sm:hidden" tabindex="0" data-tip={legend?.[f.type] ?? typeLabel[f.type]}>{f.type}</span>
                       <div class="min-w-0">
                         <a href={`/dom/${f.slug}/`} class="font-medium leading-snug underline-offset-2 hover:underline">{f.name}</a>
-                        <p class="text-xs text-muted-foreground lg:hidden">{f.region}</p>
+                        <p class="text-xs text-muted-foreground lg:hidden"><abbr class="font-mono no-underline" title={f.region}>{regionCode(f.region)}</abbr></p>
                       </div>
                     </div>
+                  </td>
+                  <td class="hidden sm:table-cell">
+                    <span class="inline-flex cursor-help items-center gap-2" tabindex="0" data-tip={legend?.[f.type] ?? typeLabel[f.type]}>
+                      <span class="type-tag mt-0 xl:hidden">{f.type}</span>
+                      <span class="hidden text-xs text-muted-foreground xl:inline">{typeLabel[f.type]}</span>
+                    </span>
                   </td>
                   <td class="m hidden lg:table-cell">{f.region}</td>
                   <td class="r hidden sm:table-cell">{fmt(f.capacity)}</td>
                   <td class="text-right">
                     {f.freeSpots === null ? (
                       <span class="text-muted-foreground">—</span>
+                    ) : free > 0 && f.type === "P" ? (
+                      <span class="free-pill sp" tabindex="0" data-tip="Posebni zavod: prosta mesta niso všteta v seštevke in so v vseh dnevnih poročilih enaka.">{free}</span>
                     ) : free > 0 ? (
-                      <Badge shape="pill" class="border-free/25 bg-free/15 font-mono text-free num">{free}</Badge>
+                      <span class="free-pill">{free}</span>
                     ) : (
                       <span class="font-mono text-muted-foreground num">0</span>
                     )}
@@ -141,9 +160,9 @@ const types: FacilityType[] = ["J", "Z", "P"];
                         target={price.sourceUrl ? "_blank" : undefined}
                         rel="noopener"
                         class="font-mono num underline-offset-2 hover:underline"
-                        title={`Najcenejša soba na mesec · cenik ${price.name}`}
+                        title={price.isZsv ? `${ZSV_NOTE} (${price.care_level ?? "najnižja kategorija"})` : `Najcenejša soba na mesec · cenik ${price.name}`}
                       >
-                        {fmtEur(price.min)}
+                        {fmtEur(price.min)}{price.isZsv && <span class="text-special">*</span>}
                       </a>
                     ) : (
                       <span class="text-muted-foreground">—</span>
@@ -176,7 +195,6 @@ const types: FacilityType[] = ["J", "Z", "P"];
 
       <div class="flex items-center justify-between gap-3 border-t border-border px-4 py-3 text-xs text-muted-foreground sm:px-6">
         <span>Prikazanih <strong class="font-mono text-foreground num" data-count>{rows.length}</strong> od {rows.length}</span>
-        <span class="hidden sm:inline">J = javni · Z = zasebni s koncesijo · P = posebni zavod · cena od = najcenejša soba na mesec</span>
       </div>
     </Card>
   </div>
@@ -189,12 +207,13 @@ const types: FacilityType[] = ["J", "Z", "P"];
     const rows = Array.from(root.querySelectorAll<HTMLTableRowElement>("[data-row]"));
     const q = root.querySelector<HTMLInputElement>("[data-filter-q]")!;
     const region = root.querySelector<HTMLSelectElement>("[data-filter-region] select, select[data-filter-region]")!;
+    const chain = root.querySelector<HTMLSelectElement>("[data-filter-chain] select, select[data-filter-chain]")!;
     const typeGroup = root.querySelector<HTMLElement>("[data-filter-type]")!;
     const freeGroup = root.querySelector<HTMLElement>("[data-filter-free]")!;
     const count = root.querySelector<HTMLElement>("[data-count]")!;
     const empty = root.querySelector<HTMLElement>("[data-empty]")!;
 
-    const state = { q: "", region: "", type: "all", free: false, sort: "pressure", dir: -1 };
+    const state = { q: "", region: "", chain: "", type: "all", free: false, sort: "free", dir: -1 };
 
     const apply = () => {
       const needle = state.q.trim().toLocaleLowerCase("sl-SI");
@@ -203,6 +222,7 @@ const types: FacilityType[] = ["J", "Z", "P"];
         const ok =
           (!needle || `${r.dataset.name} ${r.dataset.region}`.toLocaleLowerCase("sl-SI").includes(needle)) &&
           (!state.region || r.dataset.region === state.region) &&
+          (!state.chain || r.dataset.chain === state.chain) &&
           (state.type === "all" || r.dataset.type === state.type) &&
           (!state.free || Number(r.dataset.free) > 0);
         r.hidden = !ok;
@@ -214,7 +234,7 @@ const types: FacilityType[] = ["J", "Z", "P"];
 
     const sort = () => {
       const key = state.sort;
-      const numeric = key !== "name" && key !== "region";
+      const numeric = key !== "name" && key !== "region" && key !== "kind";
       const sorted = [...rows].sort((a, b) => {
         if (numeric) {
           const av = Number(a.dataset[key]);
@@ -224,7 +244,10 @@ const types: FacilityType[] = ["J", "Z", "P"];
           if (bv < 0 && av >= 0) return -1;
           return (av - bv) * state.dir;
         }
-        return a.dataset[key]!.localeCompare(b.dataset[key]!, "sl") * state.dir;
+        return (
+          a.dataset[key]!.localeCompare(b.dataset[key]!, "sl") * state.dir ||
+          a.dataset.name!.localeCompare(b.dataset.name!, "sl")
+        );
       });
       tbody.append(...sorted);
       root.querySelectorAll<HTMLElement>("th[data-col]").forEach((th) => {
@@ -242,6 +265,10 @@ const types: FacilityType[] = ["J", "Z", "P"];
     });
     region.addEventListener("change", () => {
       state.region = region.value;
+      apply();
+    });
+    chain.addEventListener("change", () => {
+      state.chain = chain.value;
       apply();
     });
     typeGroup.addEventListener("toggle-group:change", (e) => {
@@ -271,7 +298,8 @@ const types: FacilityType[] = ["J", "Z", "P"];
     root.querySelector("[data-reset]")?.addEventListener("click", () => {
       q.value = "";
       region.value = "";
-      Object.assign(state, { q: "", region: "", type: "all", free: false });
+      chain.value = "";
+      Object.assign(state, { q: "", region: "", chain: "", type: "all", free: false });
       typeGroup.dispatchEvent(new CustomEvent("toggle-group:set", { detail: { value: "all" } }));
       freeGroup.dispatchEvent(new CustomEvent("toggle-group:set", { detail: { value: [] } }));
       apply();

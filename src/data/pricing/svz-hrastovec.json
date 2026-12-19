@@ -1,0 +1,52 @@
+{
+  "slug": "svz-hrastovec",
+  "name": "SVZ Hrastovec",
+  "address": {
+    "street": "Hrastovec v Slovenskih goricah",
+    "number": "22",
+    "post_code": "2230",
+    "city": "Lenart v Slovenskih goricah"
+  },
+  "effective_date": "2026-03-01",
+  "pricing_system": "zsv",
+  "care_level": "Oskrba I",
+  "room_pricing": [
+    {
+      "room_type": "Triposteljna soba s souporabo sanitarij",
+      "daily_rate": 26.97,
+      "monthly_rate": 820.35
+    },
+    {
+      "room_type": "Dvoposteljna soba s souporabo sanitarij",
+      "daily_rate": 28.39,
+      "monthly_rate": 863.54
+    },
+    {
+      "room_type": "Dvoposteljna soba s kopalnico",
+      "daily_rate": 29.81,
+      "monthly_rate": 906.73
+    },
+    {
+      "room_type": "Enoposteljna soba",
+      "daily_rate": 31.23,
+      "monthly_rate": 949.92
+    },
+    {
+      "room_type": "Enoposteljna soba s kopalnico",
+      "daily_rate": 32.65,
+      "monthly_rate": 993.12
+    },
+    {
+      "room_type": "Dvoposteljna soba – garsonjera s kuhinjo",
+      "daily_rate": 34.07,
+      "monthly_rate": 1036.31
+    }
+  ],
+  "absence_deduction_daily": 7.4,
+  "pricing_page": "https://www.hrastovec.org/index.php/cenik",
+  "_metadata": {
+    "source": "https://www.hrastovec.org/images/2026/Cenik_storitev_institucionalnega_varstva_starejs%CC%8Cih_-od_1.3.2026.pdf",
+    "extractedAt": "2026-12-19T00:00:00.000Z",
+    "script": "manual"
+  }
+}

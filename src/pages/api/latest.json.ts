@@ -1,5 +1,5 @@
 import type { APIRoute } from "astro";
-import { extractedAt, facilities, headline, legend, pricingByFacility, regionStats, reportIsoDate, source } from "@/lib/data";
+import { extractedAt, facilities, headline, isCounted, legend, pricingByFacility, regionStats, reportIsoDate, source, SPECIAL_NOTE } from "@/lib/data";
 import { SITE } from "@/lib/markdown";
 
 export const GET: APIRoute = () =>
@@ -8,6 +8,7 @@ export const GET: APIRoute = () =>
     extractedAt,
     source,
     legend,
+    totalsNote: `${SPECIAL_NOTE} activeApplicants/registeredApplicants are the official figures and include them.`,
     totals: {
       facilities: headline.facilityCount,
       capacity: headline.capacity,
@@ -26,6 +27,7 @@ export const GET: APIRoute = () =>
         name: f.name,
         region: f.region,
         type: f.type,
+        countedInTotals: isCounted(f),
         capacity: f.capacity,
         freeSpots: f.freeSpots,
         activeApplications: f.activeApplications,

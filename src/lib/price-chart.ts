@@ -31,14 +31,18 @@ export const tone = (v: number) => {
 export const markOf = (homes: PricingRow[]) => `|${homes.map((h) => h.slug).join("|")}|`;
 
 /**
- * Drawing widths per breakpoint, close to the real rendered width so SVG text stays ~10–11px.
- * `wide` charts span the full card row on desktop; the others sit in a 2-column grid.
+ * The charts are drawn once (no per-breakpoint copies): the SVG has no viewBox, so
+ * text stays at its real pixel size, and x positions are percentages of the plot width.
+ * Marks that need path data sit in a nested `PLOT` svg stretched to the plot box.
  */
-export const layouts = (wide = false) => [
-  { cls: "hidden lg:block", w: wide ? 1100 : 540 },
-  { cls: "hidden sm:block lg:hidden", w: 680 },
-  { cls: "sm:hidden", w: 340 },
-];
+export const xAt = (lo: number, hi: number) => (v: number) => pct(v - lo, hi - lo);
+
+/** Path-space x for the stretched nested svg (viewBox width `PLOT`). */
+export const PLOT = 1000;
+export const xPath = (lo: number, hi: number) => (v: number) => r2(((v - lo) / (hi - lo)) * PLOT);
+
+/** Every other axis tick is hidden on phones, where the plot is narrow. */
+export const sparse = (i: number) => (i % 2 ? "max-sm:hidden" : undefined);
 
 export type RoomCategory = "shared" | "double" | "single" | "apartment";
 

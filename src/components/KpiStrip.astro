@@ -1,6 +1,6 @@
 ---
 import Sparkline from "./Sparkline.astro";
-import { fmt, fmtPct, fmtSigned, headline, trend } from "@/lib/data";
+import { fmt, fmtPct, fmtSigned, headline, SPECIAL_NOTE, trend } from "@/lib/data";
 
 const last90 = trend.slice(-90);
 
@@ -49,7 +49,7 @@ const toneClass: Record<Tone, string> = {
 ---
 
 <section class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8" aria-label="Ključni podatki">
-  <div class="grid border-t border-foreground sm:grid-cols-2 lg:grid-cols-4">
+  <div class="grid sm:grid-cols-2 lg:grid-cols-4">
     {
       cards.map((c, i) => (
         <div
@@ -73,4 +73,7 @@ const toneClass: Record<Tone, string> = {
       ))
     }
   </div>
+  <p class="mt-3 text-xs text-muted-foreground" title={SPECIAL_NOTE}>
+    Brez {headline.specialCount} posebnih zavodov za odrasle s posebnimi potrebami. Aktivni prosilci so uradna številka in jih vključujejo.
+  </p>
 </section>
