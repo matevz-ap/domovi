@@ -1,0 +1,267 @@
+import chartDataRaw from "../data/chart.json";
+
+export type FacilityType = "J" | "Z" | "P";
+
+export interface Facility {
+  id: number;
+  type: FacilityType;
+  name: string;
+  capacity: number;
+  freeSpots: number | null;
+  registeredApplications: number | string | null;
+  activeApplications: number | null;
+}
+
+interface Totals {
+  capacity: number;
+  freeSpots: number;
+  registered: number;
+  active: number;
+}
+
+export interface Region {
+  name: string;
+  facilities: Facility[];
+  totals: {
+    totalApplications: Totals;
+    totalApplicants: { registered: number; active: number };
+  };
+}
+
+interface Report {
+  extractedAt: string;
+  _metadata: { source: string; extractedAt: string };
+  data: {
+    reportDate: string;
+    legend: Record<FacilityType, string>;
+    regions: Region[];
+    grandTotals: {
+      allApplications: Totals;
+      allApplicants: { registered: number; active: number };
+    };
+  };
+}
+
+export interface RoomPrice {
+  room_type: string;
+  daily_rate: number;
+  monthly_rate: number;
+}
+
+export interface PricingEntry {
+  name: string;
+  address: { city: string };
+  effective_date: string;
+  room_pricing: RoomPrice[];
+}
+
+export interface TrendPoint {
+  date: string;
+  freeSpots: number;
+  activeApplications: number;
+}
+
+/* ---------- formatting ---------- */
+
+export const fmt = (n: number) => n.toLocaleString("sl-SI");
+export const fmtPct = (n: number, digits = 1) =>
+  `${n.toLocaleString("sl-SI", { minimumFractionDigits: digits, maximumFractionDigits: digits })} %`;
+export const fmtEur = (n: number, digits = 0) =>
+  n.toLocaleString("sl-SI", {
+    style: "currency",
+    currency: "EUR",
+    minimumFractionDigits: digits,
+    maximumFractionDigits: digits,
+  });
+export const fmtSigned = (n: number) =>
+  `${n > 0 ? "+" : n < 0 ? "−" : "±"}${fmt(Math.abs(n))}`;
+
+const LOWER_WORDS = new Set(["na", "pri", "ob", "v"]);
+export const titleCase = (s: string) =>
+  s
+    .toLocaleLowerCase("sl-SI")
+    .split(" ")
+    .map((w, i) =>
+      i > 0 && LOWER_WORDS.has(w) ? w : w.charAt(0).toLocaleUpperCase("sl-SI") + w.slice(1),
+    )
+    .join(" ")
+    // "Novo Mesto" reads oddly in Slovenian – only first word capitalised
+    .replace(/^Novo Mesto$/, "Novo mesto");
+
+export const shortDate = (iso: string) => {
+  const [, m, d] = iso.split("-");
+  return `${Number(d)}. ${Number(m)}.`;
+};
+
+/* ---------- loading ---------- */
+
+const reportModules = import.meta.glob<Report>("../data/*.json", {
+  eager: true,
+  import: "default",
+});
+
+const reports = Object.entries(reportModules)
+  .filter(([path]) => /\/\d{4}-\d{2}-\d{2}\.json$/.test(path))
+  .map(([path, mod]) => ({ date: path.match(/(\d{4}-\d{2}-\d{2})\.json$/)![1], report: mod }))
+  .sort((a, b) => a.date.localeCompare(b.date));
+
+if (reports.length === 0) throw new Error("No data files found");
+
+const latest = reports[reports.length - 1];
+const previous = reports.length > 1 ? reports[reports.length - 2] : null;
+
+export const report = latest.report;
+export const reportIsoDate = latest.date;
+export const { reportDate, regions, grandTotals, legend } = report.data;
+export const source = report._metadata.source;
+export const extractedAt = report._metadata.extractedAt;
+
+const { allApplications, allApplicants } = grandTotals;
+
+export const trend: TrendPoint[] = (chartDataRaw as TrendPoint[])
+  .slice()
+  .sort((a, b) => a.date.localeCompare(b.date));
+
+/* ---------- headline numbers ---------- */
+
+const prevTotals = previous?.report.data.grandTotals;
+
+const pointDaysAgo = (days: number) => {
+  const target = new Date(reportIsoDate);
+  target.setDate(target.getDate() - days);
+  const iso = target.toISOString().slice(0, 10);
+  // last point on or before target
+  return [...trend].reverse().find((p) => p.date <= iso) ?? trend[0];
+};
+const monthAgo = pointDaysAgo(30);
+
+export const headline = {
+  capacity: allApplications.capacity,
+  freeSpots: allApplications.freeSpots,
+  occupied: allApplications.capacity - allApplications.freeSpots,
+  occupancy: ((allApplications.capacity - allApplications.freeSpots) / allApplications.capacity) * 100,
+  activeApplications: allApplications.active,
+  registeredApplications: allApplications.registered,
+  activeApplicants: allApplicants.active,
+  registeredApplicants: allApplicants.registered,
+  applicantsPerSpot:
+    allApplications.freeSpots > 0
+      ? Math.round(allApplicants.active / allApplications.freeSpots)
+      : allApplicants.active,
+  applicationsPerApplicant: allApplications.active / allApplicants.active,
+  facilityCount: regions.reduce((acc, r) => acc + r.facilities.length, 0),
+  change: prevTotals
+    ? {
+        freeSpots: allApplications.freeSpots - prevTotals.allApplications.freeSpots,
+        activeApplications: allApplications.active - prevTotals.allApplications.active,
+        activeApplicants: allApplicants.active - prevTotals.allApplicants.active,
+      }
+    : null,
+  month: {
+    since: monthAgo.date,
+    activeApplications: allApplications.active - monthAgo.activeApplications,
+    freeSpots: allApplications.freeSpots - monthAgo.freeSpots,
+  },
+};
+
+/* ---------- facilities ---------- */
+
+export interface FacilityRow extends Facility {
+  region: string;
+  pressure: number | null; // active applications per bed
+}
+
+export const facilities: FacilityRow[] = regions.flatMap((r) =>
+  r.facilities.map((f) => ({
+    ...f,
+    region: titleCase(r.name),
+    pressure:
+      typeof f.activeApplications === "number" && f.capacity > 0
+        ? f.activeApplications / f.capacity
+        : null,
+  })),
+);
+
+export const facilitiesWithSpots = facilities
+  .filter((f) => (f.freeSpots ?? 0) > 0)
+  .sort((a, b) => (b.freeSpots ?? 0) - (a.freeSpots ?? 0));
+
+export const typeLabel: Record<FacilityType, string> = {
+  J: "Javni",
+  Z: "Koncesija",
+  P: "Posebni",
+};
+
+/* ---------- regions ---------- */
+
+// per-region daily history of active applications, from every daily report
+const regionHistory = new Map<string, number[]>();
+for (const { report: r } of reports) {
+  for (const reg of r.data.regions ?? []) {
+    const arr = regionHistory.get(reg.name) ?? [];
+    arr.push(reg.totals.totalApplications.active);
+    regionHistory.set(reg.name, arr);
+  }
+}
+
+export const regionStats = regions
+  .map((r) => {
+    const t = r.totals.totalApplications;
+    const history = (regionHistory.get(r.name) ?? []).slice(-90);
+    return {
+      key: r.name,
+      name: titleCase(r.name),
+      capacity: t.capacity,
+      freeSpots: t.freeSpots,
+      active: t.active,
+      applicants: r.totals.totalApplicants.active,
+      occupancy: ((t.capacity - t.freeSpots) / t.capacity) * 100,
+      pressure: t.active / t.capacity,
+      facilityCount: r.facilities.length,
+      history,
+      change: history.length > 1 ? history[history.length - 1] - history[0] : 0,
+    };
+  })
+  .sort((a, b) => b.pressure - a.pressure);
+
+/* ---------- pricing ---------- */
+
+const pricingModules = import.meta.glob<PricingEntry>("../data/pricing/*.json", {
+  eager: true,
+  import: "default",
+});
+
+const UNKNOWN = /^(neznano|unknown|n\/a)?$/i;
+const isShouting = (w: string) => w.length > 2 && /\p{L}/u.test(w) && w === w.toLocaleUpperCase("sl-SI");
+const KEEP_CAPS = new Set(["DEOS", "PE", "DSO", "DU", "CSO"]);
+/** "DOM STAREJŠIH HRASTNIK" → "Dom starejših Hrastnik"-ish; leaves mixed case alone */
+const tidyName = (s: string) => {
+  const words = s.split(" ");
+  if (words.every((w) => !/\p{L}/u.test(w) || isShouting(w) || w.length <= 2)) return titleCase(s);
+  return words
+    .map((w) => (isShouting(w) && !KEEP_CAPS.has(w.replace(/\W/g, "")) ? titleCase(w) : w))
+    .join(" ");
+};
+
+export const pricing = Object.values(pricingModules)
+  // skip entries the extractor could not identify
+  .filter((p) => p.room_pricing?.length && !UNKNOWN.test(p.address?.city?.trim() ?? ""))
+  .map((p) => {
+    const rooms = [...p.room_pricing].sort((a, b) => a.monthly_rate - b.monthly_rate);
+    return {
+      ...p,
+      name: tidyName(p.name),
+      address: { ...p.address, city: tidyName(p.address.city) },
+      room_pricing: rooms,
+      min: rooms[0].monthly_rate,
+      max: rooms[rooms.length - 1].monthly_rate,
+    };
+  })
+  .sort((a, b) => a.min - b.min);
+
+export const pricingExtent = pricing.length
+  ? {
+      min: Math.min(...pricing.map((p) => p.min)),
+      max: Math.max(...pricing.map((p) => p.max)),
+    }
+  : { min: 0, max: 0 };
