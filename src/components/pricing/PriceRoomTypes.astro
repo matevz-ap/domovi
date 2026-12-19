@@ -1,0 +1,62 @@
+---
+/** Every room of every home, grouped by room type: what a private room costs extra. */
+import { fmtEur, pricing } from "@/lib/data";
+import { layouts, ROOM_CATEGORIES, median, r2, range, roomCategory } from "@/lib/price-chart";
+
+const rows = ROOM_CATEGORIES.map((c, i) => {
+  const rooms = pricing.flatMap((p) =>
+    p.room_pricing.filter((r) => roomCategory(r.room_type) === c.id).map((r) => ({ p, rate: r.monthly_rate, type: r.room_type })),
+  );
+  return { ...c, rooms, mid: median(rooms.map((r) => r.rate)), t: Math.round((i / (ROOM_CATEGORIES.length - 1)) * 100) };
+}).filter((r) => r.rooms.length);
+
+const all = rows.flatMap((r) => r.rooms.map((x) => x.rate));
+const x0 = Math.floor(Math.min(...all) / 100) * 100;
+const x1 = Math.ceil(Math.max(...all) / 100) * 100;
+const ROW = 44;
+const H = rows.length * ROW + 22;
+const step = rows.length > 1 ? rows.at(-1)!.mid - rows[0].mid : 0;
+---
+
+{
+  layouts(true).map(({ cls, w }) => {
+    const pad = { l: w < 500 ? 122 : 140, r: 52 };
+    const X = (v: number) => r2(pad.l + ((v - x0) / (x1 - x0)) * (w - pad.l - pad.r));
+    return (
+      <svg class={`w-full ${cls}`} viewBox={`0 0 ${w} ${H}`} role="img" aria-label="Cene sob po vrsti sobe">
+        {range(x0, x1, w < 500 ? 400 : 200).map((v) => (
+          <>
+            <line x1={X(v)} x2={X(v)} y1="0" y2={rows.length * ROW} class="stroke-border" />
+            <text x={X(v)} y={H - 6} text-anchor="middle" class="fill-muted-foreground font-mono text-[10px]">{fmtEur(v)}</text>
+          </>
+        ))}
+        {rows.map((row, i) => {
+          const y = i * ROW + ROW / 2;
+          const color = `color-mix(in oklch, var(--free), var(--wait) ${row.t}%)`;
+          return (
+            <g>
+              <text x="0" y={y + 4} class="fill-foreground text-[11px]">{row.label}</text>
+              {row.rooms.map((r) => (
+                <line x1={X(r.rate)} x2={X(r.rate)} y1={y - 12} y2={y + 12} stroke={color} stroke-opacity="0.4" stroke-width="1.5" />
+              ))}
+              <circle
+                cx={X(row.mid)}
+                cy={y}
+                r="5.5"
+                class="fill-foreground stroke-card"
+                stroke-width="2"
+                data-tip-title={`${row.label}: mediana ${fmtEur(row.mid)}`}
+                data-tip={`${row.rooms.length} sob v cenikih`}
+              />
+              <text x={w - pad.r + 8} y={y + 3.5} class="fill-foreground font-mono text-[10px]">{fmtEur(row.mid)}</text>
+            </g>
+          );
+        })}
+      </svg>
+    );
+  })
+}
+<p class="mt-2 text-xs text-muted-foreground">
+  Vsaka črtica je ena soba v ceniku, pika je mediana. Od skupne sobe do apartmaja je razlika v mediani približno{" "}
+  <strong class="font-mono text-foreground num">{fmtEur(step)}</strong> na mesec. Vrste sob so razvrščene po imenu v ceniku.
+</p>

@@ -1,0 +1,114 @@
+---
+/**
+ * "What can I afford?" — share of homes with at least one room (and with every room)
+ * under a monthly budget. Curves are drawn at build time; the slider only moves a marker.
+ */
+import { fmtEur, pricing } from "@/lib/data";
+import { layouts, median, r2, range } from "@/lib/price-chart";
+
+const N = pricing.length;
+const lo = Math.floor(Math.min(...pricing.map((p) => p.min)) / 50) * 50;
+const hi = Math.ceil(Math.max(...pricing.map((p) => p.max)) / 100) * 100;
+const start = Math.round(median(pricing.map((p) => p.min)) / 10) * 10;
+const H = 200;
+const pad = { l: 28, r: 8, t: 10, b: 22 };
+
+const geo = (w: number) => {
+  const X = (v: number) => r2(pad.l + ((v - lo) / (hi - lo)) * (w - pad.l - pad.r));
+  const Y = (n: number) => r2(H - pad.b - (n / N) * (H - pad.t - pad.b));
+  const step = (values: number[]) => {
+    const v = [...values].sort((a, b) => a - b);
+    let d = `M${X(lo)},${Y(0)}`;
+    v.forEach((x, i) => (d += `H${X(x)}V${Y(i + 1)}`));
+    return d + `H${X(hi)}`;
+  };
+  return { X, Y, any: step(pricing.map((p) => p.min)), all: step(pricing.map((p) => p.max)) };
+};
+---
+
+<div data-budget data-lo={lo} data-hi={hi} data-n={N} data-prices={JSON.stringify(pricing.map((p) => [p.min, p.max]))}>
+  <label class="flex items-center gap-4 text-sm">
+    <span class="hidden shrink-0 text-muted-foreground sm:inline">Mesečni proračun</span>
+    <input type="range" min={lo} max={hi} step="10" value={start} class="min-w-0 flex-1" style="accent-color:var(--wait)" data-budget-input />
+    <strong class="shrink-0 text-right font-mono num" data-budget-value>{fmtEur(start)}</strong>
+  </label>
+  <p class="mt-3 text-sm leading-relaxed text-muted-foreground" data-budget-text aria-live="polite"></p>
+
+  {
+    layouts(true).map(({ cls, w }) => {
+      const g = geo(w);
+      return (
+        <svg class={`mt-4 w-full ${cls}`} viewBox={`0 0 ${w} ${H}`} data-budget-svg data-w={w} data-l={pad.l} data-r={pad.r} role="img" aria-label="Število domov pod izbranim proračunom">
+          {range(Math.ceil(lo / 100) * 100, hi, w < 500 ? 200 : 100).map((v) => (
+            <>
+              <line x1={g.X(v)} x2={g.X(v)} y1={pad.t} y2={H - pad.b} class="stroke-border" />
+              <text x={g.X(v)} y={H - 6} text-anchor="middle" class="fill-muted-foreground font-mono text-[10px]">{fmtEur(v)}</text>
+            </>
+          ))}
+          {[0, Math.round(N / 2), N].map((n) => (
+            <text x={pad.l - 6} y={g.Y(n) + 3} text-anchor="end" class="fill-muted-foreground font-mono text-[10px]">{n}</text>
+          ))}
+          <path d={`${g.any}V${g.Y(0)}Z`} class="fill-free/15" />
+          <path d={g.any} fill="none" class="stroke-free" stroke-width="2" />
+          <path d={g.all} fill="none" class="stroke-wait" stroke-width="2" />
+          <line data-budget-line y1={pad.t} y2={H - pad.b} class="stroke-foreground" stroke-dasharray="3 3" />
+          <circle data-budget-dot r="4" class="fill-free" />
+          <text data-budget-label class="fill-foreground text-[11px]" />
+        </svg>
+      );
+    })
+  }
+
+  <div class="mt-3 flex flex-wrap gap-x-6 gap-y-2 text-xs text-muted-foreground">
+    <span class="inline-flex items-center gap-2"><span class="h-0.5 w-5 bg-free"></span>dom ima vsaj eno sobo pod proračunom</span>
+    <span class="inline-flex items-center gap-2"><span class="h-0.5 w-5 bg-wait"></span>vse sobe doma so pod proračunom</span>
+  </div>
+</div>
+
+<script>
+  for (const root of document.querySelectorAll<HTMLElement>("[data-budget]")) {
+    const lo = Number(root.dataset.lo);
+    const hi = Number(root.dataset.hi);
+    const n = Number(root.dataset.n);
+    const prices: [number, number][] = JSON.parse(root.dataset.prices!);
+    const input = root.querySelector<HTMLInputElement>("[data-budget-input]")!;
+    const value = root.querySelector<HTMLElement>("[data-budget-value]")!;
+    const text = root.querySelector<HTMLElement>("[data-budget-text]")!;
+    const svgs = Array.from(root.querySelectorAll<SVGSVGElement>("[data-budget-svg]"));
+    const eur = (v: number) => `${v.toLocaleString("sl-SI")} €`;
+
+    const draw = () => {
+      const b = Number(input.value);
+      const any = prices.filter(([min]) => min <= b).length;
+      const all = prices.filter(([, max]) => max <= b).length;
+      value.textContent = eur(b);
+      text.innerHTML =
+        any === 0
+          ? `Pri <b class="text-foreground">${eur(b)}</b> ni nobenega doma s tako poceni sobo.`
+          : `Pri <b class="text-foreground">${eur(b)}</b> ima <b class="text-foreground">${any}</b> od ${n} domov vsaj eno sobo pod to ceno` +
+            (all ? `, v <b class="text-foreground">${all}</b> bi si lahko privoščili katerokoli sobo.` : ", nobena soba pa ni pod to ceno v vseh domovih.");
+
+      for (const svg of svgs) {
+        const w = Number(svg.dataset.w), l = Number(svg.dataset.l), r = Number(svg.dataset.r);
+        const [, , , h] = svg.getAttribute("viewBox")!.split(" ").map(Number);
+        const x = l + ((b - lo) / (hi - lo)) * (w - l - r);
+        const y = h - 22 - (any / n) * (h - 10 - 22);
+        const line = svg.querySelector("[data-budget-line]")!;
+        line.setAttribute("x1", String(x));
+        line.setAttribute("x2", String(x));
+        const dot = svg.querySelector("[data-budget-dot]")!;
+        dot.setAttribute("cx", String(x));
+        dot.setAttribute("cy", String(y));
+        const label = svg.querySelector<SVGTextElement>("[data-budget-label]")!;
+        const right = x > w * 0.7;
+        label.setAttribute("x", String(right ? x - 8 : x + 8));
+        label.setAttribute("y", String(Math.max(22, y - 8)));
+        label.setAttribute("text-anchor", right ? "end" : "start");
+        label.textContent = `${any} domov`;
+      }
+    };
+    input.addEventListener("input", draw);
+    draw();
+  }
+</script>
+

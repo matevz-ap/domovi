@@ -309,6 +309,15 @@ const tidyName = (s: string) => {
 const pricingSources = pricingSourcesRaw as PricingSource[];
 const sourceBySlug = new Map(pricingSources.map((s) => [s.slug, s]));
 const regionByKey = new Map(facilities.map((f) => [f.key, f.region]));
+const typeByKey = new Map(facilities.map((f) => [f.key, f.type]));
+
+/** Provider chains running several homes, matched by price-list slug. */
+export const PRICING_CHAINS = [
+  { id: "deos", name: "DEOS" },
+  { id: "senecura", name: "SeneCura" },
+  { id: "mavida", name: "Mavida" },
+  { id: "vitadom", name: "Vitadom" },
+] as const;
 
 /** Price lists before this date are the first ones under the long-term care law. */
 export const PRICING_BASELINE = "2025-12-01";
@@ -330,6 +339,11 @@ export const pricing = Object.values(pricingModules)
       max: rooms[rooms.length - 1].monthly_rate,
       facilityKeys,
       regions,
+      ownership: (() => {
+        const types = facilityKeys.map((k) => typeByKey.get(k));
+        return types.includes("Z") ? "Z" : types.includes("J") ? "J" : (types[0] ?? null);
+      })() as FacilityType | null,
+      chain: PRICING_CHAINS.find((c) => p.slug.startsWith(`${c.id}-`))?.id ?? null,
       sourceUrl: p._metadata?.source ?? source?.pdf_url ?? null,
       isNew: Boolean(p.effective_date && p.effective_date > PRICING_BASELINE),
     };
@@ -337,6 +351,17 @@ export const pricing = Object.values(pricingModules)
   .sort((a, b) => a.min - b.min);
 
 export type PricingRow = (typeof pricing)[number];
+
+/** Options for the provider filter: ownership first, then chains (with counts). */
+export const pricingProviders = [
+  { value: "own:J", label: "Javni domovi", count: pricing.filter((p) => p.ownership === "J").length },
+  { value: "own:Z", label: "Koncesionarji", count: pricing.filter((p) => p.ownership === "Z").length },
+  ...PRICING_CHAINS.map((c) => ({
+    value: `chain:${c.id}`,
+    label: c.name,
+    count: pricing.filter((p) => p.chain === c.id).length,
+  })),
+].filter((o) => o.count > 0);
 
 /** Cheapest price list per official facility key. */
 export const pricingByFacility = new Map<string, PricingRow>();

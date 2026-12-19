@@ -1,0 +1,107 @@
+---
+/**
+ * Dot histogram of every home's cheapest room: one square per home in 10 € bins.
+ * Plain HTML (flex columns), so it is responsive without any measuring.
+ */
+import { fmtEur, pricing } from "@/lib/data";
+import { markOf, median, pct, range, tone } from "@/lib/price-chart";
+
+const BIN = 10;
+const lo = Math.floor(Math.min(...pricing.map((p) => p.min)) / 50) * 50;
+const hi = Math.ceil((Math.max(...pricing.map((p) => p.min)) + 1) / 50) * 50;
+const bins = range(lo, hi - BIN, BIN).map((from) => ({
+  from,
+  homes: pricing.filter((p) => p.min >= from && p.min < from + BIN).sort((a, b) => a.min - b.min),
+}));
+const n = bins.length;
+const tallest = bins.reduce((a, b) => (b.homes.length > a.homes.length ? b : a));
+const mid = median(pricing.map((p) => p.min));
+const at = (v: number) => pct(v - lo, hi - lo);
+
+// call out the big same-price block, if there is one
+const samePrice = tallest.homes.filter((h) => h.min.toFixed(2) === tallest.homes.at(-1)!.min.toFixed(2));
+const fmtFull = (v: number) => fmtEur(v, 2);
+---
+
+<div class="relative">
+  <!-- gridlines + median -->
+  <div class="pointer-events-none absolute inset-0">
+    {range(lo, hi, 50).map((v) => <span class="absolute inset-y-0 w-px bg-border/60" style={`left:${at(v)}`} />)}
+    <span class="absolute -top-2 bottom-0 border-l border-dashed border-foreground/40" style={`left:${at(mid)}`} />
+  </div>
+
+  <div class="relative grid items-end gap-x-[2px]" style={`grid-template-columns:repeat(${n},minmax(0,1fr))`}>
+    {
+      bins.map((b) => (
+        <div class="relative flex flex-col-reverse items-center gap-[2px]">
+          {b.homes.map((p) => (
+            <a
+              href={p.sourceUrl ?? undefined}
+              target={p.sourceUrl ? "_blank" : undefined}
+              rel={p.sourceUrl ? "noopener" : undefined}
+              class="hist-sq"
+              style={`background:${tone(p.min)}`}
+              aria-label={`${p.name}: od ${fmtFull(p.min)} na mesec`}
+              data-tip-title={p.name}
+              data-tip={`${p.address.city}\nod ${fmtFull(p.min)} / mesec${p.room_pricing.length > 1 ? `\n${p.room_pricing.length} vrst sob, do ${fmtEur(p.max)}` : ""}`}
+              data-price-mark={markOf([p])}
+            />
+          ))}
+          {b === tallest && samePrice.length >= 6 && (
+            <span class="absolute top-0 right-full mr-2 hidden whitespace-nowrap sm:block text-right text-xs leading-tight text-muted-foreground">
+              <strong class="font-mono text-foreground num">{samePrice.length}</strong> domov z isto ceno
+              <br />
+              <span class="font-mono num">{fmtFull(samePrice[0].min)}</span> →
+            </span>
+          )}
+        </div>
+      ))
+    }
+  </div>
+</div>
+
+<!-- axis -->
+<div class="relative mt-2 h-4 font-mono text-[0.68rem] text-muted-foreground num">
+  {
+    range(lo, hi, 50).map((v, i, all) => (
+      <span
+        class={`absolute ${i === 0 ? "" : i === all.length - 1 ? "-translate-x-full" : "-translate-x-1/2"} ${i % 2 && i !== all.length - 1 ? "hidden sm:inline" : ""}`}
+        style={`left:${at(v)}`}
+      >
+        {fmtEur(v)}
+      </span>
+    ))
+  }
+</div>
+
+<div class="mt-5 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-muted-foreground">
+  <span class="inline-flex items-center gap-2">
+    <span class="size-2.5 rounded-[2px] bg-free"></span>
+    <span class="h-1 w-10 rounded-full bg-gradient-to-r from-free to-wait"></span>
+    <span class="size-2.5 rounded-[2px] bg-wait"></span>
+    en kvadratek = en dom, njegova najcenejša soba
+  </span>
+  <span class="inline-flex items-center gap-2">
+    <span class="h-3 border-l border-dashed border-foreground/50"></span>
+    mediana {fmtEur(mid)}
+  </span>
+</div>
+
+<style>
+  .hist-sq {
+    display: block;
+    width: 100%;
+    max-width: 14px;
+    aspect-ratio: 1;
+    border-radius: 2px;
+    transition:
+      scale 150ms,
+      opacity 200ms;
+  }
+  .hist-sq:hover,
+  .hist-sq:focus-visible {
+    scale: 1.5;
+    outline: none;
+    z-index: 1;
+  }
+</style>

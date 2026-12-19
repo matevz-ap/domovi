@@ -200,6 +200,20 @@
     @apply bg-wait;
   }
 
+  /* pricing charts: marks dimmed / ringed by the shared search + filters */
+  [data-price-mark][data-dim] {
+    opacity: 0.12;
+  }
+  a[data-price-mark][data-hit] {
+    box-shadow: 0 0 0 2px var(--foreground);
+    z-index: 1;
+  }
+  svg [data-price-mark][data-hit],
+  svg [data-price-mark][data-hit] circle {
+    stroke: var(--foreground);
+    stroke-width: 2;
+  }
+
   /* compact data tables: style cells from the table instead of per cell */
   .dtable tr {
     @apply border-b border-border/50 transition-colors hover:bg-muted/50;

@@ -7,13 +7,18 @@ import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select"
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { Table, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import Search from "@lucide/astro/icons/search";
-import PriceSwarm from "@/components/PriceSwarm.astro";
+import TriangleAlert from "@lucide/astro/icons/triangle-exclamation-point";
+import PriceHistogram from "@/components/pricing/PriceHistogram.astro";
+import PriceBudget from "@/components/pricing/PriceBudget.astro";
+import PriceScatter from "@/components/pricing/PriceScatter.astro";
+import PriceRegions from "@/components/pricing/PriceRegions.astro";
+import PriceRoomTypes from "@/components/pricing/PriceRoomTypes.astro";
 import {
   fmtEur,
   pricing,
   pricingCoverage,
   pricingExtent,
-  pricingGaps,
+  pricingProviders,
   regionStats,
   type PricingRow,
 } from "@/lib/data";
@@ -40,7 +45,6 @@ const fmtDate = (iso: string | null) => {
   const [y, m, d] = iso.split("-");
   return `${Number(d)}. ${Number(m)}. ${y}`;
 };
-const newCount = pricing.filter((p) => p.isNew).length;
 const regionsSorted = [...regionStats].sort((a, b) => a.name.localeCompare(b.name, "sl"));
 
 // filter attributes shared by the range rows and the table rows
@@ -48,6 +52,7 @@ const filterAttrs = (p: PricingRow) => ({
   "data-pricing-item": p.slug,
   "data-search": `${p.name} ${p.address.city} ${p.regions.join(" ")}`.toLocaleLowerCase("sl-SI"),
   "data-regions": `|${p.regions.join("|")}|`,
+  "data-provider": `|own:${p.ownership ?? ""}|chain:${p.chain ?? ""}|`,
 });
 ---
 
@@ -86,10 +91,10 @@ const filterAttrs = (p: PricingRow) => ({
       </svg>
 
       <div data-pricing>
-        <Tabs defaultValue="swarm" class="mt-10">
+        <Tabs defaultValue="overview" class="mt-10">
           <div class="flex flex-col gap-3 lg:flex-row lg:items-center">
             <TabsList>
-              <TabsTrigger value="swarm" class="px-3">Pregled</TabsTrigger>
+              <TabsTrigger value="overview" class="px-3">Pregled</TabsTrigger>
               <TabsTrigger value="range" class="px-3">Razpon cen</TabsTrigger>
               <TabsTrigger value="table" class="px-3">Vse sobe</TabsTrigger>
             </TabsList>
@@ -109,12 +114,18 @@ const filterAttrs = (p: PricingRow) => ({
                 <NativeSelectOption value="">Vse regije</NativeSelectOption>
                 {regionsSorted.map((r) => <NativeSelectOption value={r.name}>{r.name}</NativeSelectOption>)}
               </NativeSelect>
+              <NativeSelect data-pricing-provider aria-label="Izvajalec" class="min-w-44" size="default">
+                <NativeSelectOption value="">Vsi izvajalci</NativeSelectOption>
+                {pricingProviders.map((o) => (
+                  <NativeSelectOption value={o.value}>{o.label} ({o.count})</NativeSelectOption>
+                ))}
+              </NativeSelect>
             </div>
           </div>
 
-          <TabsContent value="swarm" animation="fade" class="mt-4">
-            <Card class="gap-0 px-4 pt-8 pb-5 shadow-none sm:px-6">
-              <PriceSwarm />
+          <TabsContent value="overview" animation="fade" class="mt-4">
+            <Card class="gap-0 px-4 pt-6 pb-5 shadow-none sm:px-6">
+              <PriceHistogram />
             </Card>
           </TabsContent>
 
@@ -260,46 +271,37 @@ const filterAttrs = (p: PricingRow) => ({
             </Card>
           </TabsContent>
         </Tabs>
+
+        <div class="mt-4 grid gap-4 lg:grid-cols-2">
+          <Card class="gap-0 px-4 py-6 shadow-none sm:px-6 lg:col-span-2">
+            <h3 class="font-display text-xl font-medium tracking-tight">Koliko si lahko privoščim?</h3>
+            <p class="mt-1 mb-5 text-sm text-muted-foreground">Premakni drsnik na svoj mesečni proračun za nastanitev in prehrano.</p>
+            <PriceBudget />
+          </Card>
+          <Card class="gap-0 px-4 py-6 shadow-none sm:px-6">
+            <h3 class="font-display text-xl font-medium tracking-tight">Po regijah</h3>
+            <p class="mt-1 mb-5 text-sm text-muted-foreground">Najcenejša soba vsakega doma, regije razvrščene od najcenejše.</p>
+            <PriceRegions />
+          </Card>
+          <Card class="gap-0 px-4 py-6 shadow-none sm:px-6">
+            <h3 class="font-display text-xl font-medium tracking-tight">Vstopna in najvišja cena</h3>
+            <p class="mt-1 mb-5 text-sm text-muted-foreground">Ali je dom, ki je poceni za vstop, poceni tudi v najdražji sobi?</p>
+            <PriceScatter />
+          </Card>
+          <Card class="gap-0 px-4 py-6 shadow-none sm:px-6 lg:col-span-2">
+            <h3 class="font-display text-xl font-medium tracking-tight">Koliko stane zasebnost?</h3>
+            <p class="mt-1 mb-5 text-sm text-muted-foreground">Vse sobe iz vseh cenikov, po vrsti sobe.</p>
+            <PriceRoomTypes />
+          </Card>
+        </div>
       </div>
 
-      <div class="mt-6 grid gap-4 text-sm md:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)]">
-        <div class="leading-relaxed text-muted-foreground">
-          <p>
-            Večina cenikov velja od 1. 12. 2025, ko je začel veljati zakon o dolgotrajni oskrbi.
-            {newCount > 0 && (
-              <>
-                {" "}
-                <strong class="font-mono text-foreground num">{newCount}</strong> domov je od takrat objavilo nov cenik
-                (oznaka <span class="text-free">nov cenik</span>).
-              </>
-            )}
-          </p>
-          <p class="mt-2">
-            Cene so povzete iz uradnih cenikov in lahko vsebujejo napake. Pred odločitvijo preverite cenik na strani doma.
-          </p>
-        </div>
-        {pricingGaps.length > 0 && (
-          <details class="group rounded-lg border border-border px-4 py-3">
-            <summary class="cursor-pointer list-none text-muted-foreground marker:hidden">
-              <span class="font-medium text-foreground">{pricingGaps.length} domov brez cenika dolgotrajne oskrbe</span>
-              <span class="ml-1 group-open:hidden">· prikaži</span>
-            </summary>
-            <ul class="mt-3 grid gap-x-6 gap-y-1.5 text-xs sm:grid-cols-2">
-              {pricingGaps.map((g) => (
-                <li class="flex items-baseline justify-between gap-3">
-                  {g.url ? (
-                    <a href={g.url} target="_blank" rel="noopener" class="truncate hover:underline">{g.name}</a>
-                  ) : (
-                    <span class="truncate">{g.name}</span>
-                  )}
-                  <span class="shrink-0 text-muted-foreground">
-                    {g.status === "zsv-only" ? "le star cenik" : "ni objavljen"}
-                  </span>
-                </li>
-              ))}
-            </ul>
-          </details>
-        )}
+      <div role="note" class="mt-6 flex items-start gap-3 rounded-lg border border-wait/30 bg-wait/5 px-4 py-3 text-sm">
+        <TriangleAlert class="mt-0.5 size-4 shrink-0 text-wait" />
+        <p class="leading-relaxed text-muted-foreground">
+          Cene so povzete iz cenikov na spletnih straneh domov in lahko vsebujejo napake.
+          Pred odločitvijo preverite cenik na strani doma.
+        </p>
       </div>
     </section>
   )
@@ -312,27 +314,33 @@ const filterAttrs = (p: PricingRow) => ({
     const rows = Array.from(root.querySelectorAll<HTMLElement>("[data-pricing-row]"));
     const q = root.querySelector<HTMLInputElement>("[data-pricing-q]")!;
     const region = root.querySelector<HTMLSelectElement>("[data-pricing-region] select, select[data-pricing-region]")!;
+    const provider = root.querySelector<HTMLSelectElement>("[data-pricing-provider] select, select[data-pricing-provider]")!;
     const count = root.querySelector<HTMLElement>("[data-pricing-count]")!;
     const empty = root.querySelector<HTMLElement>("[data-pricing-empty]")!;
-    const dots = Array.from(root.querySelectorAll<HTMLElement>("[data-swarm-item]"));
+    const marks = Array.from(root.querySelectorAll<Element>("[data-price-mark]")).map((el) => ({
+      el,
+      slugs: el.getAttribute("data-price-mark")!.split("|").filter(Boolean),
+    }));
 
     const apply = () => {
       const needle = q.value.trim().toLocaleLowerCase("sl-SI");
       const reg = region.value;
+      const prov = provider.value;
       const shown = new Set<string>();
       for (const el of items) {
         const ok =
           (!needle || el.dataset.search!.includes(needle)) &&
-          (!reg || el.dataset.regions!.includes(`|${reg}|`));
+          (!reg || el.dataset.regions!.includes(`|${reg}|`)) &&
+          (!prov || el.dataset.provider!.includes(`|${prov}|`));
         el.hidden = !ok;
         if (ok) shown.add(el.dataset.pricingItem!);
       }
       for (const tr of rows) tr.hidden = !shown.has(tr.dataset.pricingRow!);
-      const filtering = Boolean(needle || reg);
-      for (const d of dots) {
-        const ok = shown.has(d.dataset.swarmItem!);
-        d.toggleAttribute("data-dim", filtering && !ok);
-        d.toggleAttribute("data-hit", Boolean(needle) && ok);
+      const filtering = Boolean(needle || reg || prov);
+      for (const { el, slugs } of marks) {
+        const ok = slugs.some((s) => shown.has(s));
+        el.toggleAttribute("data-dim", filtering && !ok);
+        el.toggleAttribute("data-hit", Boolean(needle) && ok);
       }
       count.textContent = String(shown.size);
       empty.hidden = shown.size > 0;
@@ -340,9 +348,11 @@ const filterAttrs = (p: PricingRow) => ({
 
     q.addEventListener("input", apply);
     region.addEventListener("change", apply);
+    provider.addEventListener("change", apply);
     root.querySelector("[data-pricing-reset]")?.addEventListener("click", () => {
       q.value = "";
       region.value = "";
+      provider.value = "";
       apply();
     });
   }
