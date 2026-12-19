@@ -10,7 +10,7 @@ import FacilityExplorer from "@/components/FacilityExplorer.astro";
 import PricingRanges from "@/components/PricingRanges.astro";
 import SiteFooter from "@/components/SiteFooter.astro";
 import Faq from "@/components/Faq.astro";
-import { extractedAt, headline, reportDate, source } from "@/lib/data";
+import { extractedAt, headline, source } from "@/lib/data";
 import { SITE, faq } from "@/lib/markdown";
 
 const description = `Dnevni pregled prostih mest, čakalnih vrst in cen ${headline.facilityCount} domov za starejše v Sloveniji.`;
@@ -46,7 +46,7 @@ const jsonLd = [
 ---
 
 <Layout title="Domovi za starejše — prosta mesta, čakalne vrste in cene" description={description} markdown="/index.md" jsonLd={jsonLd}>
-  <SiteHeader reportDate={reportDate} />
+  <SiteHeader />
   <main>
     <Hero />
     <KpiStrip />

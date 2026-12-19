@@ -46,7 +46,7 @@ const growth = last.activeApplications - first.activeApplications;
               <TabsTrigger value="freeSpots" class="px-3">Proste postelje</TabsTrigger>
             </TabsList>
           </Tabs>
-          <ToggleGroup variant="outline" size="sm" defaultValue="all" data-trend-range aria-label="Obdobje">
+          <ToggleGroup variant="outline" size="sm" defaultValue="90" data-trend-range aria-label="Obdobje">
             <ToggleGroupItem value="30" class="px-3 font-mono text-xs">30 d</ToggleGroupItem>
             <ToggleGroupItem value="90" class="px-3 font-mono text-xs">90 d</ToggleGroupItem>
             <ToggleGroupItem value="all" class="px-3 font-mono text-xs">Vse</ToggleGroupItem>
@@ -82,7 +82,7 @@ const growth = last.activeApplications - first.activeApplications;
 
   const data: Point[] = JSON.parse(document.getElementById("trend-data")!.textContent || "[]");
   const canvas = document.getElementById("trend-canvas") as HTMLCanvasElement;
-  const state: { metric: Metric; range: string } = { metric: "activeApplications", range: "all" };
+  const state: { metric: Metric; range: string } = { metric: "activeApplications", range: "90" };
   let chart: Chart | null = null;
 
   // resolve a CSS custom property to a colour string the canvas understands

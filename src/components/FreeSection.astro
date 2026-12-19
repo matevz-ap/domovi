@@ -14,55 +14,21 @@ const freeStart = 613;
 ---
 
 <section id="prosto" class="mx-auto max-w-7xl scroll-mt-20 px-4 py-20 sm:px-6 lg:px-8">
-  <div class="grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] lg:gap-14">
+  <p class="eyebrow">Razpoložljivost</p>
+  <h2 class="mt-3 font-display text-4xl font-medium tracking-tight text-balance sm:text-5xl">
+    Prosta mesta danes
+  </h2>
+
+  <div class="mt-10 grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)] lg:gap-14">
     <div>
-      <p class="eyebrow">Razpoložljivost</p>
-      <h2 class="mt-3 font-display text-4xl font-medium tracking-tight text-balance sm:text-5xl">
-        Prosta mesta danes
-      </h2>
-      <p class="mt-4 max-w-xl text-muted-foreground text-pretty">
-        Vsak kvadratek predstavlja približno <strong class="text-foreground num">{fmt(Math.round(bedsPerCell))}</strong>
-        postelj. Vseh {fmt(CELLS)} skupaj je {fmt(headline.capacity)} postelj v državi, zasedenih je
-        <strong class="text-foreground">{fmtPct(headline.occupancy, 2)}</strong>.
-      </p>
-
-      <div
-        class="waffle mt-8 grid grid-cols-[repeat(25,minmax(0,1fr))] gap-[3px] sm:grid-cols-[repeat(40,minmax(0,1fr))] lg:grid-cols-[repeat(50,minmax(0,1fr))]"
-        role="img"
-        aria-label={`${fmt(CELLS)} kvadratkov, od tega ${freeCells} prostih`}
-      >
-        {
-          Array.from({ length: CELLS }, (_, i) => {
-            const isFree = i >= freeStart && i < freeStart + freeCells;
-            return isFree ? (
-              <span class="relative !bg-free">
-                <span class="absolute inset-0 animate-ping rounded-[2px] bg-free" />
-              </span>
-            ) : (
-              <span />
-            );
-          })
-        }
-      </div>
-      <div class="mt-4 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-muted-foreground">
-        <span class="inline-flex items-center gap-2"><span class="size-2.5 rounded-[2px] bg-foreground/80"></span>zasedeno</span>
-        <span class="inline-flex items-center gap-2"><span class="size-2.5 rounded-[2px] bg-free"></span>prosto ({fmt(headline.freeSpots)} postelj)</span>
-      </div>
-    </div>
-
-    <div class="lg:pt-24">
-      <div class="flex items-baseline justify-between gap-4">
-        <h3 class="font-display text-2xl font-medium">Domovi s prostimi mesti</h3>
-        <span class="font-mono text-xs text-muted-foreground">{facilitiesWithSpots.length} domovi</span>
-      </div>
       {
         facilitiesWithSpots.length === 0 ? (
-          <Card class="mt-5 shadow-none">
+          <Card class="shadow-none">
             <CardContent>Danes ni evidentiranih prostih mest.</CardContent>
           </Card>
         ) : (
-          <ul class="mt-5 space-y-3">
-            {facilitiesWithSpots.map((f, i) => (
+          <ul class="space-y-3">
+            {facilitiesWithSpots.map((f) => (
               <li>
                 <Card class="group gap-0 py-0 shadow-none transition hover:-translate-y-0.5 hover:shadow-md">
                   <div class="flex items-center gap-4 p-4">
@@ -95,8 +61,36 @@ const freeStart = 613;
           </ul>
         )
       }
-      <p class="mt-4 text-xs leading-relaxed text-muted-foreground">
-        Prosta mesta se zapolnijo hitro, zato pred obiskom pokličite dom. Podatek velja za dan poročila.
+    </div>
+
+    <div>
+      <div
+        class="waffle grid grid-cols-[repeat(25,minmax(0,1fr))] gap-[3px] sm:grid-cols-[repeat(40,minmax(0,1fr))] lg:grid-cols-[repeat(50,minmax(0,1fr))]"
+        role="img"
+        aria-label={`${fmt(CELLS)} kvadratkov, od tega ${freeCells} prostih`}
+      >
+        {
+          Array.from({ length: CELLS }, (_, i) => {
+            const isFree = i >= freeStart && i < freeStart + freeCells;
+            return isFree ? (
+              <span class="relative !bg-free">
+                <span class="absolute inset-0 animate-ping rounded-full bg-free" />
+              </span>
+            ) : (
+              <span />
+            );
+          })
+        }
+      </div>
+      <div class="mt-4 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-muted-foreground">
+        <span class="inline-flex items-center gap-2"><span class="size-2.5 rounded-full bg-foreground/80"></span>zasedeno</span>
+        <span class="inline-flex items-center gap-2"><span class="size-2.5 rounded-full bg-free"></span>prosto ({fmt(headline.freeSpots)} postelj)</span>
+      </div>
+      <p class="mt-6 max-w-xl text-muted-foreground text-pretty">
+        Vsak kvadratek predstavlja približno{" "}
+        <strong class="text-foreground num">{fmt(Math.round(bedsPerCell))}</strong>{" "}
+        postelj. Vseh {fmt(CELLS)} skupaj je {fmt(headline.capacity)} postelj v državi, zasedenih je{" "}
+        <strong class="text-foreground">{fmtPct(headline.occupancy, 2)}</strong>.
       </p>
     </div>
   </div>

@@ -1,6 +1,4 @@
 ---
-import { Card } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
 import Sparkline from "./Sparkline.astro";
 import { fmt, fmtPct, fmtSigned, headline, trend } from "@/lib/data";
 
@@ -15,7 +13,6 @@ const cards = [
     label: "Zasedenost",
     value: fmtPct(headline.occupancy, 2),
     note: `${fmt(headline.occupied)} od ${fmt(headline.capacity)} postelj`,
-    bar: headline.occupancy,
   },
   {
     label: "Proste postelje",
@@ -45,36 +42,34 @@ const cards = [
 ];
 
 const toneClass: Record<Tone, string> = {
-  good: "bg-free/12 text-free border-free/25",
-  bad: "bg-wait/12 text-wait border-wait/25",
-  neutral: "bg-muted text-muted-foreground border-border",
+  good: "text-free",
+  bad: "text-foreground",
+  neutral: "text-muted-foreground",
 };
 ---
 
 <section class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8" aria-label="Ključni podatki">
-  <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+  <div class="grid border-t border-foreground sm:grid-cols-2 lg:grid-cols-4">
     {
       cards.map((c, i) => (
-        <Card class="rise gap-0 px-5 py-5 shadow-none transition-shadow hover:shadow-md" style={`--i:${i + 3}`}>
+        <div
+          class="rise border-b border-border py-5 sm:px-5 sm:max-lg:[&:nth-child(odd)]:pl-0 lg:border-b-0 lg:border-l lg:px-6 lg:first:border-l-0 lg:first:pl-0"
+          style={`--i:${i + 3}`}
+        >
           <div class="flex items-center justify-between gap-2">
-            <p class="text-sm text-muted-foreground">{c.label}</p>
+            <p class="eyebrow">{c.label}</p>
             {c.change !== undefined && (
-              <Badge variant="outline" size="sm" class={`num font-mono ${toneClass[c.tone ?? "neutral"]}`} title="Sprememba glede na prejšnji dan">
+              <span class={`font-mono text-xs num ${toneClass[c.tone ?? "neutral"]}`} title="Sprememba glede na prejšnji dan">
                 {c.change === 0 || c.change === null ? "± 0 danes" : `${fmtSigned(c.change)} danes`}
-              </Badge>
+              </span>
             )}
           </div>
           <div class="mt-3 flex items-end justify-between gap-3">
-            <p class="font-display text-4xl font-semibold tracking-tight num">{c.value}</p>
+            <p class="text-4xl font-medium tracking-[-0.045em] num">{c.value}</p>
             {c.spark && <Sparkline values={c.spark} color={c.color} class="mb-1 h-9 w-24 shrink-0" label={`Trend: ${c.label}, zadnjih 90 dni`} />}
           </div>
-          {c.bar !== undefined && (
-            <div class="mt-3 h-2 overflow-hidden rounded-full bg-free/25" role="img" aria-label={`Zasedenost ${c.value}`}>
-              <div class="h-full rounded-full bg-wait" style={`width:${c.bar}%`} />
-            </div>
-          )}
           <p class="mt-3 text-xs text-muted-foreground">{c.note}</p>
-        </Card>
+        </div>
       ))
     }
   </div>

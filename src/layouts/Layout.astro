@@ -27,7 +27,6 @@ const canonical = new URL(Astro.url.pathname, Astro.site).href;
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <Font cssVariable="--font-sans" preload />
-    <Font cssVariable="--font-display-family" preload />
     <Font cssVariable="--font-mono-family" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" href="/favicon.ico" />
@@ -42,15 +41,17 @@ const canonical = new URL(Astro.url.pathname, Astro.site).href;
     <meta property="og:locale" content="sl_SI" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta name="theme-color" content="#f7f2e8" />
+    <meta name="theme-color" content="#efefea" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#121212" media="(prefers-color-scheme: dark)" />
     <title>{title}</title>
     {jsonLd.map((d) => <script type="application/ld+json" set:html={JSON.stringify(d)} />)}
     <script is:inline>
       (() => {
         try {
-          const stored = localStorage.getItem("theme");
-          const dark = stored ? stored === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
-          document.documentElement.classList.toggle("dark", dark);
+          const mq = matchMedia("(prefers-color-scheme: dark)");
+          const apply = () => document.documentElement.classList.toggle("dark", mq.matches);
+          apply();
+          mq.addEventListener("change", apply);
         } catch {}
       })();
     </script>

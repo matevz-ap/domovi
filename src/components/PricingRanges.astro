@@ -80,6 +80,10 @@ const filterAttrs = (p: PricingRow) => ({
             <p class="text-xs text-muted-foreground">Mediana najcenejših</p>
             <p class="font-display text-2xl font-semibold num">{fmtEur(median)}</p>
           </div>
+          <div>
+            <p class="text-xs text-muted-foreground">Najdražja soba</p>
+            <p class="font-display text-2xl font-semibold num">{fmtEur(pricingExtent.max)}</p>
+          </div>
         </div>
       </div>
 

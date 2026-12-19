@@ -1,91 +1,188 @@
 ---
-import { Button } from "@/components/ui/button";
-import { Separator } from "@/components/ui/separator";
-import ArrowDownRight from "@lucide/astro/icons/arrow-down-right";
-import Search from "@lucide/astro/icons/search";
-import { fmt, headline, reportDate } from "@/lib/data";
+import { Badge } from "@/components/ui/badge";
+import geo from "@/lib/geo/si-regions.json";
+import { fmt, headline, regionStats, reportDate } from "@/lib/data";
 
-const ticketNo = String(headline.applicantsPerSpot).padStart(4, "0");
+/*
+ * Dot-matrix map of Slovenia, computed at build time.
+ * Every dot is one grid point inside a region; its shade follows that region's
+ * active applications per bed. Green dots are free beds: one dot per bed,
+ * placed nearest the region's centre.
+ */
+type Pt = [number, number];
+const STEP = 13;
+const DOT = 8.6;
+const FREE_DOT = 10.4;
+
+const rings = geo.regions as Record<string, Pt[][]>;
+const inRing = ([x, y]: Pt, ring: Pt[]) => {
+  let inside = false;
+  for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+    const [xi, yi] = ring[i];
+    const [xj, yj] = ring[j];
+    if (yi > y !== yj > y && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) inside = !inside;
+  }
+  return inside;
+};
+
+const dotsByRegion = new Map<string, Pt[]>();
+for (let y = STEP / 2; y < geo.height; y += STEP) {
+  for (let x = STEP / 2; x < geo.width; x += STEP) {
+    const name = Object.keys(rings).find((n) => rings[n].some((r) => inRing([x, y], r)));
+    if (name) dotsByRegion.set(name, [...(dotsByRegion.get(name) ?? []), [x, y]]);
+  }
+}
+
+const maxPressure = Math.max(...regionStats.map((r) => r.pressure));
+const fmt1 = (n: number) => n.toLocaleString("sl-SI", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+const toPath = (pts: Pt[]) => pts.map(([x, y]) => `M${x} ${y}h0`).join("");
+
+const regions = regionStats.map((r) => {
+  const dots = dotsByRegion.get(r.name) ?? [];
+  const cx = dots.reduce((a, d) => a + d[0], 0) / (dots.length || 1);
+  const cy = dots.reduce((a, d) => a + d[1], 0) / (dots.length || 1);
+  const byDistance = [...dots].sort((a, b) => Math.hypot(a[0] - cx, a[1] - cy) - Math.hypot(b[0] - cx, b[1] - cy));
+  const free = new Set(byDistance.slice(0, r.freeSpots));
+  const shade = (r.pressure / maxPressure).toFixed(3);
+  return {
+    ...r,
+    cx,
+    cy,
+    shade,
+    outline: (rings[r.name] ?? []).map((ring) => `M${ring.join("L")}Z`).join(""),
+    dots: toPath(dots.filter((d) => !free.has(d))),
+    freeDots: toPath([...free]),
+  };
+});
+
+const intro = `prostih postelj od ${fmt(headline.capacity)}`;
 ---
 
-<section class="relative overflow-hidden">
-  <div class="paper-grain pointer-events-none absolute inset-0 [mask-image:linear-gradient(to_bottom,black,transparent_85%)]"></div>
-  <div
-    class="relative mx-auto grid max-w-7xl items-center gap-12 px-4 pb-14 pt-12 sm:px-6 sm:pt-16 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] lg:gap-16 lg:px-8 lg:pb-20 lg:pt-20"
-  >
-    <div>
-      <p class="eyebrow rise">Dnevno poročilo · {reportDate}</p>
-      <h1
-        class="rise mt-5 font-display text-[clamp(2.6rem,7vw,5.25rem)] font-medium leading-[0.95] tracking-[-0.03em] text-balance"
-        style="--i:1"
-      >
-        <span class="num">{fmt(headline.capacity)}</span> postelj.
-        <br />
-        <span class="relative inline-block italic text-free">
-          <span class="num">{fmt(headline.freeSpots)}</span> prostih.
-          <svg
-            class="absolute -bottom-2 left-0 h-3 w-full text-free/70"
-            viewBox="0 0 200 12"
-            preserveAspectRatio="none"
-            aria-hidden="true"
-          >
-            <path d="M2 8c30-6 60-6 92-2s70 4 104-3" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"></path>
-          </svg>
+<section class="mx-auto max-w-7xl px-4 pb-14 pt-6 sm:px-6 lg:px-8 lg:pb-20">
+  <div class="relative lg:min-h-[640px]" data-dotmap>
+    <div class="relative z-10 max-w-xs">
+      <Badge variant="outline" shape="pill" class="h-7 gap-2 border-foreground/70 px-3 font-mono text-[0.75rem]">
+        <span class="relative flex size-1.5">
+          <span class="absolute inline-flex size-full animate-ping rounded-full bg-free opacity-60"></span>
+          <span class="relative inline-flex size-1.5 rounded-full bg-free"></span>
         </span>
-      </h1>
-      <p class="rise mt-7 max-w-xl text-lg leading-relaxed text-muted-foreground text-pretty" style="--i:2">
-        Iščete dom za starša ali starega starša? Tukaj so na enem mestu prosta mesta, čakalne vrste in
-        cene vseh domov za starejše v Sloveniji, posodobljeno vsak dan.
-      </p>
-      <div class="rise mt-8 flex flex-wrap gap-3" style="--i:3">
-        <Button as="a" href="#domovi" size="lg">
-          <Search /> Poišči dom
-        </Button>
-        <Button as="a" href="#prosto" size="lg" variant="outline">
-          Kje je prosto <ArrowDownRight />
-        </Button>
-      </div>
+        <time>{reportDate}</time>
+      </Badge>
     </div>
 
-    <!-- the queue ticket -->
-    <div class="rise relative mx-auto w-full max-w-sm lg:mr-0" style="--i:2">
-      <div class="absolute inset-0 translate-x-3 translate-y-3 rotate-2 rounded-3xl bg-wait/25"></div>
-      <div
-        class="relative -rotate-1 rounded-3xl bg-card text-card-foreground shadow-[0_30px_60px_-30px_color-mix(in_oklch,var(--foreground)_45%,transparent)] ring-1 ring-border transition-transform duration-500 hover:rotate-0"
-      >
-        <div class="px-7 pb-7 pt-6">
-          <div class="flex items-center justify-between">
-            <span class="eyebrow">Čakalna številka</span>
-            <span class="font-mono text-[0.7rem] text-muted-foreground">SI · {new Date().getFullYear()}</span>
-          </div>
-          <p class="mt-4 font-mono text-[5.5rem] font-bold leading-none tracking-tighter text-wait num" aria-hidden="true">
-            {ticketNo}
-          </p>
-          <p class="mt-3 text-[0.95rem] leading-snug">
-            <strong class="font-semibold">{fmt(headline.applicantsPerSpot)} ljudi</strong> čaka na vsako prosto posteljo
-            v državi.
-          </p>
-        </div>
-        <div class="relative flex items-center" aria-hidden="true">
-          <span class="absolute -left-3.5 size-7 rounded-full bg-background ring-1 ring-border [clip-path:inset(0_0_0_50%)]"></span>
-          <span class="mx-6 w-full border-t-2 border-dashed border-border"></span>
-          <span class="absolute -right-3.5 size-7 rounded-full bg-background ring-1 ring-border [clip-path:inset(0_50%_0_0)]"></span>
-        </div>
-        <dl class="grid grid-cols-2 gap-4 px-7 py-6 text-sm">
-          <div>
-            <dt class="text-muted-foreground">Aktivni prosilci</dt>
-            <dd class="mt-1 font-display text-2xl font-semibold num">{fmt(headline.activeApplicants)}</dd>
-          </div>
-          <div>
-            <dt class="text-muted-foreground">Proste postelje</dt>
-            <dd class="mt-1 font-display text-2xl font-semibold text-free num">{fmt(headline.freeSpots)}</dd>
-          </div>
-        </dl>
-        <Separator />
-        <p class="px-7 py-3 font-mono text-[0.68rem] uppercase tracking-[0.16em] text-muted-foreground">
-          Aktivni prosilci ÷ proste postelje
-        </p>
-      </div>
+    <svg
+      viewBox={`0 0 ${geo.width} ${geo.height}`}
+      class="dotmap mt-6 w-full lg:absolute lg:right-0 lg:top-0 lg:mt-0 lg:w-[76%]"
+      role="group"
+      aria-label="Zemljevid regij: odtenek pomeni število prošenj na posteljo, zelene pike so proste postelje"
+    >
+      {
+        regions.map((r) => (
+          <a
+            href="#domovi"
+            data-region-link={r.name}
+            data-name={r.name}
+            data-free={r.freeSpots}
+            data-pressure={fmt1(r.pressure)}
+            data-count={r.facilityCount}
+            aria-label={`${r.name}: ${r.freeSpots} prostih postelj, ${fmt1(r.pressure)} prošnje na posteljo`}
+          >
+            <path d={r.outline} fill="transparent" />
+            <path
+              class="dots"
+              d={r.dots}
+              stroke-width={DOT}
+              stroke-linecap="round"
+              style={`--p:${r.shade}`}
+            />
+            {r.freeDots && <path class="dots stroke-free" d={r.freeDots} stroke-width={FREE_DOT} stroke-linecap="round" />}
+            <text x={r.cx} y={r.cy} text-anchor="middle" class="label">
+              {r.name}
+            </text>
+          </a>
+        ))
+      }
+    </svg>
+
+    <h1 class="pointer-events-none relative z-10 mt-6 lg:absolute lg:bottom-0 lg:left-0 lg:mt-0" aria-live="polite">
+      <span class="block text-[clamp(5.5rem,13vw,9rem)] font-medium leading-[0.8] tracking-[-0.065em] num" data-big>
+        {fmt(headline.freeSpots)}
+      </span>
+      <span class="mt-4 block max-w-[17rem] text-base font-medium leading-snug text-muted-foreground" data-small>
+        {intro}
+      </span>
+    </h1>
+
+    <div class="mt-6 flex flex-wrap gap-x-5 gap-y-1 font-mono text-xs text-muted-foreground lg:absolute lg:bottom-0 lg:right-0 lg:mt-0 lg:block lg:text-right lg:leading-loose">
+      <p class="flex items-center gap-2 lg:justify-end">
+        manj prošenj
+        <span class="flex gap-1" aria-hidden="true">
+          {[0, 0.25, 0.5, 0.75, 1].map((p) => <span class="size-2 rounded-full bg-dot" style={`--p:${p}`}></span>)}
+        </span>
+        več prošenj
+      </p>
+      <p class="flex items-center gap-2 lg:justify-end">
+        prosta postelja<span class="size-2 rounded-full bg-free" aria-hidden="true"></span>
+      </p>
     </div>
   </div>
 </section>
+
+<style>
+  .dotmap a {
+    outline: none;
+  }
+  .bg-dot {
+    background: color-mix(in oklch, var(--foreground) calc(var(--dot-min) + var(--p, 0) * (var(--dot-max) - var(--dot-min))), var(--background));
+  }
+  .dotmap .dots {
+    fill: none;
+    transition: opacity 0.25s;
+  }
+  .dotmap .dots:not(.stroke-free) {
+    /* --p: 0 (least pressure) … 1 (most); dark mode raises the floor and caps the ceiling so the top shade isn't glaring white */
+    stroke: color-mix(in oklch, var(--foreground) calc(var(--dot-min) + var(--p, 0) * (var(--dot-max) - var(--dot-min))), var(--background));
+  }
+  .dotmap:has(a:hover, a:focus-visible) a:not(:hover, :focus-visible) .dots {
+    opacity: 0.16;
+  }
+  .dotmap .label {
+    font: 700 22px var(--font-sans);
+    fill: var(--foreground);
+    stroke: var(--background);
+    stroke-width: 6px;
+    paint-order: stroke;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s;
+  }
+  .dotmap a:hover .label,
+  .dotmap a:focus-visible .label {
+    opacity: 1;
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>("[data-dotmap]").forEach((root) => {
+    const big = root.querySelector<HTMLElement>("[data-big]")!;
+    const small = root.querySelector<HTMLElement>("[data-small]")!;
+    const initial = { big: big.textContent, small: small.textContent };
+    const show = (a: SVGAElement | null) => {
+      if (!a) {
+        big.textContent = initial.big;
+        small.textContent = initial.small;
+        return;
+      }
+      const { name, free, pressure, count } = a.dataset;
+      const n = Number(free);
+      big.textContent = String(n);
+      small.textContent = `${n === 1 ? "prosta postelja" : "prostih postelj"} v regiji ${name} · ${pressure} prošnje na posteljo · ${count} domov`;
+    };
+    root.querySelectorAll<SVGAElement>("a[data-name]").forEach((a) => {
+      a.addEventListener("mouseenter", () => show(a));
+      a.addEventListener("focus", () => show(a));
+      a.addEventListener("mouseleave", () => show(null));
+      a.addEventListener("blur", () => show(null));
+    });
+  });
+</script>
