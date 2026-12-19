@@ -1,0 +1,81 @@
+---
+import { Card } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
+import Sparkline from "./Sparkline.astro";
+import { fmt, fmtPct, fmtSigned, headline, trend } from "@/lib/data";
+
+const last90 = trend.slice(-90);
+
+type Tone = "good" | "bad" | "neutral";
+const toneFor = (change: number | null | undefined, goodWhenUp: boolean): Tone =>
+  !change ? "neutral" : change > 0 === goodWhenUp ? "good" : "bad";
+
+const cards = [
+  {
+    label: "Zasedenost",
+    value: fmtPct(headline.occupancy, 2),
+    note: `${fmt(headline.occupied)} od ${fmt(headline.capacity)} postelj`,
+    bar: headline.occupancy,
+  },
+  {
+    label: "Proste postelje",
+    value: fmt(headline.freeSpots),
+    note: `${fmtSigned(headline.month.freeSpots)} v zadnjih 30 dneh`,
+    change: headline.change?.freeSpots,
+    tone: toneFor(headline.change?.freeSpots, true),
+    spark: last90.map((p) => p.freeSpots),
+    color: "var(--free)",
+  },
+  {
+    label: "Aktivne prošnje",
+    value: fmt(headline.activeApplications),
+    note: `${fmtSigned(headline.month.activeApplications)} v zadnjih 30 dneh`,
+    change: headline.change?.activeApplications,
+    tone: toneFor(headline.change?.activeApplications, false),
+    spark: last90.map((p) => p.activeApplications),
+    color: "var(--wait)",
+  },
+  {
+    label: "Aktivni prosilci",
+    value: fmt(headline.activeApplicants),
+    note: `≈ ${headline.applicationsPerApplicant.toLocaleString("sl-SI", { maximumFractionDigits: 1 })} prošnje na osebo`,
+    change: headline.change?.activeApplicants,
+    tone: toneFor(headline.change?.activeApplicants, false),
+  },
+];
+
+const toneClass: Record<Tone, string> = {
+  good: "bg-free/12 text-free border-free/25",
+  bad: "bg-wait/12 text-wait border-wait/25",
+  neutral: "bg-muted text-muted-foreground border-border",
+};
+---
+
+<section class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8" aria-label="Ključni podatki">
+  <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+    {
+      cards.map((c, i) => (
+        <Card class="rise gap-0 px-5 py-5 shadow-none transition-shadow hover:shadow-md" style={`--i:${i + 3}`}>
+          <div class="flex items-center justify-between gap-2">
+            <p class="text-sm text-muted-foreground">{c.label}</p>
+            {c.change !== undefined && (
+              <Badge variant="outline" size="sm" class={`num font-mono ${toneClass[c.tone ?? "neutral"]}`} title="Sprememba glede na prejšnji dan">
+                {c.change === 0 || c.change === null ? "± 0 danes" : `${fmtSigned(c.change)} danes`}
+              </Badge>
+            )}
+          </div>
+          <div class="mt-3 flex items-end justify-between gap-3">
+            <p class="font-display text-4xl font-semibold tracking-tight num">{c.value}</p>
+            {c.spark && <Sparkline values={c.spark} color={c.color} class="mb-1 h-9 w-24 shrink-0" label={`Trend: ${c.label}, zadnjih 90 dni`} />}
+          </div>
+          {c.bar !== undefined && (
+            <div class="mt-3 h-2 overflow-hidden rounded-full bg-free/25" role="img" aria-label={`Zasedenost ${c.value}`}>
+              <div class="h-full rounded-full bg-wait" style={`width:${c.bar}%`} />
+            </div>
+          )}
+          <p class="mt-3 text-xs text-muted-foreground">{c.note}</p>
+        </Card>
+      ))
+    }
+  </div>
+</section>

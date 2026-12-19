@@ -1,0 +1,103 @@
+---
+import { Card, CardContent } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
+import { Tooltip, TooltipTrigger, TooltipContent } from "@/components/ui/tooltip";
+import MapPin from "@lucide/astro/icons/map-pin";
+import { facilitiesWithSpots, fmt, fmtPct, headline, typeLabel } from "@/lib/data";
+
+const CELLS = 1000;
+const bedsPerCell = headline.capacity / CELLS;
+const freeCells =
+  headline.freeSpots > 0 ? Math.max(1, Math.round(headline.freeSpots / bedsPerCell)) : 0;
+// deterministic, slightly off-centre spot so it feels "found"
+const freeStart = 613;
+---
+
+<section id="prosto" class="mx-auto max-w-7xl scroll-mt-20 px-4 py-20 sm:px-6 lg:px-8">
+  <div class="grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] lg:gap-14">
+    <div>
+      <p class="eyebrow">Razpoložljivost</p>
+      <h2 class="mt-3 font-display text-4xl font-medium tracking-tight text-balance sm:text-5xl">
+        Najdi zeleni kvadratek.
+      </h2>
+      <p class="mt-4 max-w-xl text-muted-foreground text-pretty">
+        Vsak kvadratek predstavlja približno <strong class="text-foreground num">{fmt(Math.round(bedsPerCell))}</strong>
+        postelj. Vseh {fmt(CELLS)} skupaj je {fmt(headline.capacity)} postelj v državi, zasedenih je
+        <strong class="text-foreground">{fmtPct(headline.occupancy, 2)}</strong>.
+      </p>
+
+      <div
+        class="mt-8 grid grid-cols-[repeat(25,minmax(0,1fr))] gap-[3px] sm:grid-cols-[repeat(40,minmax(0,1fr))] lg:grid-cols-[repeat(50,minmax(0,1fr))]"
+        role="img"
+        aria-label={`${fmt(CELLS)} kvadratkov, od tega ${freeCells} prostih`}
+      >
+        {
+          Array.from({ length: CELLS }, (_, i) => {
+            const isFree = i >= freeStart && i < freeStart + freeCells;
+            return isFree ? (
+              <span class="relative aspect-square rounded-[2px] bg-free">
+                <span class="absolute inset-0 animate-ping rounded-[2px] bg-free" />
+              </span>
+            ) : (
+              <span class="aspect-square rounded-[2px] bg-foreground/80 dark:bg-foreground/45 transition-colors duration-300 hover:bg-wait" />
+            );
+          })
+        }
+      </div>
+      <div class="mt-4 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-muted-foreground">
+        <span class="inline-flex items-center gap-2"><span class="size-2.5 rounded-[2px] bg-foreground/80"></span>zasedeno</span>
+        <span class="inline-flex items-center gap-2"><span class="size-2.5 rounded-[2px] bg-free"></span>prosto ({fmt(headline.freeSpots)} postelj)</span>
+      </div>
+    </div>
+
+    <div class="lg:pt-24">
+      <div class="flex items-baseline justify-between gap-4">
+        <h3 class="font-display text-2xl font-medium">Kje je prosto danes</h3>
+        <span class="font-mono text-xs text-muted-foreground">{facilitiesWithSpots.length} domovi</span>
+      </div>
+      {
+        facilitiesWithSpots.length === 0 ? (
+          <Card class="mt-5 shadow-none">
+            <CardContent>Danes ni evidentiranih prostih mest.</CardContent>
+          </Card>
+        ) : (
+          <ul class="mt-5 space-y-3">
+            {facilitiesWithSpots.map((f, i) => (
+              <li>
+                <Card class="group gap-0 py-0 shadow-none transition hover:-translate-y-0.5 hover:shadow-md">
+                  <div class="flex items-center gap-4 p-4">
+                    <div class="grid size-14 shrink-0 place-items-center rounded-xl bg-free/12 text-free ring-1 ring-free/20">
+                      <span class="font-display text-2xl font-semibold num">{f.freeSpots}</span>
+                    </div>
+                    <div class="min-w-0 flex-1">
+                      <p class="truncate font-medium" title={f.name}>{f.name}</p>
+                      <div class="mt-1 flex items-center gap-1.5 text-xs text-muted-foreground">
+                        <MapPin class="size-3.5" /> {f.region}
+                        <span aria-hidden="true">·</span>
+                        <Tooltip>
+                          <TooltipTrigger asChild>
+                            <Badge variant="outline" size="sm" class="cursor-help font-mono">
+                              {f.type}
+                            </Badge>
+                          </TooltipTrigger>
+                          <TooltipContent>{typeLabel[f.type]} zavod</TooltipContent>
+                        </Tooltip>
+                      </div>
+                    </div>
+                    <div class="hidden text-right text-xs text-muted-foreground sm:block">
+                      <p class="font-mono text-sm text-foreground num">{fmt(f.activeApplications ?? 0)}</p>
+                      <p>aktivnih prošenj</p>
+                    </div>
+                  </div>
+                </Card>
+              </li>
+            ))}
+          </ul>
+        )
+      }
+      <p class="mt-4 text-xs leading-relaxed text-muted-foreground">
+        Prosta mesta se zapolnijo hitro, zato pred obiskom pokličite dom. Podatek velja za dan poročila.
+      </p>
+    </div>
+  </div>
+</section>

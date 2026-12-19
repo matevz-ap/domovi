@@ -1,0 +1,91 @@
+---
+import { Button } from "@/components/ui/button";
+import { Separator } from "@/components/ui/separator";
+import ArrowDownRight from "@lucide/astro/icons/arrow-down-right";
+import Search from "@lucide/astro/icons/search";
+import { fmt, headline, reportDate } from "@/lib/data";
+
+const ticketNo = String(headline.applicantsPerSpot).padStart(4, "0");
+---
+
+<section class="relative overflow-hidden">
+  <div class="paper-grain pointer-events-none absolute inset-0 [mask-image:linear-gradient(to_bottom,black,transparent_85%)]"></div>
+  <div
+    class="relative mx-auto grid max-w-7xl items-center gap-12 px-4 pb-14 pt-12 sm:px-6 sm:pt-16 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] lg:gap-16 lg:px-8 lg:pb-20 lg:pt-20"
+  >
+    <div>
+      <p class="eyebrow rise">Dnevno poročilo · {reportDate}</p>
+      <h1
+        class="rise mt-5 font-display text-[clamp(2.6rem,7vw,5.25rem)] font-medium leading-[0.95] tracking-[-0.03em] text-balance"
+        style="--i:1"
+      >
+        <span class="num">{fmt(headline.capacity)}</span> postelj.
+        <br />
+        <span class="relative inline-block italic text-free">
+          <span class="num">{fmt(headline.freeSpots)}</span> prostih.
+          <svg
+            class="absolute -bottom-2 left-0 h-3 w-full text-free/70"
+            viewBox="0 0 200 12"
+            preserveAspectRatio="none"
+            aria-hidden="true"
+          >
+            <path d="M2 8c30-6 60-6 92-2s70 4 104-3" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"></path>
+          </svg>
+        </span>
+      </h1>
+      <p class="rise mt-7 max-w-xl text-lg leading-relaxed text-muted-foreground text-pretty" style="--i:2">
+        Domovi za starejše v Sloveniji so zasedeni skoraj do zadnje postelje. Tu je vsak dan sveža slika:
+        kje je prostor, kako dolge so vrste in koliko stane bivanje.
+      </p>
+      <div class="rise mt-8 flex flex-wrap gap-3" style="--i:3">
+        <Button as="a" href="#domovi" size="lg">
+          <Search /> Poišči dom
+        </Button>
+        <Button as="a" href="#prosto" size="lg" variant="outline">
+          Kje je prosto <ArrowDownRight />
+        </Button>
+      </div>
+    </div>
+
+    <!-- the queue ticket -->
+    <div class="rise relative mx-auto w-full max-w-sm lg:mr-0" style="--i:2">
+      <div class="absolute inset-0 translate-x-3 translate-y-3 rotate-2 rounded-3xl bg-wait/25"></div>
+      <div
+        class="relative -rotate-1 rounded-3xl bg-card text-card-foreground shadow-[0_30px_60px_-30px_color-mix(in_oklch,var(--foreground)_45%,transparent)] ring-1 ring-border transition-transform duration-500 hover:rotate-0"
+      >
+        <div class="px-7 pb-7 pt-6">
+          <div class="flex items-center justify-between">
+            <span class="eyebrow">Čakalna številka</span>
+            <span class="font-mono text-[0.7rem] text-muted-foreground">SI · {new Date().getFullYear()}</span>
+          </div>
+          <p class="mt-4 font-mono text-[5.5rem] font-bold leading-none tracking-tighter text-wait num" aria-hidden="true">
+            {ticketNo}
+          </p>
+          <p class="mt-3 text-[0.95rem] leading-snug">
+            <strong class="font-semibold">{fmt(headline.applicantsPerSpot)} ljudi</strong> čaka na vsako prosto posteljo
+            v državi.
+          </p>
+        </div>
+        <div class="relative flex items-center" aria-hidden="true">
+          <span class="absolute -left-3.5 size-7 rounded-full bg-background ring-1 ring-border [clip-path:inset(0_0_0_50%)]"></span>
+          <span class="mx-6 w-full border-t-2 border-dashed border-border"></span>
+          <span class="absolute -right-3.5 size-7 rounded-full bg-background ring-1 ring-border [clip-path:inset(0_50%_0_0)]"></span>
+        </div>
+        <dl class="grid grid-cols-2 gap-4 px-7 py-6 text-sm">
+          <div>
+            <dt class="text-muted-foreground">Aktivni prosilci</dt>
+            <dd class="mt-1 font-display text-2xl font-semibold num">{fmt(headline.activeApplicants)}</dd>
+          </div>
+          <div>
+            <dt class="text-muted-foreground">Proste postelje</dt>
+            <dd class="mt-1 font-display text-2xl font-semibold text-free num">{fmt(headline.freeSpots)}</dd>
+          </div>
+        </dl>
+        <Separator />
+        <p class="px-7 py-3 font-mono text-[0.68rem] uppercase tracking-[0.16em] text-muted-foreground">
+          Prosimo, počakajte · ne zavrzite listka
+        </p>
+      </div>
+    </div>
+  </div>
+</section>

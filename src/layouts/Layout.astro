@@ -1,26 +1,49 @@
 ---
 import "../assets/app.css";
+import { Font } from "astro:assets";
 
 interface Props {
-	title?: string;
+  title?: string;
+  description?: string;
 }
 
-const { title = "Domovi za starejše - Stanje kapacitet" } = Astro.props;
+const {
+  title = "Domovi za starejše — stanje kapacitet",
+  description = "Dnevni pregled zasedenosti, prostih mest, čakalnih vrst in cen domov za starejše v Sloveniji.",
+} = Astro.props;
 ---
 
 <!doctype html>
-<html lang="sl" data-theme="light">
-	<head>
-		<meta charset="UTF-8" />
-		<meta name="viewport" content="width=device-width" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="generator" content={Astro.generator} />
-		<meta name="description" content="Pregled zasedenosti domov za starejše v Sloveniji" />
-		<title>{title}</title>
-		<script defer src="https://analytics.mapsoft.net/script.js" data-website-id="7b94233a-1086-4052-b6c7-da93b30d475e"></script>
-	</head>
-	<body class="min-h-screen bg-white antialiased">
-		<slot />
-	</body>
+<html lang="sl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <Font cssVariable="--font-sans" preload />
+    <Font cssVariable="--font-display-family" preload />
+    <Font cssVariable="--font-mono-family" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" />
+    <meta name="generator" content={Astro.generator} />
+    <meta name="description" content={description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta name="theme-color" content="#f7f2e8" />
+    <title>{title}</title>
+    <script is:inline>
+      (() => {
+        try {
+          const stored = localStorage.getItem("theme");
+          const dark = stored ? stored === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+          document.documentElement.classList.toggle("dark", dark);
+        } catch {}
+      })();
+    </script>
+    <script
+      defer
+      src="https://analytics.mapsoft.net/script.js"
+      data-website-id="7b94233a-1086-4052-b6c7-da93b30d475e"></script>
+  </head>
+  <body class="min-h-screen bg-background text-foreground antialiased">
+    <slot />
+  </body>
 </html>

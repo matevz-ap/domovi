@@ -1,0 +1,293 @@
+---
+import { Card } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select";
+import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
+import { Tooltip, TooltipTrigger, TooltipContent } from "@/components/ui/tooltip";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table";
+import Search from "@lucide/astro/icons/search";
+import ChevronsUpDown from "@lucide/astro/icons/chevrons-up-down";
+import { facilities, fmt, legend, regionStats, typeLabel, type FacilityType } from "@/lib/data";
+
+const regionsSorted = [...regionStats].sort((a, b) => a.name.localeCompare(b.name, "sl"));
+const maxPressure = Math.max(...facilities.map((f) => f.pressure ?? 0));
+const fmt1 = (n: number) => n.toLocaleString("sl-SI", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+
+const rows = [...facilities].sort((a, b) => (b.pressure ?? -1) - (a.pressure ?? -1));
+
+const columns = [
+  { key: "name", label: "Dom", class: "pl-4 sm:pl-6", type: "text" },
+  { key: "region", label: "Regija", class: "hidden lg:table-cell", type: "text" },
+  { key: "capacity", label: "Postelje", class: "hidden text-right sm:table-cell", type: "num" },
+  { key: "free", label: "Prosto", class: "text-right", type: "num" },
+  { key: "active", label: "Prošnje", class: "hidden text-right sm:table-cell", type: "num" },
+  { key: "pressure", label: "Pritisk", class: "pr-4 sm:pr-6 sm:w-[28%] sm:min-w-40", type: "num" },
+];
+const types: FacilityType[] = ["J", "Z", "P"];
+---
+
+<section id="domovi" class="scroll-mt-20 border-t border-border bg-paper">
+  <div class="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
+    <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+      <div>
+        <p class="eyebrow">Vsi domovi</p>
+        <h2 class="mt-3 font-display text-4xl font-medium tracking-tight text-balance sm:text-5xl">
+          Poišči svoj dom.
+        </h2>
+      </div>
+      <p class="max-w-md text-sm leading-relaxed text-muted-foreground">
+        {facilities.length} domov in zavodov. Iščite po imenu ali kraju, filtrirajte in razvrščajte s klikom na glavo stolpca.
+      </p>
+    </div>
+
+    <Card class="mt-10 gap-0 py-0 shadow-none" data-explorer>
+      <!-- toolbar -->
+      <div class="flex flex-col gap-3 border-b border-border p-4 sm:p-5 lg:flex-row lg:items-center">
+        <label class="relative flex-1">
+          <span class="sr-only">Išči dom</span>
+          <Search class="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
+          <Input type="search" placeholder="Išči po imenu ali kraju …" class="data-[size=default]:h-10 data-[size=default]:pl-9" data-filter-q autocomplete="off" />
+        </label>
+        <div class="flex flex-wrap items-center gap-3">
+          <NativeSelect data-filter-region aria-label="Regija" class="min-w-44" size="default">
+            <NativeSelectOption value="">Vse regije</NativeSelectOption>
+            {regionsSorted.map((r) => <NativeSelectOption value={r.name}>{r.name}</NativeSelectOption>)}
+          </NativeSelect>
+          <ToggleGroup variant="outline" defaultValue="all" data-filter-type aria-label="Vrsta zavoda">
+            <ToggleGroupItem value="all" class="px-3 text-xs">Vsi</ToggleGroupItem>
+            {
+              types.map((t) => (
+                <ToggleGroupItem value={t} class="px-3 text-xs" title={legend?.[t] ?? typeLabel[t]}>
+                  {typeLabel[t]}
+                </ToggleGroupItem>
+              ))
+            }
+          </ToggleGroup>
+          <ToggleGroup variant="outline" data-filter-free aria-label="Samo prosta mesta">
+            <ToggleGroupItem value="free" class="gap-2 px-3 text-xs data-[state=on]:bg-free/15 data-[state=on]:text-free">
+              <span class="size-2 rounded-full bg-free"></span> S prostimi mesti
+            </ToggleGroupItem>
+          </ToggleGroup>
+        </div>
+      </div>
+
+      <Table class="text-sm" containerClass="max-h-[min(70vh,720px)] overflow-y-auto overscroll-contain">
+        <TableHeader class="sticky top-0 z-10 bg-card shadow-[0_1px_0_var(--border)]">
+          <TableRow class="hover:bg-transparent">
+            {
+              columns.map((c) => (
+                <TableHead class={`h-11 ${c.class}`} aria-sort={c.key === "pressure" ? "descending" : "none"} data-col={c.key}>
+                  <button
+                    type="button"
+                    data-sort={c.key}
+                    data-sort-type={c.type}
+                    class={`inline-flex items-center gap-1 font-mono text-[0.68rem] uppercase tracking-[0.14em] text-muted-foreground hover:text-foreground ${c.class.includes("text-right") ? "flex-row-reverse" : ""}`}
+                  >
+                    {c.label}
+                    <ChevronsUpDown class="size-3 opacity-60" />
+                  </button>
+                </TableHead>
+              ))
+            }
+          </TableRow>
+        </TableHeader>
+        <TableBody data-rows>
+          {
+            rows.map((f) => {
+              const free = f.freeSpots ?? 0;
+              return (
+                <TableRow
+                  data-row
+                  data-name={f.name}
+                  data-region={f.region}
+                  data-type={f.type}
+                  data-capacity={f.capacity}
+                  data-free={f.freeSpots ?? -1}
+                  data-active={f.activeApplications ?? -1}
+                  data-pressure={f.pressure ?? -1}
+                  data-search={`${f.name} ${f.region}`.toLocaleLowerCase("sl-SI")}
+                  class={free > 0 ? "bg-free/[0.06]" : ""}
+                >
+                  <TableCell class="whitespace-normal py-3 pl-4 sm:max-w-md sm:pl-6">
+                    <div class="flex items-start gap-2">
+                      <Tooltip>
+                        <TooltipTrigger asChild>
+                          <Badge variant="outline" size="sm" class="mt-0.5 w-6 cursor-help justify-center px-0 font-mono">
+                            {f.type}
+                          </Badge>
+                        </TooltipTrigger>
+                        <TooltipContent side="right">{legend?.[f.type] ?? typeLabel[f.type]}</TooltipContent>
+                      </Tooltip>
+                      <div class="min-w-0">
+                        <p class="font-medium leading-snug">{f.name}</p>
+                        <p class="text-xs text-muted-foreground lg:hidden">{f.region}</p>
+                      </div>
+                    </div>
+                  </TableCell>
+                  <TableCell class="hidden text-muted-foreground lg:table-cell">{f.region}</TableCell>
+                  <TableCell class="hidden text-right font-mono sm:table-cell num">{fmt(f.capacity)}</TableCell>
+                  <TableCell class="text-right">
+                    {f.freeSpots === null ? (
+                      <span class="text-muted-foreground">—</span>
+                    ) : free > 0 ? (
+                      <Badge shape="pill" class="border-free/25 bg-free/15 font-mono text-free num">{free}</Badge>
+                    ) : (
+                      <span class="font-mono text-muted-foreground num">0</span>
+                    )}
+                  </TableCell>
+                  <TableCell class="hidden text-right font-mono sm:table-cell num">
+                    {f.activeApplications === null ? <span class="text-muted-foreground">—</span> : fmt(f.activeApplications)}
+                  </TableCell>
+                  <TableCell class="pr-4 sm:pr-6">
+                    {f.pressure === null ? (
+                      <span class="text-xs text-muted-foreground">ni podatka</span>
+                    ) : (
+                      <div class="flex items-center gap-3">
+                        <div class="hidden h-2 flex-1 overflow-hidden rounded-full bg-muted sm:block">
+                          <div
+                            class="h-full rounded-full bg-wait"
+                            style={`width:${Math.max(2, (f.pressure / maxPressure) * 100)}%`}
+                          />
+                        </div>
+                        <span class="ml-auto w-10 text-right font-mono text-xs num">{fmt1(f.pressure)}×</span>
+                      </div>
+                    )}
+                  </TableCell>
+                </TableRow>
+              );
+            })
+          }
+        </TableBody>
+      </Table>
+
+      <div data-empty hidden class="px-6 py-16 text-center">
+        <p class="font-display text-2xl">Ni zadetkov.</p>
+        <p class="mt-2 text-sm text-muted-foreground">Poskusite z drugim imenom ali odstranite filtre.</p>
+        <Button variant="outline" size="sm" class="mt-5" data-reset>Počisti filtre</Button>
+      </div>
+
+      <div class="flex items-center justify-between gap-3 border-t border-border px-4 py-3 text-xs text-muted-foreground sm:px-6">
+        <span>Prikazanih <strong class="font-mono text-foreground num" data-count>{rows.length}</strong> od {rows.length}</span>
+        <span class="hidden sm:inline">J = javni · Z = zasebni s koncesijo · P = posebni zavod</span>
+      </div>
+    </Card>
+  </div>
+</section>
+
+<script>
+  const root = document.querySelector<HTMLElement>("[data-explorer]");
+  if (root) {
+    const tbody = root.querySelector<HTMLElement>("[data-rows]")!;
+    const rows = Array.from(root.querySelectorAll<HTMLTableRowElement>("[data-row]"));
+    const q = root.querySelector<HTMLInputElement>("[data-filter-q]")!;
+    const region = root.querySelector<HTMLSelectElement>("[data-filter-region] select, select[data-filter-region]")!;
+    const typeGroup = root.querySelector<HTMLElement>("[data-filter-type]")!;
+    const freeGroup = root.querySelector<HTMLElement>("[data-filter-free]")!;
+    const count = root.querySelector<HTMLElement>("[data-count]")!;
+    const empty = root.querySelector<HTMLElement>("[data-empty]")!;
+
+    const state = { q: "", region: "", type: "all", free: false, sort: "pressure", dir: -1 };
+
+    const apply = () => {
+      const needle = state.q.trim().toLocaleLowerCase("sl-SI");
+      let shown = 0;
+      for (const r of rows) {
+        const ok =
+          (!needle || r.dataset.search!.includes(needle)) &&
+          (!state.region || r.dataset.region === state.region) &&
+          (state.type === "all" || r.dataset.type === state.type) &&
+          (!state.free || Number(r.dataset.free) > 0);
+        r.hidden = !ok;
+        if (ok) shown++;
+      }
+      count.textContent = String(shown);
+      empty.hidden = shown > 0;
+    };
+
+    const sort = () => {
+      const key = state.sort;
+      const numeric = key !== "name" && key !== "region";
+      const sorted = [...rows].sort((a, b) => {
+        if (numeric) {
+          const av = Number(a.dataset[key]);
+          const bv = Number(b.dataset[key]);
+          // missing values always last
+          if (av < 0 && bv >= 0) return 1;
+          if (bv < 0 && av >= 0) return -1;
+          return (av - bv) * state.dir;
+        }
+        return a.dataset[key]!.localeCompare(b.dataset[key]!, "sl") * state.dir;
+      });
+      tbody.append(...sorted);
+      root.querySelectorAll<HTMLElement>("th[data-col]").forEach((th) => {
+        th.setAttribute(
+          "aria-sort",
+          th.dataset.col === key ? (state.dir > 0 ? "ascending" : "descending") : "none",
+        );
+        th.classList.toggle("[&_button]:text-foreground", th.dataset.col === key);
+      });
+    };
+
+    q.addEventListener("input", () => {
+      state.q = q.value;
+      apply();
+    });
+    region.addEventListener("change", () => {
+      state.region = region.value;
+      apply();
+    });
+    typeGroup.addEventListener("toggle-group:change", (e) => {
+      const v = (e as CustomEvent<{ value: string[] }>).detail?.value?.[0];
+      if (!v) {
+        typeGroup.dispatchEvent(new CustomEvent("toggle-group:set", { detail: { value: state.type } }));
+        return;
+      }
+      state.type = v;
+      apply();
+    });
+    freeGroup.addEventListener("toggle-group:change", (e) => {
+      state.free = ((e as CustomEvent<{ value: string[] }>).detail?.value ?? []).includes("free");
+      apply();
+    });
+    root.querySelectorAll<HTMLButtonElement>("[data-sort]").forEach((btn) =>
+      btn.addEventListener("click", () => {
+        const key = btn.dataset.sort!;
+        if (state.sort === key) state.dir *= -1;
+        else {
+          state.sort = key;
+          state.dir = btn.dataset.sortType === "text" ? 1 : -1;
+        }
+        sort();
+      }),
+    );
+    root.querySelector("[data-reset]")?.addEventListener("click", () => {
+      q.value = "";
+      region.value = "";
+      Object.assign(state, { q: "", region: "", type: "all", free: false });
+      typeGroup.dispatchEvent(new CustomEvent("toggle-group:set", { detail: { value: "all" } }));
+      freeGroup.dispatchEvent(new CustomEvent("toggle-group:set", { detail: { value: [] } }));
+      apply();
+    });
+
+    // region list elsewhere on the page jumps here pre-filtered
+    document.querySelectorAll<HTMLAnchorElement>("[data-region-link]").forEach((a) =>
+      a.addEventListener("click", () => {
+        region.value = a.dataset.regionLink!;
+        state.region = region.value;
+        apply();
+      }),
+    );
+
+    sort();
+    apply();
+  }
+</script>

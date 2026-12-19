@@ -1,0 +1,68 @@
+---
+interface Props {
+  values: number[];
+  class?: string;
+  /** CSS color, e.g. var(--wait) */
+  color?: string;
+  height?: number;
+  width?: number;
+  fill?: boolean;
+  label?: string;
+}
+
+const {
+  values,
+  class: className = "",
+  color = "var(--wait)",
+  height = 36,
+  width = 120,
+  fill = true,
+  label,
+} = Astro.props;
+
+const pad = 2;
+const min = Math.min(...values);
+const max = Math.max(...values);
+const span = max - min || 1;
+const step = values.length > 1 ? (width - pad * 2) / (values.length - 1) : 0;
+const pts = values.map((v, i) => [
+  pad + i * step,
+  pad + (height - pad * 2) * (1 - (v - min) / span),
+]);
+const line = pts.map(([x, y], i) => `${i ? "L" : "M"}${x.toFixed(1)},${y.toFixed(1)}`).join("");
+const area = `${line}L${pts[pts.length - 1]?.[0].toFixed(1)},${height}L${pad},${height}Z`;
+const last = pts[pts.length - 1];
+const gid = `spark-${Math.random().toString(36).slice(2, 8)}`;
+---
+
+{
+  values.length > 1 && (
+    <svg
+      viewBox={`0 0 ${width} ${height}`}
+      preserveAspectRatio="none"
+      class={className}
+      role={label ? "img" : undefined}
+      aria-label={label}
+      aria-hidden={label ? undefined : "true"}
+      style={`color:${color}`}
+    >
+      <defs>
+        <linearGradient id={gid} x1="0" x2="0" y1="0" y2="1">
+          <stop offset="0%" stop-color="currentColor" stop-opacity="0.22" />
+          <stop offset="100%" stop-color="currentColor" stop-opacity="0" />
+        </linearGradient>
+      </defs>
+      {fill && <path d={area} fill={`url(#${gid})`} />}
+      <path
+        d={line}
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.75"
+        stroke-linejoin="round"
+        stroke-linecap="round"
+        vector-effect="non-scaling-stroke"
+      />
+      {last && <circle cx={last[0]} cy={last[1]} r="2.5" fill="currentColor" vector-effect="non-scaling-stroke" />}
+    </svg>
+  )
+}

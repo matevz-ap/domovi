@@ -1,0 +1,83 @@
+---
+import { Badge } from "@/components/ui/badge";
+import Sparkline from "./Sparkline.astro";
+import ArrowRight from "@lucide/astro/icons/arrow-right";
+import { fmt, fmtPct, fmtSigned, regionStats } from "@/lib/data";
+
+const maxPressure = Math.max(...regionStats.map((r) => r.pressure));
+const fmt1 = (n: number) => n.toLocaleString("sl-SI", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+---
+
+<section id="regije" class="mx-auto max-w-7xl scroll-mt-20 px-4 py-20 sm:px-6 lg:px-8">
+  <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+    <div>
+      <p class="eyebrow">Regije</p>
+      <h2 class="mt-3 font-display text-4xl font-medium tracking-tight text-balance sm:text-5xl">
+        Kje je pritisk največji?
+      </h2>
+    </div>
+    <p class="max-w-md text-sm leading-relaxed text-muted-foreground">
+      Razvrščeno po številu <strong class="text-foreground">aktivnih prošenj na posteljo</strong>. Kliknite regijo za
+      seznam njenih domov.
+    </p>
+  </div>
+
+  <ol class="mt-10 divide-y divide-border overflow-hidden rounded-2xl border border-border bg-card">
+    {
+      regionStats.map((r, i) => (
+        <li>
+          <a
+            href="#domovi"
+            data-region-link={r.name}
+            class="group grid grid-cols-[2rem_minmax(0,1fr)_auto] items-center gap-x-4 gap-y-3 px-4 py-4 transition-colors hover:bg-muted/60 focus-visible:bg-muted/60 focus-visible:outline-none sm:px-6 md:grid-cols-[2rem_11rem_minmax(0,1fr)_7rem_6rem_1.5rem]"
+          >
+            <span class="font-mono text-sm text-muted-foreground num">{String(i + 1).padStart(2, "0")}</span>
+            <span class="min-w-0">
+              <span class="block truncate font-medium">{r.name}</span>
+              <span class="block text-xs text-muted-foreground">
+                {r.facilityCount} domov · {fmt(r.capacity)} postelj
+              </span>
+            </span>
+
+            {/* pressure bar */}
+            <span class="col-span-3 flex items-center gap-3 md:col-span-1 md:col-start-3 md:row-start-1">
+              <span class="relative h-3 flex-1 overflow-hidden rounded-full bg-muted">
+                <span
+                  class="absolute inset-y-0 left-0 rounded-full bg-wait transition-[filter] group-hover:brightness-110"
+                  style={`width:${(r.pressure / maxPressure) * 100}%`}
+                />
+              </span>
+              <span class="w-14 text-right font-mono text-sm font-semibold num" title="Aktivnih prošenj na posteljo">
+                {fmt1(r.pressure)}×
+              </span>
+            </span>
+
+            <span class="hidden md:block">
+              <Sparkline values={r.history} class="h-8 w-full" label={`Aktivne prošnje v regiji ${r.name}`} />
+              <span class="block text-right font-mono text-[0.65rem] text-muted-foreground num">
+                {fmtSigned(r.change)}
+              </span>
+            </span>
+
+            <span class="col-start-3 row-start-1 justify-self-end md:col-start-auto md:row-start-auto">
+              {r.freeSpots > 0 ? (
+                <Badge shape="pill" class="border-free/25 bg-free/12 font-mono text-free num">
+                  {r.freeSpots} prosto
+                </Badge>
+              ) : (
+                <Badge shape="pill" variant="outline" class="font-mono text-muted-foreground" title={`Zasedenost ${fmtPct(r.occupancy)}`}>
+                  polno
+                </Badge>
+              )}
+            </span>
+            <ArrowRight class="hidden size-4 text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:text-foreground md:block" />
+          </a>
+        </li>
+      ))
+    }
+  </ol>
+  <p class="mt-3 text-xs text-muted-foreground">
+    Primer: vrednost 2,0× pomeni, da sta na vsako posteljo v regiji vloženi dve aktivni prošnji. En prosilec ima
+    lahko prošnje v več domovih.
+  </p>
+</section>

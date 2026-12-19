@@ -1,0 +1,160 @@
+---
+import { Card } from "@/components/ui/card";
+import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import { Tooltip, TooltipTrigger, TooltipContent } from "@/components/ui/tooltip";
+import { fmtEur, pricing, pricingExtent } from "@/lib/data";
+
+// round axis to nice 100 € steps
+const axisMin = Math.floor(pricingExtent.min / 100) * 100;
+const axisMax = Math.ceil(pricingExtent.max / 100) * 100;
+const span = axisMax - axisMin || 1;
+const pos = (v: number) => ((v - axisMin) / span) * 100;
+const ticks: number[] = [];
+for (let v = axisMin; v <= axisMax; v += span > 800 ? 200 : 100) ticks.push(v);
+
+const cheapest = pricing[0];
+const median = (() => {
+  const all = pricing.map((p) => p.min).sort((a, b) => a - b);
+  const m = Math.floor(all.length / 2);
+  return all.length % 2 ? all[m] : (all[m - 1] + all[m]) / 2;
+})();
+const fmtFull = (n: number) => fmtEur(n, 2);
+---
+
+{
+  pricing.length > 0 && (
+    <section id="cene" class="mx-auto max-w-7xl scroll-mt-20 px-4 py-20 sm:px-6 lg:px-8">
+      <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+        <div>
+          <p class="eyebrow">Stroški bivanja</p>
+          <h2 class="mt-3 font-display text-4xl font-medium tracking-tight text-balance sm:text-5xl">
+            Koliko stane mesec?
+          </h2>
+        </div>
+        <div class="flex gap-8">
+          <div>
+            <p class="text-xs text-muted-foreground">Najcenejša soba</p>
+            <p class="font-display text-2xl font-semibold num">{fmtEur(cheapest.min)}</p>
+          </div>
+          <div>
+            <p class="text-xs text-muted-foreground">Mediana najcenejših</p>
+            <p class="font-display text-2xl font-semibold num">{fmtEur(median)}</p>
+          </div>
+        </div>
+      </div>
+
+      <Tabs defaultValue="range" class="mt-10">
+        <TabsList>
+          <TabsTrigger value="range" class="px-3">Razpon cen</TabsTrigger>
+          <TabsTrigger value="table" class="px-3">Vse sobe</TabsTrigger>
+        </TabsList>
+
+        <TabsContent value="range" animation="fade" class="mt-4">
+          <Card class="gap-0 px-4 py-6 shadow-none sm:px-6">
+            {/* axis */}
+            <div class="grid grid-cols-1 gap-x-6 md:grid-cols-[16rem_minmax(0,1fr)]">
+              <div class="hidden md:block" />
+              <div class="relative mb-2 hidden h-5 md:block">
+                {ticks.map((t) => (
+                  <span
+                    class="absolute -translate-x-1/2 font-mono text-[0.65rem] text-muted-foreground num"
+                    style={`left:${pos(t)}%`}
+                  >
+                    {fmtEur(t)}
+                  </span>
+                ))}
+              </div>
+            </div>
+
+            <ul class="divide-y divide-border/70">
+              {pricing.map((p) => (
+                <li class="grid grid-cols-1 items-center gap-x-6 gap-y-2 py-3.5 md:grid-cols-[16rem_minmax(0,1fr)]">
+                  <div class="flex items-baseline justify-between gap-3 md:block">
+                    <p class="truncate font-medium" title={p.name}>{p.name}</p>
+                    <p class="shrink-0 text-xs text-muted-foreground">
+                      {p.address.city}
+                      <span class="font-mono md:hidden"> · {fmtEur(p.min)}–{fmtEur(p.max)}</span>
+                    </p>
+                  </div>
+                  <div class="relative h-8">
+                    {/* grid lines */}
+                    {ticks.map((t) => (
+                      <span class="absolute inset-y-0 w-px bg-border/70" style={`left:${pos(t)}%`} />
+                    ))}
+                    {/* range bar */}
+                    <span
+                      class="absolute top-1/2 h-2 -translate-y-1/2 rounded-full bg-gradient-to-r from-free/50 to-wait/60"
+                      style={`left:${pos(p.min)}%;width:${Math.max(pos(p.max) - pos(p.min), 0.6)}%`}
+                    />
+                    {p.room_pricing.map((room, idx) => (
+                      <Tooltip class="absolute top-1/2 -translate-x-1/2 -translate-y-1/2" style={`left:${pos(room.monthly_rate)}%`} delay={80}>
+                        <TooltipTrigger
+                          class={`block size-3.5 rounded-full border-2 border-card shadow-sm transition-transform hover:scale-150 focus-visible:scale-150 focus-visible:outline-none ${
+                            idx === 0 ? "bg-free" : idx === p.room_pricing.length - 1 ? "bg-wait" : "bg-foreground/70"
+                          }`}
+                          aria-label={`${room.room_type}: ${fmtFull(room.monthly_rate)} na mesec`}
+                        />
+                        <TooltipContent class="flex-col items-start gap-0.5">
+                          <span class="font-semibold">{fmtFull(room.monthly_rate)} / mesec</span>
+                          <span class="opacity-75">{room.room_type}</span>
+                          <span class="font-mono opacity-75">{fmtFull(room.daily_rate)} / dan</span>
+                        </TooltipContent>
+                      </Tooltip>
+                    ))}
+                    <span
+                      class="absolute top-1/2 hidden -translate-y-1/2 pl-3 font-mono text-[0.68rem] text-muted-foreground lg:block num"
+                      style={`left:${pos(p.max)}%`}
+                    >
+                      {pos(p.max) < 88 ? `${fmtEur(p.min)}–${fmtEur(p.max)}` : ""}
+                    </span>
+                  </div>
+                </li>
+              ))}
+            </ul>
+            <div class="mt-5 flex flex-wrap gap-x-6 gap-y-2 text-xs text-muted-foreground">
+              <span class="inline-flex items-center gap-2"><span class="size-2.5 rounded-full bg-free" />najcenejša soba</span>
+              <span class="inline-flex items-center gap-2"><span class="size-2.5 rounded-full bg-foreground/70" />ostale vrste sob</span>
+              <span class="inline-flex items-center gap-2"><span class="size-2.5 rounded-full bg-wait" />najdražja soba</span>
+              <span class="ml-auto">Postavite miško na pikico za podrobnosti. Mesec = 30,417 dni.</span>
+            </div>
+          </Card>
+        </TabsContent>
+
+        <TabsContent value="table" animation="fade" class="mt-4">
+          <Card class="gap-0 py-0 shadow-none">
+            <Table>
+              <TableHeader class="bg-muted/40">
+                <TableRow class="hover:bg-transparent">
+                  <TableHead class="h-11 pl-4 font-mono text-[0.68rem] uppercase tracking-[0.14em] text-muted-foreground sm:pl-6">Dom</TableHead>
+                  <TableHead class="font-mono text-[0.68rem] uppercase tracking-[0.14em] text-muted-foreground">Vrsta sobe</TableHead>
+                  <TableHead class="text-right font-mono text-[0.68rem] uppercase tracking-[0.14em] text-muted-foreground">Na dan</TableHead>
+                  <TableHead class="pr-4 text-right font-mono text-[0.68rem] uppercase tracking-[0.14em] text-muted-foreground sm:pr-6">Na mesec</TableHead>
+                </TableRow>
+              </TableHeader>
+              <TableBody>
+                {pricing.map((p) =>
+                  p.room_pricing.map((room, idx) => (
+                    <TableRow class={idx === p.room_pricing.length - 1 ? "border-b-2 border-border" : "border-border/50"}>
+                      <TableCell class="pl-4 align-top sm:pl-6">
+                        {idx === 0 && (
+                          <>
+                            <p class="font-medium">{p.name}</p>
+                            <p class="text-xs text-muted-foreground">{p.address.city}</p>
+                          </>
+                        )}
+                      </TableCell>
+                      <TableCell class="whitespace-normal text-muted-foreground">{room.room_type}</TableCell>
+                      <TableCell class="text-right font-mono num">{fmtFull(room.daily_rate)}</TableCell>
+                      <TableCell class="pr-4 text-right font-mono font-semibold num sm:pr-6">{fmtFull(room.monthly_rate)}</TableCell>
+                    </TableRow>
+                  )),
+                )}
+              </TableBody>
+            </Table>
+          </Card>
+        </TabsContent>
+      </Tabs>
+    </section>
+  )
+}
