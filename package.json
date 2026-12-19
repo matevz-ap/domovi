@@ -11,6 +11,7 @@
     "extract-pricing": "node scripts/extract-pricing-data.js"
   },
   "dependencies": {
+    "@astrojs/sitemap": "^3.7.8",
     "@data-slot/tabs": "^1.1.4",
     "@data-slot/toggle-group": "^1.1.4",
     "@data-slot/tooltip": "^1.1.4",

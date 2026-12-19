@@ -9,10 +9,43 @@ import RegionPressure from "@/components/RegionPressure.astro";
 import FacilityExplorer from "@/components/FacilityExplorer.astro";
 import PricingRanges from "@/components/PricingRanges.astro";
 import SiteFooter from "@/components/SiteFooter.astro";
-import { reportDate } from "@/lib/data";
+import Faq from "@/components/Faq.astro";
+import { extractedAt, headline, reportDate, source } from "@/lib/data";
+import { SITE, faq } from "@/lib/markdown";
+
+const description = `Dnevni pregled prostih mest, čakalnih vrst in cen ${headline.facilityCount} domov za starejše v Sloveniji.`;
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "Dataset",
+    name: "Domovi za starejše v Sloveniji — prosta mesta, čakalne vrste in cene",
+    description,
+    url: `${SITE}/`,
+    inLanguage: "sl",
+    isAccessibleForFree: true,
+    dateModified: extractedAt,
+    spatialCoverage: { "@type": "Place", name: "Slovenija" },
+    isBasedOn: source,
+    distribution: [
+      { "@type": "DataDownload", encodingFormat: "application/json", contentUrl: `${SITE}/api/latest.json` },
+      { "@type": "DataDownload", encodingFormat: "application/json", contentUrl: `${SITE}/api/pricing.json` },
+      { "@type": "DataDownload", encodingFormat: "application/json", contentUrl: `${SITE}/api/trend.json` },
+      { "@type": "DataDownload", encodingFormat: "text/markdown", contentUrl: `${SITE}/index.md` },
+    ],
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faq().map(({ q, a }) => ({
+      "@type": "Question",
+      name: q,
+      acceptedAnswer: { "@type": "Answer", text: a },
+    })),
+  },
+];
 ---
 
-<Layout title="Domovi za starejše — prosta mesta, čakalne vrste in cene">
+<Layout title="Domovi za starejše — prosta mesta, čakalne vrste in cene" description={description} markdown="/index.md" jsonLd={jsonLd}>
   <SiteHeader reportDate={reportDate} />
   <main>
     <Hero />
@@ -22,6 +55,7 @@ import { reportDate } from "@/lib/data";
     <RegionPressure />
     <FacilityExplorer />
     <PricingRanges />
+    <Faq />
   </main>
   <SiteFooter />
 </Layout>

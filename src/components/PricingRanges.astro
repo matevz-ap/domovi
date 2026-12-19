@@ -5,10 +5,9 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { Tooltip, TooltipTrigger, TooltipContent } from "@/components/ui/tooltip";
+import { Table, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import Search from "@lucide/astro/icons/search";
-import ArrowUpRight from "@lucide/astro/icons/arrow-up-right";
+import PriceSwarm from "@/components/PriceSwarm.astro";
 import {
   fmtEur,
   pricing,
@@ -24,8 +23,10 @@ const axisMin = Math.floor(pricingExtent.min / 100) * 100;
 const axisMax = Math.ceil(pricingExtent.max / 100) * 100;
 const span = axisMax - axisMin || 1;
 const pos = (v: number) => ((v - axisMin) / span) * 100;
+const tickStep = span > 800 ? 200 : 100;
 const ticks: number[] = [];
-for (let v = axisMin; v <= axisMax; v += span > 800 ? 200 : 100) ticks.push(v);
+for (let v = axisMin; v <= axisMax; v += tickStep) ticks.push(v);
+const r2 = (n: number) => Math.round(n * 100) / 100;
 
 const cheapest = pricing[0];
 const median = (() => {
@@ -77,10 +78,18 @@ const filterAttrs = (p: PricingRow) => ({
         </div>
       </div>
 
+      {/* one arrow icon, referenced ~200 times with <use> instead of inlining the SVG each time */}
+      <svg width="0" height="0" class="absolute" aria-hidden="true">
+        <symbol id="i-arrow-ur" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M7 7h10v10" /><path d="M7 17 17 7" />
+        </symbol>
+      </svg>
+
       <div data-pricing>
-        <Tabs defaultValue="range" class="mt-10">
+        <Tabs defaultValue="swarm" class="mt-10">
           <div class="flex flex-col gap-3 lg:flex-row lg:items-center">
             <TabsList>
+              <TabsTrigger value="swarm" class="px-3">Pregled</TabsTrigger>
               <TabsTrigger value="range" class="px-3">Razpon cen</TabsTrigger>
               <TabsTrigger value="table" class="px-3">Vse sobe</TabsTrigger>
             </TabsList>
@@ -103,6 +112,12 @@ const filterAttrs = (p: PricingRow) => ({
             </div>
           </div>
 
+          <TabsContent value="swarm" animation="fade" class="mt-4">
+            <Card class="gap-0 px-4 pt-8 pb-5 shadow-none sm:px-6">
+              <PriceSwarm />
+            </Card>
+          </TabsContent>
+
           <TabsContent value="range" animation="fade" class="mt-4">
             <Card class="gap-0 px-4 py-6 shadow-none sm:px-6">
               {/* axis */}
@@ -120,7 +135,7 @@ const filterAttrs = (p: PricingRow) => ({
                 </div>
               </div>
 
-              <ul class="max-h-[min(70vh,720px)] divide-y divide-border/70 overflow-y-auto overscroll-contain">
+              <ul style={`--tick:${r2((tickStep / span) * 100)}%`} class="max-h-[min(70vh,720px)] divide-y divide-border/70 overflow-y-auto overscroll-contain">
                 {pricing.map((p) => (
                   <li
                     {...filterAttrs(p)}
@@ -138,7 +153,7 @@ const filterAttrs = (p: PricingRow) => ({
                               title={`${p.name}: odpri uradni cenik`}
                             >
                               <span class="truncate">{p.name}</span>
-                              <ArrowUpRight class="size-3.5 shrink-0 text-muted-foreground group-hover:text-foreground" />
+                              <svg class="size-3.5 shrink-0 text-muted-foreground group-hover:text-foreground" aria-hidden="true"><use href="#i-arrow-ur" /></svg>
                             </a>
                           ) : (
                             <span class="truncate font-medium" title={p.name}>{p.name}</span>
@@ -158,34 +173,23 @@ const filterAttrs = (p: PricingRow) => ({
                         {fmtEur(p.min)}–{fmtEur(p.max)}
                       </p>
                     </div>
-                    <div class="relative h-8">
-                      {/* grid lines */}
-                      {ticks.map((t) => (
-                        <span class="absolute inset-y-0 w-px bg-border/70" style={`left:${pos(t)}%`} />
-                      ))}
+                    <div class="price-track">
                       {/* range bar */}
                       <span
                         class="absolute top-1/2 h-2 -translate-y-1/2 rounded-full bg-gradient-to-r from-free/50 to-wait/60"
-                        style={`left:${pos(p.min)}%;width:${Math.max(pos(p.max) - pos(p.min), 0.6)}%`}
+                        style={`left:${r2(pos(p.min))}%;width:${r2(Math.max(pos(p.max) - pos(p.min), 0.6))}%`}
                       />
                       {p.room_pricing.map((room, idx) => (
-                        <Tooltip class="absolute top-1/2 -translate-x-1/2 -translate-y-1/2" style={`left:${pos(room.monthly_rate)}%`} delay={80}>
-                          <TooltipTrigger
-                            class={`block size-3.5 rounded-full border-2 border-card shadow-sm transition-transform hover:scale-150 focus-visible:scale-150 focus-visible:outline-none ${
-                              idx === 0 ? "bg-free" : idx === p.room_pricing.length - 1 ? "bg-wait" : "bg-foreground/70"
-                            }`}
-                            aria-label={`${room.room_type}: ${fmtFull(room.monthly_rate)} na mesec`}
-                          />
-                          <TooltipContent class="flex-col items-start gap-0.5">
-                            <span class="font-semibold">{fmtFull(room.monthly_rate)} / mesec</span>
-                            <span class="opacity-75">{room.room_type}</span>
-                            <span class="font-mono opacity-75">{fmtFull(room.daily_rate)} / dan</span>
-                          </TooltipContent>
-                        </Tooltip>
+                        <span
+                          class={`price-dot${idx === 0 ? " lo" : idx === p.room_pricing.length - 1 ? " hi" : ""}`}
+                          style={`left:${r2(pos(room.monthly_rate))}%`}
+                          data-tip-title={`${fmtFull(room.monthly_rate)} / mesec`}
+                          data-tip={`${room.room_type}\n${fmtFull(room.daily_rate)} / dan`}
+                        />
                       ))}
                       <span
                         class="absolute top-1/2 hidden -translate-y-1/2 pl-3 font-mono text-[0.68rem] text-muted-foreground lg:block num"
-                        style={`left:${pos(p.max)}%`}
+                        style={`left:${r2(pos(p.max))}%`}
                       >
                         {pos(p.max) < 88 ? `${fmtEur(p.min)}–${fmtEur(p.max)}` : ""}
                       </span>
@@ -220,14 +224,11 @@ const filterAttrs = (p: PricingRow) => ({
                     <TableHead class="pr-4 text-right font-mono text-[0.68rem] uppercase tracking-[0.14em] text-muted-foreground sm:pr-6">Na mesec</TableHead>
                   </TableRow>
                 </TableHeader>
-                <TableBody>
-                  {pricing.map((p) =>
-                    p.room_pricing.map((room, idx) => (
-                      <TableRow
-                        {...filterAttrs(p)}
-                        class={idx === p.room_pricing.length - 1 ? "border-b-2 border-border" : "border-border/50"}
-                      >
-                        <TableCell class="pl-4 align-top sm:pl-6">
+                {pricing.map((p) => (
+                  <tbody class="dtable ptable" data-pricing-row={p.slug}>
+                    {p.room_pricing.map((room, idx) => (
+                      <tr>
+                        <td>
                           {idx === 0 && (
                             <>
                               <p class="font-medium">{p.name}</p>
@@ -242,19 +243,19 @@ const filterAttrs = (p: PricingRow) => ({
                                   rel="noopener"
                                   class="mt-1 inline-flex items-center gap-0.5 text-xs text-muted-foreground underline-offset-2 hover:text-foreground hover:underline"
                                 >
-                                  cenik <ArrowUpRight class="size-3" />
+                                  cenik <svg class="size-3" aria-hidden="true"><use href="#i-arrow-ur" /></svg>
                                 </a>
                               )}
                             </>
                           )}
-                        </TableCell>
-                        <TableCell class="whitespace-normal text-muted-foreground">{room.room_type}</TableCell>
-                        <TableCell class="text-right font-mono num">{fmtFull(room.daily_rate)}</TableCell>
-                        <TableCell class="pr-4 text-right font-mono font-semibold num sm:pr-6">{fmtFull(room.monthly_rate)}</TableCell>
-                      </TableRow>
-                    )),
-                  )}
-                </TableBody>
+                        </td>
+                        <td>{room.room_type}</td>
+                        <td>{fmtFull(room.daily_rate)}</td>
+                        <td>{fmtFull(room.monthly_rate)}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                ))}
               </Table>
             </Card>
           </TabsContent>
@@ -308,10 +309,12 @@ const filterAttrs = (p: PricingRow) => ({
   const root = document.querySelector<HTMLElement>("[data-pricing]");
   if (root) {
     const items = Array.from(root.querySelectorAll<HTMLElement>("[data-pricing-item]"));
+    const rows = Array.from(root.querySelectorAll<HTMLElement>("[data-pricing-row]"));
     const q = root.querySelector<HTMLInputElement>("[data-pricing-q]")!;
     const region = root.querySelector<HTMLSelectElement>("[data-pricing-region] select, select[data-pricing-region]")!;
     const count = root.querySelector<HTMLElement>("[data-pricing-count]")!;
     const empty = root.querySelector<HTMLElement>("[data-pricing-empty]")!;
+    const dots = Array.from(root.querySelectorAll<HTMLElement>("[data-swarm-item]"));
 
     const apply = () => {
       const needle = q.value.trim().toLocaleLowerCase("sl-SI");
@@ -323,6 +326,13 @@ const filterAttrs = (p: PricingRow) => ({
           (!reg || el.dataset.regions!.includes(`|${reg}|`));
         el.hidden = !ok;
         if (ok) shown.add(el.dataset.pricingItem!);
+      }
+      for (const tr of rows) tr.hidden = !shown.has(tr.dataset.pricingRow!);
+      const filtering = Boolean(needle || reg);
+      for (const d of dots) {
+        const ok = shown.has(d.dataset.swarmItem!);
+        d.toggleAttribute("data-dim", filtering && !ok);
+        d.toggleAttribute("data-hit", Boolean(needle) && ok);
       }
       count.textContent = String(shown.size);
       empty.hidden = shown.size > 0;

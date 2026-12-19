@@ -1,16 +1,24 @@
 ---
 import "../assets/app.css";
 import { Font } from "astro:assets";
+import HoverTip from "@/components/HoverTip.astro";
 
 interface Props {
   title?: string;
   description?: string;
+  /** Markdown version of this page, for AI agents. */
+  markdown?: string;
+  /** schema.org JSON-LD objects. */
+  jsonLd?: object[];
 }
 
 const {
   title = "Domovi za starejše — stanje kapacitet",
   description = "Dnevni pregled zasedenosti, prostih mest, čakalnih vrst in cen domov za starejše v Sloveniji.",
+  markdown,
+  jsonLd = [],
 } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
 ---
 
 <!doctype html>
@@ -25,10 +33,18 @@ const {
     <link rel="icon" href="/favicon.ico" />
     <meta name="generator" content={Astro.generator} />
     <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {markdown && <link rel="alternate" type="text/markdown" href={markdown} title="Markdown" />}
+    <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content="sl_SI" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta name="theme-color" content="#f7f2e8" />
     <title>{title}</title>
+    {jsonLd.map((d) => <script type="application/ld+json" set:html={JSON.stringify(d)} />)}
     <script is:inline>
       (() => {
         try {
@@ -45,5 +61,6 @@ const {
   </head>
   <body class="min-h-screen bg-background text-foreground antialiased">
     <slot />
+    <HoverTip />
   </body>
 </html>

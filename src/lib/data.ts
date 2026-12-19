@@ -190,15 +190,35 @@ export const headline = {
 
 export interface FacilityRow extends Facility {
   region: string;
+  /** URL slug for /dom/<slug> */
+  slug: string;
   /** "<REGION>:<id>" as used in scripts/pricing-sources.json */
   key: string;
   pressure: number | null; // active applications per bed
 }
 
+export const slugify = (s: string) =>
+  s
+    .toLocaleLowerCase("sl-SI")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+
+const usedSlugs = new Set<string>();
+const uniqueSlug = (name: string, region: string) => {
+  let slug = slugify(name);
+  if (usedSlugs.has(slug)) slug = `${slug}-${slugify(region)}`;
+  for (let i = 2; usedSlugs.has(slug); i++) slug = `${slugify(name)}-${i}`;
+  usedSlugs.add(slug);
+  return slug;
+};
+
 export const facilities: FacilityRow[] = regions.flatMap((r) =>
   r.facilities.map((f) => ({
     ...f,
     region: titleCase(r.name),
+    slug: uniqueSlug(f.name, r.name),
     key: `${r.name}:${f.id}`,
     pressure:
       typeof f.activeApplications === "number" && f.capacity > 0
@@ -206,6 +226,24 @@ export const facilities: FacilityRow[] = regions.flatMap((r) =>
         : null,
   })),
 );
+
+export interface FacilityHistoryPoint {
+  date: string;
+  freeSpots: number | null;
+  activeApplications: number | null;
+}
+
+/** Daily history for one facility, matched by name within its region (ids can shift between reports). */
+export const facilityHistory = (f: FacilityRow, days = 90): FacilityHistoryPoint[] => {
+  const regionName = f.key.split(":")[0];
+  const points: FacilityHistoryPoint[] = [];
+  for (const { date, report: r } of reports) {
+    const reg = r.data.regions?.find((x) => x.name === regionName);
+    const match = reg?.facilities.find((x) => x.name === f.name);
+    if (match) points.push({ date, freeSpots: match.freeSpots, activeApplications: match.activeApplications });
+  }
+  return points.slice(-days);
+};
 
 export const facilitiesWithSpots = facilities
   .filter((f) => (f.freeSpots ?? 0) > 0)

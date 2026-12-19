@@ -1,0 +1,22 @@
+import type { APIRoute } from "astro";
+import { pricing, pricingGaps } from "@/lib/data";
+
+export const GET: APIRoute = () =>
+  Response.json({
+    currency: "EUR",
+    note: "Nastanitev in prehrana po zakonu o dolgotrajni oskrbi, iz uradnih cenikov domov.",
+    homes: pricing.map((p) => ({
+      slug: p.slug,
+      name: p.name,
+      city: p.address.city,
+      regions: p.regions,
+      effectiveDate: p.effective_date,
+      monthlyFrom: p.min,
+      monthlyTo: p.max,
+      absenceDeductionDaily: p.absence_deduction_daily,
+      rooms: p.room_pricing.map((r) => ({ type: r.room_type, daily: r.daily_rate, monthly: r.monthly_rate })),
+      source: p.sourceUrl,
+      pricingPage: p.pricing_page,
+    })),
+    withoutPriceList: pricingGaps,
+  });

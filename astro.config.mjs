@@ -1,6 +1,7 @@
 // @ts-check
 import { defineConfig, fontProviders } from "astro/config";
 import tailwindcss from "@tailwindcss/vite";
+import sitemap from "@astrojs/sitemap";
 
 /** @type {NonNullable<NonNullable<import("astro").AstroUserConfig["experimental"]>["fonts"]>} */
 const FONTS = [
@@ -30,6 +31,7 @@ const FONTS = [
 
 export default defineConfig({
   site: "https://domovi.mapsoft.net",
+  integrations: [sitemap()],
   experimental: {
     fonts: FONTS,
   },

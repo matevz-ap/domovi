@@ -27,7 +27,7 @@ const freeStart = 613;
       </p>
 
       <div
-        class="mt-8 grid grid-cols-[repeat(25,minmax(0,1fr))] gap-[3px] sm:grid-cols-[repeat(40,minmax(0,1fr))] lg:grid-cols-[repeat(50,minmax(0,1fr))]"
+        class="waffle mt-8 grid grid-cols-[repeat(25,minmax(0,1fr))] gap-[3px] sm:grid-cols-[repeat(40,minmax(0,1fr))] lg:grid-cols-[repeat(50,minmax(0,1fr))]"
         role="img"
         aria-label={`${fmt(CELLS)} kvadratkov, od tega ${freeCells} prostih`}
       >
@@ -35,11 +35,11 @@ const freeStart = 613;
           Array.from({ length: CELLS }, (_, i) => {
             const isFree = i >= freeStart && i < freeStart + freeCells;
             return isFree ? (
-              <span class="relative aspect-square rounded-[2px] bg-free">
+              <span class="relative !bg-free">
                 <span class="absolute inset-0 animate-ping rounded-[2px] bg-free" />
               </span>
             ) : (
-              <span class="aspect-square rounded-[2px] bg-foreground/80 dark:bg-foreground/45 transition-colors duration-300 hover:bg-wait" />
+              <span />
             );
           })
         }

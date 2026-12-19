@@ -1,0 +1,28 @@
+---
+import { faq } from "@/lib/markdown";
+const items = faq();
+---
+
+<section id="vprasanja" class="scroll-mt-20 border-t border-border">
+  <div class="mx-auto grid max-w-7xl gap-10 px-4 py-20 sm:px-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:px-8">
+    <div>
+      <p class="eyebrow">Vprašanja</p>
+      <h2 class="mt-3 font-display text-4xl font-medium tracking-tight text-balance sm:text-5xl">Pogosta vprašanja</h2>
+      <p class="mt-4 max-w-sm text-sm leading-relaxed text-muted-foreground">
+        Kratki odgovori z današnjimi številkami. Vse podatke najdete tudi v
+        <a href="/index.md" class="underline underline-offset-4">Markdownu</a> in
+        <a href="/api/latest.json" class="underline underline-offset-4">JSON</a>.
+      </p>
+    </div>
+    <dl class="divide-y divide-border border-y border-border">
+      {
+        items.map(({ q, a }) => (
+          <div class="py-6">
+            <dt class="font-display text-xl font-medium tracking-tight">{q}</dt>
+            <dd class="mt-2 max-w-2xl leading-relaxed text-muted-foreground text-pretty">{a}</dd>
+          </div>
+        ))
+      }
+    </dl>
+  </div>
+</section>

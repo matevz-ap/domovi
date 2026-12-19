@@ -5,15 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
-import { Tooltip, TooltipTrigger, TooltipContent } from "@/components/ui/tooltip";
-import {
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from "@/components/ui/table";
+import { Table, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import Search from "@lucide/astro/icons/search";
 import ChevronsUpDown from "@lucide/astro/icons/chevrons-up-down";
 import { facilities, fmt, fmtEur, legend, pricingByFacility, regionStats, typeLabel, type FacilityType } from "@/lib/data";
@@ -101,13 +93,13 @@ const types: FacilityType[] = ["J", "Z", "P"];
             }
           </TableRow>
         </TableHeader>
-        <TableBody data-rows>
+        <tbody data-rows class="dtable">
           {
             rows.map((f) => {
               const free = f.freeSpots ?? 0;
               const price = pricingByFacility.get(f.key);
               return (
-                <TableRow
+                <tr
                   data-row
                   data-name={f.name}
                   data-region={f.region}
@@ -117,28 +109,20 @@ const types: FacilityType[] = ["J", "Z", "P"];
                   data-active={f.activeApplications ?? -1}
                   data-pressure={f.pressure ?? -1}
                   data-price={price?.min ?? -1}
-                  data-search={`${f.name} ${f.region}`.toLocaleLowerCase("sl-SI")}
-                  class={free > 0 ? "bg-free/[0.06]" : ""}
+                  class={free > 0 ? "bg-free/[0.06]" : undefined}
                 >
-                  <TableCell class="whitespace-normal py-3 pl-4 sm:max-w-md sm:pl-6">
+                  <td class="whitespace-normal py-3 pl-4 sm:max-w-md sm:pl-6">
                     <div class="flex items-start gap-2">
-                      <Tooltip>
-                        <TooltipTrigger asChild>
-                          <Badge variant="outline" size="sm" class="mt-0.5 w-6 cursor-help justify-center px-0 font-mono">
-                            {f.type}
-                          </Badge>
-                        </TooltipTrigger>
-                        <TooltipContent side="right">{legend?.[f.type] ?? typeLabel[f.type]}</TooltipContent>
-                      </Tooltip>
+                      <span class="type-tag" tabindex="0" data-tip={legend?.[f.type] ?? typeLabel[f.type]}>{f.type}</span>
                       <div class="min-w-0">
-                        <p class="font-medium leading-snug">{f.name}</p>
+                        <a href={`/dom/${f.slug}/`} class="font-medium leading-snug underline-offset-2 hover:underline">{f.name}</a>
                         <p class="text-xs text-muted-foreground lg:hidden">{f.region}</p>
                       </div>
                     </div>
-                  </TableCell>
-                  <TableCell class="hidden text-muted-foreground lg:table-cell">{f.region}</TableCell>
-                  <TableCell class="hidden text-right font-mono sm:table-cell num">{fmt(f.capacity)}</TableCell>
-                  <TableCell class="text-right">
+                  </td>
+                  <td class="m hidden lg:table-cell">{f.region}</td>
+                  <td class="r hidden sm:table-cell">{fmt(f.capacity)}</td>
+                  <td class="text-right">
                     {f.freeSpots === null ? (
                       <span class="text-muted-foreground">—</span>
                     ) : free > 0 ? (
@@ -146,11 +130,11 @@ const types: FacilityType[] = ["J", "Z", "P"];
                     ) : (
                       <span class="font-mono text-muted-foreground num">0</span>
                     )}
-                  </TableCell>
-                  <TableCell class="hidden text-right font-mono sm:table-cell num">
+                  </td>
+                  <td class="r hidden sm:table-cell">
                     {f.activeApplications === null ? <span class="text-muted-foreground">—</span> : fmt(f.activeApplications)}
-                  </TableCell>
-                  <TableCell class="hidden text-right md:table-cell">
+                  </td>
+                  <td class="hidden text-right md:table-cell">
                     {price ? (
                       <a
                         href={price.sourceUrl ?? "#cene"}
@@ -164,27 +148,24 @@ const types: FacilityType[] = ["J", "Z", "P"];
                     ) : (
                       <span class="text-muted-foreground">—</span>
                     )}
-                  </TableCell>
-                  <TableCell class="pr-4 sm:pr-6">
+                  </td>
+                  <td class="pr-4 sm:pr-6">
                     {f.pressure === null ? (
                       <span class="text-xs text-muted-foreground">ni podatka</span>
                     ) : (
                       <div class="flex items-center gap-3">
                         <div class="hidden h-2 flex-1 overflow-hidden rounded-full bg-muted sm:block">
-                          <div
-                            class="h-full rounded-full bg-wait"
-                            style={`width:${Math.max(2, (f.pressure / maxPressure) * 100)}%`}
-                          />
+                          <div class="h-full rounded-full bg-wait" style={`width:${Math.max(2, Math.round((f.pressure / maxPressure) * 1000) / 10)}%`} />
                         </div>
                         <span class="ml-auto w-10 text-right font-mono text-xs num">{fmt1(f.pressure)}×</span>
                       </div>
                     )}
-                  </TableCell>
-                </TableRow>
+                  </td>
+                </tr>
               );
             })
           }
-        </TableBody>
+        </tbody>
       </Table>
 
       <div data-empty hidden class="px-6 py-16 text-center">
@@ -220,7 +201,7 @@ const types: FacilityType[] = ["J", "Z", "P"];
       let shown = 0;
       for (const r of rows) {
         const ok =
-          (!needle || r.dataset.search!.includes(needle)) &&
+          (!needle || `${r.dataset.name} ${r.dataset.region}`.toLocaleLowerCase("sl-SI").includes(needle)) &&
           (!state.region || r.dataset.region === state.region) &&
           (state.type === "all" || r.dataset.type === state.type) &&
           (!state.free || Number(r.dataset.free) > 0);

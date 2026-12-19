@@ -170,6 +170,73 @@
       radial-gradient(color-mix(in oklch, var(--foreground) 7%, transparent) 1px, transparent 1px);
     background-size: 18px 18px;
   }
+
+  /*
+   * Classes for elements repeated hundreds of times on the home page.
+   * Keeping the styling here instead of in long utility strings keeps the HTML small.
+   */
+
+  /* occupancy waffle (FreeSection) */
+  .waffle > span {
+    @apply aspect-square rounded-[2px] bg-foreground/80 transition-colors duration-300 hover:bg-wait dark:bg-foreground/45;
+  }
+
+  /* price range rows (PricingRanges) */
+  .price-track {
+    @apply relative h-8;
+    background-image: repeating-linear-gradient(
+      to right,
+      color-mix(in oklch, var(--border) 70%, transparent) 0 1px,
+      transparent 1px var(--tick)
+    );
+  }
+  .price-dot {
+    @apply absolute top-1/2 block size-3.5 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-card bg-foreground/70 shadow-sm transition-transform hover:scale-150 focus-visible:scale-150 focus-visible:outline-none;
+  }
+  .price-dot.lo {
+    @apply bg-free;
+  }
+  .price-dot.hi {
+    @apply bg-wait;
+  }
+
+  /* compact data tables: style cells from the table instead of per cell */
+  .dtable tr {
+    @apply border-b border-border/50 transition-colors hover:bg-muted/50;
+  }
+  .ptable tr:last-child {
+    @apply border-b-2 border-border;
+  }
+  .dtable td {
+    @apply p-2 align-middle whitespace-nowrap;
+  }
+  .dtable .r {
+    @apply text-right font-mono;
+    font-variant-numeric: tabular-nums;
+  }
+  .dtable .m {
+    @apply text-muted-foreground;
+  }
+
+  /* price table columns: home · room · per day · per month */
+  .ptable td:nth-child(1) {
+    @apply pl-4 align-top sm:pl-6;
+  }
+  .ptable td:nth-child(2) {
+    @apply whitespace-normal text-muted-foreground;
+  }
+  .ptable td:nth-child(n + 3) {
+    @apply text-right font-mono;
+    font-variant-numeric: tabular-nums;
+  }
+  .ptable td:nth-child(4) {
+    @apply pr-4 font-semibold sm:pr-6;
+  }
+
+  /* facility type marker (FacilityExplorer) */
+  .type-tag {
+    @apply mt-0.5 inline-flex h-5 w-6 shrink-0 cursor-help items-center justify-center rounded-md border border-border font-mono text-xs font-medium;
+  }
 }
 
 @media (prefers-reduced-motion: no-preference) {
