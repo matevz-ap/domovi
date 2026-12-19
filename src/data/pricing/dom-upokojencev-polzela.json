@@ -1,0 +1,170 @@
+{
+  "slug": "dom-upokojencev-polzela",
+  "name": "Dom upokojencev Polzela",
+  "address": {
+    "street": "",
+    "number": "",
+    "post_code": "",
+    "city": "Polzela"
+  },
+  "effective_date": "2025-12-01",
+  "room_pricing": [
+    {
+      "room_type": "Štiri- in večposteljna soba z lastnimi sanitarijami",
+      "daily_rate": 21.75,
+      "monthly_rate": 661.57
+    },
+    {
+      "room_type": "Štiri- in večposteljna soba brez balkona",
+      "daily_rate": 21.75,
+      "monthly_rate": 661.57
+    },
+    {
+      "room_type": "Štiri- in večposteljna soba z balkonom ali teraso",
+      "daily_rate": 22.05,
+      "monthly_rate": 670.69
+    },
+    {
+      "room_type": "Štiri- in večposteljna soba z balkonom in lastnimi sanitarijami",
+      "daily_rate": 22.05,
+      "monthly_rate": 670.69
+    },
+    {
+      "room_type": "Triposteljna soba z lastnimi sanitarijami",
+      "daily_rate": 22.96,
+      "monthly_rate": 698.37
+    },
+    {
+      "room_type": "Triposteljna soba brez balkona",
+      "daily_rate": 22.96,
+      "monthly_rate": 698.37
+    },
+    {
+      "room_type": "Dvoposteljna soba brez balkona (20% manjša od normativa)",
+      "daily_rate": 22.96,
+      "monthly_rate": 698.37
+    },
+    {
+      "room_type": "Triposteljna soba z balkonom ali teraso",
+      "daily_rate": 23.36,
+      "monthly_rate": 710.54
+    },
+    {
+      "room_type": "Triposteljna soba z balkonom in lastnimi sanitarijami",
+      "daily_rate": 23.36,
+      "monthly_rate": 710.54
+    },
+    {
+      "room_type": "Dvoposteljna soba",
+      "daily_rate": 24.17,
+      "monthly_rate": 735.18
+    },
+    {
+      "room_type": "Dvoposteljna soba z lastnimi sanitarijami",
+      "daily_rate": 24.77,
+      "monthly_rate": 753.43
+    },
+    {
+      "room_type": "Dvoposteljna soba z balkonom ali teraso",
+      "daily_rate": 24.77,
+      "monthly_rate": 753.43
+    },
+    {
+      "room_type": "Dvoposteljna soba z balkonom in lastnimi sanitarijami",
+      "daily_rate": 25.37,
+      "monthly_rate": 771.68
+    },
+    {
+      "room_type": "Dvoposteljna soba z lastno kopalnico",
+      "daily_rate": 25.38,
+      "monthly_rate": 771.98
+    },
+    {
+      "room_type": "Enoposteljna soba brez balkona (20% manjša od normativa)",
+      "daily_rate": 25.38,
+      "monthly_rate": 771.98
+    },
+    {
+      "room_type": "Dvoposteljna soba z lastno kopalnico in balkonom",
+      "daily_rate": 25.98,
+      "monthly_rate": 790.23
+    },
+    {
+      "room_type": "Enoposteljna soba",
+      "daily_rate": 26.59,
+      "monthly_rate": 808.79
+    },
+    {
+      "room_type": "Enoposteljna soba z lastnim WC (20% manjša od normativa)",
+      "daily_rate": 26.59,
+      "monthly_rate": 808.79
+    },
+    {
+      "room_type": "Dvoposteljna soba z lastno kopalnico (20% večja od normativa)",
+      "daily_rate": 26.59,
+      "monthly_rate": 808.79
+    },
+    {
+      "room_type": "Dvoposteljna soba z lastno kopalnico in balkonom (20% večja od normativa)",
+      "daily_rate": 27.19,
+      "monthly_rate": 827.04
+    },
+    {
+      "room_type": "Enoposteljna soba z lastnimi sanitarijami",
+      "daily_rate": 27.8,
+      "monthly_rate": 845.59
+    },
+    {
+      "room_type": "Enoposteljna soba z balkonom ali teraso",
+      "daily_rate": 27.8,
+      "monthly_rate": 845.59
+    },
+    {
+      "room_type": "Enoposteljna soba brez balkona s kopalnico (20% manjša od normativa)",
+      "daily_rate": 27.8,
+      "monthly_rate": 845.59
+    },
+    {
+      "room_type": "Enoposteljna soba z lastno kopalnico",
+      "daily_rate": 29.01,
+      "monthly_rate": 882.4
+    },
+    {
+      "room_type": "Enoposteljna soba z balkonom in lastnimi sanitarijami",
+      "daily_rate": 29.01,
+      "monthly_rate": 882.4
+    },
+    {
+      "room_type": "Enoposteljna soba z lastno kopalnico in balkonom",
+      "daily_rate": 30.22,
+      "monthly_rate": 919.2
+    },
+    {
+      "room_type": "Enoposteljna soba z lastno kopalnico (20% večja od normativa)",
+      "daily_rate": 30.22,
+      "monthly_rate": 919.2
+    },
+    {
+      "room_type": "Enoposteljna soba z lastno kopalnico in balkonom (20% večja od normativa)",
+      "daily_rate": 31.43,
+      "monthly_rate": 956.01
+    },
+    {
+      "room_type": "Apartma z lastno kopalnico",
+      "daily_rate": 32.63,
+      "monthly_rate": 992.51
+    },
+    {
+      "room_type": "Apartma z lastno kopalnico",
+      "daily_rate": 33.23,
+      "monthly_rate": 1010.76
+    }
+  ],
+  "absence_deduction_daily": 4.02,
+  "pricing_page": "https://dupolzela.si/ceniki/",
+  "_metadata": {
+    "source": "https://dupolzela.si/wp-content/uploads/2025/11/Cenik-nastanitve-in-prehrane-dolgotrajne-oskrbe-1.12.2025.pdf",
+    "extractedAt": "2026-12-19T19:26:08.975Z",
+    "script": "extract-pricing-data.js"
+  }
+}

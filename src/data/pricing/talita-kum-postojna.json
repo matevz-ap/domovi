@@ -10,14 +10,9 @@
   "effective_date": "2025-12-01",
   "room_pricing": [
     {
-      "room_type": "Enoposteljna soba",
-      "daily_rate": 28.28,
-      "monthly_rate": 860.19
-    },
-    {
-      "room_type": "Enoposteljna soba s kopalnico",
-      "daily_rate": 30.85,
-      "monthly_rate": 938.36
+      "room_type": "Dvoposteljna soba - podstandard",
+      "daily_rate": 24.42,
+      "monthly_rate": 742.78
     },
     {
       "room_type": "Dvoposteljna soba",
@@ -25,26 +20,31 @@
       "monthly_rate": 782.02
     },
     {
-      "room_type": "Dvoposteljna soba (podstandard)",
-      "daily_rate": 24.42,
-      "monthly_rate": 742.78
-    },
-    {
-      "room_type": "Enoposteljna soba (podstandard)",
+      "room_type": "Enoposteljna soba - podstandard",
       "daily_rate": 26.87,
       "monthly_rate": 817.3
     },
     {
-      "room_type": "Enoposteljna soba s kopalnico (podstandard)",
+      "room_type": "Enoposteljna soba",
+      "daily_rate": 28.28,
+      "monthly_rate": 860.19
+    },
+    {
+      "room_type": "Enoposteljna soba z lastno kopalnico - podstandard",
       "daily_rate": 29.31,
       "monthly_rate": 891.52
+    },
+    {
+      "room_type": "Enoposteljna soba z lastno kopalnico",
+      "daily_rate": 30.85,
+      "monthly_rate": 938.36
     }
   ],
   "absence_deduction_daily": null,
   "pricing_page": "https://talitakum.si/cenik/",
   "_metadata": {
     "source": "https://talitakum.si/wp-content/uploads/2025/12/cenik-DO.pdf",
-    "extractedAt": "2026-12-19T00:00:00.000Z",
-    "script": "manual"
+    "extractedAt": "2026-12-19T19:30:52.997Z",
+    "script": "extract-pricing-data.js"
   }
 }

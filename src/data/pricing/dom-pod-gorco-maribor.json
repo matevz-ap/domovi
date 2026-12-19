@@ -1,0 +1,40 @@
+{
+  "slug": "dom-pod-gorco-maribor",
+  "name": "Dom pod Gorco Maribor",
+  "address": {
+    "street": "Pekrska cesta",
+    "number": "56",
+    "post_code": "2000",
+    "city": "Maribor"
+  },
+  "effective_date": "2026-03-01",
+  "room_pricing": [
+    {
+      "room_type": "Dvoposteljna soba",
+      "daily_rate": 25.55,
+      "monthly_rate": 777.15
+    },
+    {
+      "room_type": "Dvoposteljna soba z lastno kopalnico",
+      "daily_rate": 26.83,
+      "monthly_rate": 816.09
+    },
+    {
+      "room_type": "Enoposteljna soba",
+      "daily_rate": 28.11,
+      "monthly_rate": 855.02
+    },
+    {
+      "room_type": "Enoposteljna soba z lastno kopalnico",
+      "daily_rate": 30.67,
+      "monthly_rate": 932.89
+    }
+  ],
+  "absence_deduction_daily": 4.1,
+  "pricing_page": "https://dompodgorco.si/cenik/",
+  "_metadata": {
+    "source": "https://dompodgorco.si/wp-content/uploads/2026/03/Cenik-nastanitve-in-prehrane-od-1.3.2026.pdf",
+    "extractedAt": "2026-12-19T19:54:04.780Z",
+    "script": "extract-pricing-data.js"
+  }
+}

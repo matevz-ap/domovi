@@ -1,0 +1,50 @@
+{
+  "slug": "css-skofja-loka",
+  "name": "Center slepih, slabovidnih in starejših Škofja Loka",
+  "address": {
+    "street": "",
+    "number": "",
+    "post_code": "",
+    "city": "Škofja Loka"
+  },
+  "effective_date": "2025-12-01",
+  "room_pricing": [
+    {
+      "room_type": "Štiri ali več posteljna soba",
+      "daily_rate": 20.69,
+      "monthly_rate": 629.33
+    },
+    {
+      "room_type": "Triposteljna soba",
+      "daily_rate": 21.84,
+      "monthly_rate": 664.31
+    },
+    {
+      "room_type": "Dvoposteljna soba",
+      "daily_rate": 22.99,
+      "monthly_rate": 699.29
+    },
+    {
+      "room_type": "Dvoposteljna soba z lastno kopalnico",
+      "daily_rate": 24.14,
+      "monthly_rate": 734.27
+    },
+    {
+      "room_type": "Enoposteljna soba",
+      "daily_rate": 25.29,
+      "monthly_rate": 769.25
+    },
+    {
+      "room_type": "Enoposteljna soba z lastno kopalnico",
+      "daily_rate": 27.59,
+      "monthly_rate": 839.21
+    }
+  ],
+  "absence_deduction_daily": 4.74,
+  "pricing_page": "https://www.css-sl.si/ceniki-dokumenti-in-obrazci/",
+  "_metadata": {
+    "source": "https://www.css-sl.si/dokumenti/cenik-nastanitve-in-prehrane.pdf",
+    "extractedAt": "2026-12-19T19:44:30.236Z",
+    "script": "extract-pricing-data.js"
+  }
+}

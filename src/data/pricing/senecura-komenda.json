@@ -1,0 +1,35 @@
+{
+  "slug": "senecura-komenda",
+  "name": "SeneCura Komenda",
+  "address": {
+    "street": "Juhantova pot",
+    "number": "9",
+    "post_code": "1218",
+    "city": "Komenda"
+  },
+  "effective_date": "2025-12-01",
+  "room_pricing": [
+    {
+      "room_type": "Dvoposteljna soba",
+      "daily_rate": 25.71,
+      "monthly_rate": 782.02
+    },
+    {
+      "room_type": "Enoposteljna soba",
+      "daily_rate": 28.28,
+      "monthly_rate": 860.19
+    },
+    {
+      "room_type": "Enoposteljna soba z lastno kopalnico",
+      "daily_rate": 30.85,
+      "monthly_rate": 938.36
+    }
+  ],
+  "absence_deduction_daily": 3.41,
+  "pricing_page": "https://komenda.senecura.si/ceniki/",
+  "_metadata": {
+    "source": "https://komenda.senecura.si/wp-content/uploads/sites/271/2025/12/Cenik-DO-Komenda.pdf",
+    "extractedAt": "2026-12-19T19:53:49.938Z",
+    "script": "extract-pricing-data.js"
+  }
+}

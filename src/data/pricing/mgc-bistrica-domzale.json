@@ -1,0 +1,55 @@
+{
+  "slug": "mgc-bistrica-domzale",
+  "name": "MGC Bistrica Domžale",
+  "address": {
+    "street": "Cesta talcev",
+    "number": "10",
+    "post_code": "1230",
+    "city": "Domžale"
+  },
+  "effective_date": "2025-12-01",
+  "room_pricing": [
+    {
+      "room_type": "Dvoposteljna soba s souporabo sanitarij",
+      "daily_rate": 24.63,
+      "monthly_rate": 749.17
+    },
+    {
+      "room_type": "Dvoposteljna soba s kopalnico",
+      "daily_rate": 25.86,
+      "monthly_rate": 786.58
+    },
+    {
+      "room_type": "Dvoposteljna soba s kopalnico in ložo ali balkonom",
+      "daily_rate": 26.48,
+      "monthly_rate": 805.44
+    },
+    {
+      "room_type": "Enoposteljna soba s souporabo sanitarij",
+      "daily_rate": 27.09,
+      "monthly_rate": 824
+    },
+    {
+      "room_type": "Enoposteljna soba s kopalnico",
+      "daily_rate": 29.56,
+      "monthly_rate": 899.13
+    },
+    {
+      "room_type": "Apartma s kopalnico in ložo ali balkonom",
+      "daily_rate": 30.17,
+      "monthly_rate": 917.68
+    },
+    {
+      "room_type": "Enoposteljna soba s kopalnico in ložo ali balkonom",
+      "daily_rate": 30.79,
+      "monthly_rate": 936.54
+    }
+  ],
+  "absence_deduction_daily": 3.94,
+  "pricing_page": "https://www.mgc-bistrica.si/spoznajte-nas/#ceniki",
+  "_metadata": {
+    "source": "https://www.mgc-bistrica.si/wp-content/uploads/2025/12/Cenik-nastanitev-in-prehrane-od-1_12_2025.pdf",
+    "extractedAt": "2026-12-19T19:53:44.570Z",
+    "script": "extract-pricing-data.js"
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "slug": "dom-za-varstvo-odraslih-velenje",
+  "name": "Dom za varstvo odraslih Velenje",
+  "address": {
+    "street": "Kidričeva",
+    "number": "23",
+    "post_code": "3320",
+    "city": "Velenje"
+  },
+  "effective_date": "2025-12-01",
+  "room_pricing": [
+    {
+      "room_type": "Dvoposteljna soba",
+      "daily_rate": 24.41,
+      "monthly_rate": 742.48
+    },
+    {
+      "room_type": "Dvoposteljna soba z lastnimi sanitarijami",
+      "daily_rate": 25.02,
+      "monthly_rate": 761.03
+    },
+    {
+      "room_type": "Dvoposteljna soba z lastno kopalnico",
+      "daily_rate": 25.63,
+      "monthly_rate": 779.59
+    },
+    {
+      "room_type": "Enoposteljna soba",
+      "daily_rate": 26.85,
+      "monthly_rate": 816.7
+    },
+    {
+      "room_type": "Enoposteljna soba z lastnimi sanitarijami",
+      "daily_rate": 28.07,
+      "monthly_rate": 853.81
+    },
+    {
+      "room_type": "Enoposteljna soba z lastno kopalnico",
+      "daily_rate": 29.29,
+      "monthly_rate": 890.91
+    }
+  ],
+  "absence_deduction_daily": 4.7,
+  "pricing_page": "https://domvelenje.si/sprejem-v-dom/ceniki",
+  "_metadata": {
+    "source": "https://domvelenje.si/uploads/common/1776939155_file_upload.pdf",
+    "extractedAt": "2026-12-19T20:00:23.328Z",
+    "script": "extract-pricing-data.js"
+  }
+}

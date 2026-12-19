@@ -1,0 +1,30 @@
+{
+  "slug": "dom-starejsih-obcanov-gornja-radgona",
+  "name": "Dom starejših občanov Gornja Radgona",
+  "address": {
+    "street": "Trate",
+    "number": "40",
+    "post_code": "9250",
+    "city": "Gornja Radgona"
+  },
+  "effective_date": "2025-12-01",
+  "room_pricing": [
+    {
+      "room_type": "Dvoposteljna soba s kopalnico",
+      "daily_rate": 27,
+      "monthly_rate": 821.26
+    },
+    {
+      "room_type": "Enoposteljna soba s kopalnico in balkonom",
+      "daily_rate": 32.14,
+      "monthly_rate": 977.6
+    }
+  ],
+  "absence_deduction_daily": 4.35,
+  "pricing_page": "https://www.dso-gr.si/sprejem-v-dom/",
+  "_metadata": {
+    "source": "https://www.dso-gr.si/wp-content/uploads/2025/12/Cenik_2025.pdf",
+    "extractedAt": "2026-12-19T19:54:14.647Z",
+    "script": "extract-pricing-data.js"
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "slug": "koroski-dom-starostnikov",
+  "name": "Koroški dom starostnikov",
+  "address": {
+    "street": "Črneče",
+    "number": "14",
+    "post_code": "",
+    "city": "Dravograd"
+  },
+  "effective_date": "2026-06-01",
+  "room_pricing": [
+    {
+      "room_type": "Dvoposteljna soba",
+      "daily_rate": 24.19,
+      "monthly_rate": 735.79
+    },
+    {
+      "room_type": "Dvoposteljna soba z lastnimi sanitarijami",
+      "daily_rate": 24.79,
+      "monthly_rate": 754.04
+    },
+    {
+      "room_type": "Dvoposteljna soba z lastno kopalnico",
+      "daily_rate": 25.4,
+      "monthly_rate": 772.59
+    },
+    {
+      "room_type": "Enoposteljna soba",
+      "daily_rate": 26.61,
+      "monthly_rate": 809.4
+    },
+    {
+      "room_type": "Enoposteljna soba z lastnimi sanitarijami",
+      "daily_rate": 27.82,
+      "monthly_rate": 846.2
+    },
+    {
+      "room_type": "Enoposteljna soba z lastno kopalnico",
+      "daily_rate": 29.03,
+      "monthly_rate": 883.01
+    },
+    {
+      "room_type": "Apartma",
+      "daily_rate": 31.45,
+      "monthly_rate": 956.61
+    }
+  ],
+  "absence_deduction_daily": 4.63,
+  "pricing_page": "https://kds-dravograd.si/sprejem/cenik/",
+  "_metadata": {
+    "source": "https://kds-dravograd.si/wp-content/uploads/2023/01/cenik_nastanitve_in.pdf",
+    "extractedAt": "2026-12-19T20:00:09.185Z",
+    "script": "extract-pricing-data.js"
+  }
+}

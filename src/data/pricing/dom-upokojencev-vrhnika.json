@@ -1,0 +1,35 @@
+{
+  "slug": "dom-upokojencev-vrhnika",
+  "name": "Dom upokojencev Vrhnika",
+  "address": {
+    "street": "Idrijska cesta",
+    "number": "13",
+    "post_code": "1360",
+    "city": "Vrhnika"
+  },
+  "effective_date": "2025-12-01",
+  "room_pricing": [
+    {
+      "room_type": "Triposteljna soba",
+      "daily_rate": 23.12,
+      "monthly_rate": 703.24
+    },
+    {
+      "room_type": "Dvoposteljna soba",
+      "daily_rate": 24.34,
+      "monthly_rate": 740.35
+    },
+    {
+      "room_type": "Enoposteljna soba",
+      "daily_rate": 26.77,
+      "monthly_rate": 814.26
+    }
+  ],
+  "absence_deduction_daily": 3.5,
+  "pricing_page": "https://du-vrhnika.si/ceniki/",
+  "_metadata": {
+    "source": "https://du-vrhnika.si/wp-content/uploads/2025/12/cenik-oskrbe-po-DO-01122025.pdf",
+    "extractedAt": "2026-12-19T19:53:34.982Z",
+    "script": "extract-pricing-data.js"
+  }
+}

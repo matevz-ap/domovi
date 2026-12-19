@@ -1,0 +1,40 @@
+{
+  "slug": "dom-starejsih-logatec",
+  "name": "Dom starejših Logatec",
+  "address": {
+    "street": "Gubčeva",
+    "number": "8a",
+    "post_code": "1370",
+    "city": "Logatec"
+  },
+  "effective_date": "2025-12-01",
+  "room_pricing": [
+    {
+      "room_type": "Triposteljna soba",
+      "daily_rate": 22.24,
+      "monthly_rate": 676.47
+    },
+    {
+      "room_type": "Dvoposteljna soba",
+      "daily_rate": 23.41,
+      "monthly_rate": 712.06
+    },
+    {
+      "room_type": "Enoposteljna soba",
+      "daily_rate": 25.75,
+      "monthly_rate": 783.24
+    },
+    {
+      "room_type": "Enoposteljna soba z lastno kopalnico",
+      "daily_rate": 28.09,
+      "monthly_rate": 854.41
+    }
+  ],
+  "absence_deduction_daily": 3.68,
+  "pricing_page": "https://ds-logatec.si/ceniki/",
+  "_metadata": {
+    "source": "https://ds-logatec.si/wp-content/uploads/2025/12/Cenik-od-1.12.2025.pdf",
+    "extractedAt": "2026-12-19T19:53:26.279Z",
+    "script": "extract-pricing-data.js"
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "slug": "dom-upokojencev-izola",
+  "name": "Dom upokojencev Izola",
+  "address": {
+    "street": "",
+    "number": "",
+    "post_code": "",
+    "city": "Izola"
+  },
+  "effective_date": "2026-03-01",
+  "room_pricing": [
+    {
+      "room_type": "Štiriposteljna soba",
+      "daily_rate": 21.38,
+      "monthly_rate": 650.32
+    },
+    {
+      "room_type": "Triposteljna soba",
+      "daily_rate": 22.57,
+      "monthly_rate": 686.51
+    },
+    {
+      "room_type": "Soba (A 3)",
+      "daily_rate": 22.57,
+      "monthly_rate": 686.51
+    },
+    {
+      "room_type": "Dvoposteljna soba",
+      "daily_rate": 23.76,
+      "monthly_rate": 722.71
+    },
+    {
+      "room_type": "Dvoposteljna soba z lastno kopalnico",
+      "daily_rate": 24.95,
+      "monthly_rate": 758.9
+    },
+    {
+      "room_type": "Enoposteljna soba (A 2)",
+      "daily_rate": 24.95,
+      "monthly_rate": 758.9
+    },
+    {
+      "room_type": "Enoposteljna soba (A 1)",
+      "daily_rate": 26.14,
+      "monthly_rate": 795.1
+    },
+    {
+      "room_type": "Enoposteljna soba z lastno kopalnico (A 2)",
+      "daily_rate": 27.33,
+      "monthly_rate": 831.3
+    },
+    {
+      "room_type": "Enoposteljna soba z lastno kopalnico (A 1)",
+      "daily_rate": 28.52,
+      "monthly_rate": 867.49
+    }
+  ],
+  "absence_deduction_daily": null,
+  "pricing_page": "https://dom-izola.si/ceniki-storitev-2/",
+  "_metadata": {
+    "source": "https://dom-izola.si/wp-content/uploads/2026/03/Cenik-DUI-DOsk-1_01032026.pdf",
+    "extractedAt": "2026-12-19T19:28:14.332Z",
+    "script": "extract-pricing-data.js"
+  }
+}

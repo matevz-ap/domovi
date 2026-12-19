@@ -1,0 +1,35 @@
+{
+  "slug": "senecura-hoce-slivnica",
+  "name": "SeneCura Hoče-Slivnica",
+  "address": {
+    "street": "Polanska cesta",
+    "number": "7",
+    "post_code": "2312",
+    "city": "Orehova vas"
+  },
+  "effective_date": "2025-12-01",
+  "room_pricing": [
+    {
+      "room_type": "Dvoposteljna soba",
+      "daily_rate": 25.71,
+      "monthly_rate": 782.02
+    },
+    {
+      "room_type": "Enoposteljna soba",
+      "daily_rate": 28.28,
+      "monthly_rate": 860.19
+    },
+    {
+      "room_type": "Enoposteljna soba z lastno kopalnico",
+      "daily_rate": 30.85,
+      "monthly_rate": 938.36
+    }
+  ],
+  "absence_deduction_daily": 3.41,
+  "pricing_page": "https://hoce-slivnica.senecura.si/ceniki/",
+  "_metadata": {
+    "source": "https://hoce-slivnica.senecura.si/wp-content/uploads/sites/270/2025/12/Cenik-SC-HS_DO-pravi.pdf",
+    "extractedAt": "2026-12-19T19:53:58.366Z",
+    "script": "extract-pricing-data.js"
+  }
+}

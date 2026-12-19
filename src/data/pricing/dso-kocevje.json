@@ -1,0 +1,50 @@
+{
+  "slug": "dso-kocevje",
+  "name": "Dom starejših občanov Kočevje",
+  "address": {
+    "street": "",
+    "number": "",
+    "post_code": "",
+    "city": "Kočevje"
+  },
+  "effective_date": "2025-12-01",
+  "room_pricing": [
+    {
+      "room_type": "Dvoposteljna soba",
+      "daily_rate": 23.06,
+      "monthly_rate": 701.42
+    },
+    {
+      "room_type": "Dvoposteljna soba z lastnimi sanitarijami",
+      "daily_rate": 23.64,
+      "monthly_rate": 719.06
+    },
+    {
+      "room_type": "Dvoposteljna soba z lastno kopalnico",
+      "daily_rate": 24.21,
+      "monthly_rate": 736.4
+    },
+    {
+      "room_type": "Enoposteljna soba",
+      "daily_rate": 25.37,
+      "monthly_rate": 771.68
+    },
+    {
+      "room_type": "Enoposteljna soba z lastnimi sanitarijami",
+      "daily_rate": 26.52,
+      "monthly_rate": 806.66
+    },
+    {
+      "room_type": "Enoposteljna soba z lastno kopalnico",
+      "daily_rate": 27.68,
+      "monthly_rate": 841.94
+    }
+  ],
+  "absence_deduction_daily": 4.3,
+  "pricing_page": "https://www.dsokocevje.si/o-domu/cenik/",
+  "_metadata": {
+    "source": "https://www.dsokocevje.si/wp-content/uploads/2025/12/Cenik-od-1.-12.-2025-DO.pdf",
+    "extractedAt": "2026-12-19T19:48:26.259Z",
+    "script": "extract-pricing-data.js"
+  }
+}

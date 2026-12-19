@@ -1,0 +1,45 @@
+{
+  "slug": "center-starejsih-pristan-vipava",
+  "name": "Center starejših Pristan Vipava",
+  "absence_deduction_daily": null,
+  "address": {
+    "city": "Vipava",
+    "number": "27",
+    "post_code": "5271",
+    "street": "Goriška cesta"
+  },
+  "effective_date": "2025-12-01",
+  "room_pricing": [
+    {
+      "daily_rate": 24.39,
+      "monthly_rate": 741.87,
+      "room_type": "Dvoposteljna soba"
+    },
+    {
+      "daily_rate": 25.61,
+      "monthly_rate": 778.98,
+      "room_type": "Dvoposteljna soba z lastno kopalnico"
+    },
+    {
+      "daily_rate": 26.22,
+      "monthly_rate": 797.53,
+      "room_type": "Dvoposteljna soba z lastno kopalnico in balkonom"
+    },
+    {
+      "daily_rate": 29.27,
+      "monthly_rate": 890.31,
+      "room_type": "Enoposteljna soba z lastno kopalnico"
+    },
+    {
+      "daily_rate": 30.49,
+      "monthly_rate": 927.41,
+      "room_type": "Enoposteljna soba z lastno kopalnico in balkonom"
+    }
+  ],
+  "pricing_page": "https://www.pristan.si/center-starejsih-pristan-vipava/cenik-storitev-v-centru-starejsih-pristan-vipava/",
+  "_metadata": {
+    "source": "https://www.pristan.si/center-starejsih-pristan-vipava/cenik-storitev-v-centru-starejsih-pristan-vipava/",
+    "extractedAt": "2026-12-19T19:54:34.996Z",
+    "script": "extract-pricing-data.js"
+  }
+}

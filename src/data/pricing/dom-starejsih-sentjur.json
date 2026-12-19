@@ -1,0 +1,55 @@
+{
+  "slug": "dom-starejsih-sentjur",
+  "name": "Dom starejših Šentjur",
+  "address": {
+    "street": "",
+    "number": "",
+    "post_code": "",
+    "city": "Šentjur"
+  },
+  "effective_date": "2026-10-01",
+  "room_pricing": [
+    {
+      "room_type": "Štiriposteljna soba",
+      "daily_rate": 21.45,
+      "monthly_rate": 652.44
+    },
+    {
+      "room_type": "Triposteljna soba",
+      "daily_rate": 22.64,
+      "monthly_rate": 688.64
+    },
+    {
+      "room_type": "Dvoposteljna soba",
+      "daily_rate": 23.83,
+      "monthly_rate": 724.84
+    },
+    {
+      "room_type": "Dvoposteljna soba z lastno kopalnico",
+      "daily_rate": 25.02,
+      "monthly_rate": 761.03
+    },
+    {
+      "room_type": "Enoposteljna soba",
+      "daily_rate": 26.21,
+      "monthly_rate": 797.23
+    },
+    {
+      "room_type": "Enoposteljna soba z lastnimi sanitarijami",
+      "daily_rate": 27.4,
+      "monthly_rate": 833.43
+    },
+    {
+      "room_type": "Enoposteljna soba z lastno kopalnico",
+      "daily_rate": 28.59,
+      "monthly_rate": 869.62
+    }
+  ],
+  "absence_deduction_daily": 4.68,
+  "pricing_page": "https://www.dom-starejsih-sentjur.si/ceniki/",
+  "_metadata": {
+    "source": "https://www.dom-starejsih-sentjur.si/wp-content/uploads/2025/12/cenik-nastanitve-in-prehrane.pdf",
+    "extractedAt": "2026-12-19T19:25:04.938Z",
+    "script": "extract-pricing-data.js"
+  }
+}

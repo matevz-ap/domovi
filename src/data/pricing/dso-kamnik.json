@@ -1,0 +1,60 @@
+{
+  "slug": "dso-kamnik",
+  "name": "Dom starejših občanov Kamnik",
+  "address": {
+    "street": "",
+    "number": "",
+    "post_code": "",
+    "city": "Kamnik"
+  },
+  "effective_date": "2025-12-01",
+  "room_pricing": [
+    {
+      "room_type": "Štiriposteljna soba",
+      "daily_rate": 21.28,
+      "monthly_rate": 647.27
+    },
+    {
+      "room_type": "Triposteljna soba",
+      "daily_rate": 22.46,
+      "monthly_rate": 683.17
+    },
+    {
+      "room_type": "Pomožna soba brez sanitarij",
+      "daily_rate": 22.46,
+      "monthly_rate": 683.17
+    },
+    {
+      "room_type": "Dvoposteljna soba",
+      "daily_rate": 23.64,
+      "monthly_rate": 719.06
+    },
+    {
+      "room_type": "Dvoposteljna soba z lastno kopalnico",
+      "daily_rate": 24.82,
+      "monthly_rate": 754.95
+    },
+    {
+      "room_type": "Enoposteljna soba",
+      "daily_rate": 26,
+      "monthly_rate": 790.84
+    },
+    {
+      "room_type": "Enoposteljna soba z lastnimi sanitarijami",
+      "daily_rate": 27.18,
+      "monthly_rate": 826.73
+    },
+    {
+      "room_type": "Enoposteljna soba z lastno kopalnico",
+      "daily_rate": 28.36,
+      "monthly_rate": 862.63
+    }
+  ],
+  "absence_deduction_daily": 3.94,
+  "pricing_page": "https://www.dso-kamnik.si/cenik/",
+  "_metadata": {
+    "source": "https://www.dso-kamnik.si/wp-content/uploads/2025/12/Ineo_5020i_Tajnistvo_DSO_042486.pdf",
+    "extractedAt": "2026-12-19T19:48:17.102Z",
+    "script": "extract-pricing-data.js"
+  }
+}

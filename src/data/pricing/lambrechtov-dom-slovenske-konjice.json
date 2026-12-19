@@ -1,0 +1,35 @@
+{
+  "slug": "lambrechtov-dom-slovenske-konjice",
+  "name": "Lambrechtov dom Slovenske Konjice",
+  "address": {
+    "street": "Šolska ulica",
+    "number": "4",
+    "post_code": "",
+    "city": "Slovenske Konjice"
+  },
+  "effective_date": "2025-12-01",
+  "room_pricing": [
+    {
+      "room_type": "Štiriposteljna soba",
+      "daily_rate": 21.61,
+      "monthly_rate": 657.31
+    },
+    {
+      "room_type": "Dvoposteljna soba",
+      "daily_rate": 24.01,
+      "monthly_rate": 730.31
+    },
+    {
+      "room_type": "Enoposteljna soba",
+      "daily_rate": 26.41,
+      "monthly_rate": 803.31
+    }
+  ],
+  "absence_deduction_daily": 4.83,
+  "pricing_page": "https://www.lambrechtov-dom.si/cenik/",
+  "_metadata": {
+    "source": "https://www.lambrechtov-dom.si/wp-content/uploads/2025/12/Cenik-nastanitve-in-prehrane-pri-izvajalcu-DO-v-instituciji-01.12.2025.pdf",
+    "extractedAt": "2026-12-19T19:22:38.029Z",
+    "script": "extract-pricing-data.js"
+  }
+}

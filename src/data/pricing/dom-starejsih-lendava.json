@@ -1,0 +1,40 @@
+{
+  "slug": "dom-starejsih-lendava",
+  "name": "Dom starejših Lendava",
+  "address": {
+    "street": "Slomškovo naselje",
+    "number": "7",
+    "post_code": "9220",
+    "city": "Lendava"
+  },
+  "effective_date": "2025-12-01",
+  "room_pricing": [
+    {
+      "room_type": "Dvoposteljna soba z lastno kopalnico (matična enota)",
+      "daily_rate": 25.32,
+      "monthly_rate": 770.16
+    },
+    {
+      "room_type": "Dvoposteljna soba s kopalnico in teraso (gospodinjska skupnost)",
+      "daily_rate": 26.5,
+      "monthly_rate": 806.05
+    },
+    {
+      "room_type": "Enoposteljna soba z lastno kopalnico (matična enota)",
+      "daily_rate": 29.45,
+      "monthly_rate": 895.78
+    },
+    {
+      "room_type": "Enoposteljna soba s kopalnico in teraso (gospodinjska skupnost)",
+      "daily_rate": 31.81,
+      "monthly_rate": 967.56
+    }
+  ],
+  "absence_deduction_daily": 4.32,
+  "pricing_page": "https://dslendava.si/cenik-storitev/",
+  "_metadata": {
+    "source": "https://dslendava.si/wp-content/uploads/2025/12/cenik-dolgotrajna-oskrba.pdf",
+    "extractedAt": "2026-12-19T19:54:10.682Z",
+    "script": "extract-pricing-data.js"
+  }
+}

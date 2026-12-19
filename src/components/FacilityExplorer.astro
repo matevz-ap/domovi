@@ -16,7 +16,7 @@ import {
 } from "@/components/ui/table";
 import Search from "@lucide/astro/icons/search";
 import ChevronsUpDown from "@lucide/astro/icons/chevrons-up-down";
-import { facilities, fmt, legend, regionStats, typeLabel, type FacilityType } from "@/lib/data";
+import { facilities, fmt, fmtEur, legend, pricingByFacility, regionStats, typeLabel, type FacilityType } from "@/lib/data";
 
 const regionsSorted = [...regionStats].sort((a, b) => a.name.localeCompare(b.name, "sl"));
 const maxPressure = Math.max(...facilities.map((f) => f.pressure ?? 0));
@@ -30,6 +30,7 @@ const columns = [
   { key: "capacity", label: "Postelje", class: "hidden text-right sm:table-cell", type: "num" },
   { key: "free", label: "Prosto", class: "text-right", type: "num" },
   { key: "active", label: "Prošnje", class: "hidden text-right sm:table-cell", type: "num" },
+  { key: "price", label: "Cena od", class: "hidden text-right md:table-cell", type: "num" },
   { key: "pressure", label: "Prošnje na posteljo", class: "pr-4 sm:pr-6 sm:w-[28%] sm:min-w-40", type: "num" },
 ];
 const types: FacilityType[] = ["J", "Z", "P"];
@@ -104,6 +105,7 @@ const types: FacilityType[] = ["J", "Z", "P"];
           {
             rows.map((f) => {
               const free = f.freeSpots ?? 0;
+              const price = pricingByFacility.get(f.key);
               return (
                 <TableRow
                   data-row
@@ -114,6 +116,7 @@ const types: FacilityType[] = ["J", "Z", "P"];
                   data-free={f.freeSpots ?? -1}
                   data-active={f.activeApplications ?? -1}
                   data-pressure={f.pressure ?? -1}
+                  data-price={price?.min ?? -1}
                   data-search={`${f.name} ${f.region}`.toLocaleLowerCase("sl-SI")}
                   class={free > 0 ? "bg-free/[0.06]" : ""}
                 >
@@ -147,6 +150,21 @@ const types: FacilityType[] = ["J", "Z", "P"];
                   <TableCell class="hidden text-right font-mono sm:table-cell num">
                     {f.activeApplications === null ? <span class="text-muted-foreground">—</span> : fmt(f.activeApplications)}
                   </TableCell>
+                  <TableCell class="hidden text-right md:table-cell">
+                    {price ? (
+                      <a
+                        href={price.sourceUrl ?? "#cene"}
+                        target={price.sourceUrl ? "_blank" : undefined}
+                        rel="noopener"
+                        class="font-mono num underline-offset-2 hover:underline"
+                        title={`Najcenejša soba na mesec · cenik ${price.name}`}
+                      >
+                        {fmtEur(price.min)}
+                      </a>
+                    ) : (
+                      <span class="text-muted-foreground">—</span>
+                    )}
+                  </TableCell>
                   <TableCell class="pr-4 sm:pr-6">
                     {f.pressure === null ? (
                       <span class="text-xs text-muted-foreground">ni podatka</span>
@@ -177,7 +195,7 @@ const types: FacilityType[] = ["J", "Z", "P"];
 
       <div class="flex items-center justify-between gap-3 border-t border-border px-4 py-3 text-xs text-muted-foreground sm:px-6">
         <span>Prikazanih <strong class="font-mono text-foreground num" data-count>{rows.length}</strong> od {rows.length}</span>
-        <span class="hidden sm:inline">J = javni · Z = zasebni s koncesijo · P = posebni zavod</span>
+        <span class="hidden sm:inline">J = javni · Z = zasebni s koncesijo · P = posebni zavod · cena od = najcenejša soba na mesec</span>
       </div>
     </Card>
   </div>

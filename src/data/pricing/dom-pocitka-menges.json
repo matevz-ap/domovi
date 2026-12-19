@@ -1,0 +1,45 @@
+{
+  "slug": "dom-pocitka-menges",
+  "name": "Dom počitka Mengeš",
+  "address": {
+    "street": "Glavni trg",
+    "number": "14",
+    "post_code": "",
+    "city": "Mengeš"
+  },
+  "effective_date": "2025-12-01",
+  "room_pricing": [
+    {
+      "room_type": "Štiriposteljna soba",
+      "daily_rate": 22.99,
+      "monthly_rate": 699.29
+    },
+    {
+      "room_type": "Triposteljna soba",
+      "daily_rate": 24.27,
+      "monthly_rate": 738.22
+    },
+    {
+      "room_type": "Dvoposteljna soba",
+      "daily_rate": 25.55,
+      "monthly_rate": 777.15
+    },
+    {
+      "room_type": "Enoposteljna soba",
+      "daily_rate": 28.11,
+      "monthly_rate": 855.02
+    },
+    {
+      "room_type": "Enoposteljna soba z lastno kopalnico",
+      "daily_rate": 30.67,
+      "monthly_rate": 932.89
+    }
+  ],
+  "absence_deduction_daily": null,
+  "pricing_page": "https://dpm.si/ceniki/",
+  "_metadata": {
+    "source": "https://dpm.si/assets/files/CENIKI/Cenik-dolgotrajne-oskrbe.pdf",
+    "extractedAt": "2026-12-19T19:53:39.221Z",
+    "script": "extract-pricing-data.js"
+  }
+}

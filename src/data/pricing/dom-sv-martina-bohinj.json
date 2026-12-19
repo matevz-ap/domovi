@@ -1,0 +1,35 @@
+{
+  "slug": "dom-sv-martina-bohinj",
+  "name": "Dom sv. Martina Bohinj",
+  "address": {
+    "street": "Srednja vas",
+    "number": "33 A",
+    "post_code": "4267",
+    "city": "Srednja vas v Bohinju"
+  },
+  "effective_date": "2025-12-01",
+  "room_pricing": [
+    {
+      "room_type": "Dvoposteljna soba",
+      "daily_rate": 25.71,
+      "monthly_rate": 782.02
+    },
+    {
+      "room_type": "Enoposteljna soba",
+      "daily_rate": 28.28,
+      "monthly_rate": 860.19
+    },
+    {
+      "room_type": "Enoposteljna soba z lastno kopalnico",
+      "daily_rate": 30.85,
+      "monthly_rate": 938.36
+    }
+  ],
+  "absence_deduction_daily": 5.17,
+  "pricing_page": "https://www.zavodsvetegamartina.si/ceniki/",
+  "_metadata": {
+    "source": "https://www.zavodsvetegamartina.si/wp-content/uploads/2026/10/Cenik-CENIK-NASTANITVE-IN-PREHRANE-ZA-DOLGOTRAJNO-OSKRBO-V-ZSM-1.-12.-2025-3.pdf",
+    "extractedAt": "2026-12-19T19:52:45.128Z",
+    "script": "extract-pricing-data.js"
+  }
+}

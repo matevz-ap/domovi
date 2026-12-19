@@ -1,0 +1,50 @@
+{
+  "slug": "thermana-dom-starejsih-lasko",
+  "name": "Thermana Dom starejših Laško",
+  "address": {
+    "street": "",
+    "number": "",
+    "post_code": "",
+    "city": "Laško"
+  },
+  "effective_date": "2025-12-01",
+  "room_pricing": [
+    {
+      "room_type": "Petposteljna soba z lastnimi sanitarijami",
+      "daily_rate": 22.66,
+      "monthly_rate": 689.25
+    },
+    {
+      "room_type": "Triposteljna soba",
+      "daily_rate": 24.07,
+      "monthly_rate": 732.14
+    },
+    {
+      "room_type": "Dvoposteljna soba",
+      "daily_rate": 24.9,
+      "monthly_rate": 757.38
+    },
+    {
+      "room_type": "Dvoposteljna soba z lastno kopalnico",
+      "daily_rate": 26.77,
+      "monthly_rate": 814.26
+    },
+    {
+      "room_type": "Enoposteljna soba",
+      "daily_rate": 28.64,
+      "monthly_rate": 871.14
+    },
+    {
+      "room_type": "Enoposteljna soba z lastno kopalnico",
+      "daily_rate": 31.13,
+      "monthly_rate": 946.88
+    }
+  ],
+  "absence_deduction_daily": null,
+  "pricing_page": "https://www.thermana.si/sl/dom-starejsih-lasko-dom-dobrega-pocutja/cenik-nastanitve-in-prehrane",
+  "_metadata": {
+    "source": "https://www.thermana.si/sl/dom-starejsih-lasko-dom-dobrega-pocutja/cenik-nastanitve-in-prehrane",
+    "extractedAt": "2026-12-19T19:22:29.313Z",
+    "script": "extract-pricing-data.js"
+  }
+}

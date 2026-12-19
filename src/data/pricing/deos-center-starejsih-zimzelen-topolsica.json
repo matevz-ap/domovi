@@ -1,0 +1,45 @@
+{
+  "slug": "deos-center-starejsih-zimzelen-topolsica",
+  "name": "DEOS Center za starejše Zimzelen Topolšica",
+  "address": {
+    "street": "Topolšica",
+    "number": "78a",
+    "post_code": "3326",
+    "city": "Topolšica"
+  },
+  "effective_date": "2025-12-01",
+  "room_pricing": [
+    {
+      "room_type": "Dvoposteljna soba s souporabo kopalnice",
+      "daily_rate": 25.71,
+      "monthly_rate": 782.02
+    },
+    {
+      "room_type": "Dvoposteljna soba s kopalnico, balkonom in dodatno opremo",
+      "daily_rate": 30.85,
+      "monthly_rate": 938.36
+    },
+    {
+      "room_type": "Enoposteljna soba s kopalnico in dodatno opremo",
+      "daily_rate": 32.13,
+      "monthly_rate": 977.3
+    },
+    {
+      "room_type": "Enoposteljna soba s kopalnico, balkonom in dodatno opremo",
+      "daily_rate": 33.42,
+      "monthly_rate": 1016.54
+    },
+    {
+      "room_type": "Enoposteljna soba nadstandardne velikosti s kopalnico, balkonom in dodatno opremo",
+      "daily_rate": 34.71,
+      "monthly_rate": 1055.77
+    }
+  ],
+  "absence_deduction_daily": 3.5,
+  "pricing_page": "https://www.deos.si/zimzelen-topolsica/",
+  "_metadata": {
+    "source": "https://www.deos.si/wp-content/uploads/2025/12/08-TO-CENIK-DO-1.12.2025.pdf",
+    "extractedAt": "2026-12-19T20:00:16.508Z",
+    "script": "extract-pricing-data.js"
+  }
+}

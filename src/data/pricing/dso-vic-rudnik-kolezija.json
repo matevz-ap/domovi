@@ -1,0 +1,75 @@
+{
+  "slug": "dso-vic-rudnik-kolezija",
+  "name": "Dom Ljubljana Vič-Rudnik - Enota Kolezija",
+  "address": {
+    "street": "",
+    "number": "",
+    "post_code": "",
+    "city": "Ljubljana"
+  },
+  "effective_date": "2025-12-01",
+  "room_pricing": [
+    {
+      "room_type": "Štiriposteljna soba",
+      "daily_rate": 20.42,
+      "monthly_rate": 621.12
+    },
+    {
+      "room_type": "Triposteljna soba",
+      "daily_rate": 21.56,
+      "monthly_rate": 655.79
+    },
+    {
+      "room_type": "Dvoposteljna soba",
+      "daily_rate": 22.69,
+      "monthly_rate": 690.16
+    },
+    {
+      "room_type": "Dvoposteljna soba s sanitarijami",
+      "daily_rate": 23.82,
+      "monthly_rate": 724.53
+    },
+    {
+      "room_type": "Enoposteljna soba, manjša od standardne",
+      "daily_rate": 23.83,
+      "monthly_rate": 724.84
+    },
+    {
+      "room_type": "Dvoposteljna soba s kopalnico, manjša od standardne",
+      "daily_rate": 23.83,
+      "monthly_rate": 724.84
+    },
+    {
+      "room_type": "Triposteljna soba s kopalnico",
+      "daily_rate": 23.83,
+      "monthly_rate": 724.84
+    },
+    {
+      "room_type": "Enoposteljna soba",
+      "daily_rate": 24.96,
+      "monthly_rate": 759.21
+    },
+    {
+      "room_type": "Dvoposteljna soba s kopalnico",
+      "daily_rate": 24.96,
+      "monthly_rate": 759.21
+    },
+    {
+      "room_type": "Enoposteljna soba s sanitarijami",
+      "daily_rate": 26.09,
+      "monthly_rate": 793.58
+    },
+    {
+      "room_type": "Enoposteljna soba s kopalnico",
+      "daily_rate": 27.23,
+      "monthly_rate": 828.25
+    }
+  ],
+  "absence_deduction_daily": 4.4,
+  "pricing_page": "https://www.dso-vic.si/galerije-slik/cenik-dolgotrajne-oskrbe-kolezija",
+  "_metadata": {
+    "source": "https://www.dso-vic.si/wp-content/uploads/2025/12/Enota-Kolezija-Cenik-nastanitve-in-prehrane-pri-izvajalcu-dolgotrajne-oskrbe-v-instituciji-od-01.12.2025.pdf",
+    "extractedAt": "2026-12-19T19:53:27.879Z",
+    "script": "extract-pricing-data.js"
+  }
+}

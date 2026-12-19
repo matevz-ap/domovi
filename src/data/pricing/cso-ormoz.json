@@ -1,0 +1,85 @@
+{
+  "slug": "cso-ormoz",
+  "name": "CSO Ormož",
+  "address": {
+    "street": "Ul. dr. Hrovata",
+    "number": "10a",
+    "post_code": "2279",
+    "city": "Ormož"
+  },
+  "effective_date": "2025-12-01",
+  "room_pricing": [
+    {
+      "room_type": "Štiriposteljna soba",
+      "daily_rate": 22.59,
+      "monthly_rate": 687.12
+    },
+    {
+      "room_type": "Triposteljna soba",
+      "daily_rate": 23.84,
+      "monthly_rate": 725.14
+    },
+    {
+      "room_type": "Dvoposteljna soba",
+      "daily_rate": 25.1,
+      "monthly_rate": 763.47
+    },
+    {
+      "room_type": "Dvoposteljna soba, dodatna oprema",
+      "daily_rate": 25.52,
+      "monthly_rate": 776.24
+    },
+    {
+      "room_type": "Dvoposteljna soba z lastno kopalnico",
+      "daily_rate": 25.73,
+      "monthly_rate": 782.63
+    },
+    {
+      "room_type": "Dvoposteljna soba, dodatna oprema, balkon",
+      "daily_rate": 26.02,
+      "monthly_rate": 791.45
+    },
+    {
+      "room_type": "Enoposteljna soba s souporabo sanitarij, dodatna oprema",
+      "daily_rate": 28.03,
+      "monthly_rate": 852.59
+    },
+    {
+      "room_type": "Enoposteljna soba s souporabo sanitarij, dodatna oprema",
+      "daily_rate": 28.11,
+      "monthly_rate": 855.02
+    },
+    {
+      "room_type": "Enoposteljna soba s souporabo sanitarij, dodatna oprema, balkon",
+      "daily_rate": 28.53,
+      "monthly_rate": 867.8
+    },
+    {
+      "room_type": "Dvoposteljni apartma",
+      "daily_rate": 28.87,
+      "monthly_rate": 878.14
+    },
+    {
+      "room_type": "Enoposteljna soba z lastno kopalnico, dodatna oprema",
+      "daily_rate": 29.37,
+      "monthly_rate": 893.35
+    },
+    {
+      "room_type": "Enoposteljna soba z lastno kopalnico, dodatna oprema, z izhodom na teraso",
+      "daily_rate": 29.87,
+      "monthly_rate": 908.56
+    },
+    {
+      "room_type": "Enoposteljni apartma",
+      "daily_rate": 32.63,
+      "monthly_rate": 992.51
+    }
+  ],
+  "absence_deduction_daily": null,
+  "pricing_page": "https://www.cso-ormoz.si/ceniki.html",
+  "_metadata": {
+    "source": "https://www.cso-ormoz.si/img/ceniki/Cenik_nastanitve_in_prehrane_Ormoz.pdf",
+    "extractedAt": "2026-12-19T19:54:18.426Z",
+    "script": "extract-pricing-data.js"
+  }
+}

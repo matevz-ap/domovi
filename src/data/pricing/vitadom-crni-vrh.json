@@ -1,0 +1,55 @@
+{
+  "slug": "vitadom-crni-vrh",
+  "name": "Vitadom Dom starejših Črni Vrh (Bor)",
+  "address": {
+    "street": "Črni Vrh",
+    "number": "120",
+    "post_code": "5274",
+    "city": "Črni Vrh"
+  },
+  "effective_date": "2025-12-01",
+  "room_pricing": [
+    {
+      "room_type": "Triposteljna soba",
+      "daily_rate": 23.98,
+      "monthly_rate": 729.4
+    },
+    {
+      "room_type": "Triposteljna soba z balkonom",
+      "daily_rate": 24.4,
+      "monthly_rate": 742.17
+    },
+    {
+      "room_type": "Dvoposteljna soba (na D oddelku)",
+      "daily_rate": 25.87,
+      "monthly_rate": 786.89
+    },
+    {
+      "room_type": "Dvoposteljna soba brez balkona",
+      "daily_rate": 26.5,
+      "monthly_rate": 806.05
+    },
+    {
+      "room_type": "Dvoposteljna soba z balkonom",
+      "daily_rate": 27.13,
+      "monthly_rate": 825.21
+    },
+    {
+      "room_type": "Enoposteljna soba brez balkona",
+      "daily_rate": 30.28,
+      "monthly_rate": 921.03
+    },
+    {
+      "room_type": "Enoposteljna soba z balkonom",
+      "daily_rate": 32.8,
+      "monthly_rate": 997.68
+    }
+  ],
+  "absence_deduction_daily": null,
+  "pricing_page": "https://vitadom.si/crni-vrh/sprejem-v-dom/",
+  "_metadata": {
+    "source": "http://vitadom.si/wp-content/uploads/2025/12/DO_CRNI-VRH_CENIK-01122025.pdf",
+    "extractedAt": "2026-12-19T19:52:35.740Z",
+    "script": "extract-pricing-data.js"
+  }
+}

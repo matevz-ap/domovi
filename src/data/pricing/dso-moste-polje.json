@@ -1,0 +1,50 @@
+{
+  "slug": "dso-moste-polje",
+  "name": "Dom starejših občanov Moste-Polje",
+  "address": {
+    "street": "Ob sotočju",
+    "number": "9",
+    "post_code": "1000",
+    "city": "Ljubljana"
+  },
+  "effective_date": "2025-12-01",
+  "room_pricing": [
+    {
+      "room_type": "Dvoposteljna soba",
+      "daily_rate": 22.8,
+      "monthly_rate": 693.51
+    },
+    {
+      "room_type": "Dvoposteljna soba z lastnimi sanitarijami",
+      "daily_rate": 23.37,
+      "monthly_rate": 710.85
+    },
+    {
+      "room_type": "Dvoposteljna soba z lastno kopalnico",
+      "daily_rate": 23.94,
+      "monthly_rate": 728.18
+    },
+    {
+      "room_type": "Enoposteljna soba",
+      "daily_rate": 25.08,
+      "monthly_rate": 762.86
+    },
+    {
+      "room_type": "Enoposteljna soba z lastnimi sanitarijami",
+      "daily_rate": 26.22,
+      "monthly_rate": 797.53
+    },
+    {
+      "room_type": "Enoposteljna soba z lastno kopalnico",
+      "daily_rate": 27.36,
+      "monthly_rate": 832.21
+    }
+  ],
+  "absence_deduction_daily": 3.89,
+  "pricing_page": "https://dso-moste.si/ceniki",
+  "_metadata": {
+    "source": "https://dso-moste.si/sites/default/files/priloge/Cenik%20nastanitve%20in%20prehrane%20DO%20od%201.12.2025_0.pdf",
+    "extractedAt": "2026-12-19T19:52:53.260Z",
+    "script": "extract-pricing-data.js"
+  }
+}

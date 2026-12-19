@@ -1,0 +1,40 @@
+{
+  "slug": "dom-upokojencev-idrija",
+  "name": "Dom upokojencev Idrija",
+  "absence_deduction_daily": 5.13,
+  "address": {
+    "city": "Idrija",
+    "number": "4",
+    "post_code": "5280",
+    "street": "Arkova ulica"
+  },
+  "effective_date": "2025-12-01",
+  "room_pricing": [
+    {
+      "daily_rate": 25.71,
+      "monthly_rate": 782.02,
+      "room_type": "Dvoposteljna soba"
+    },
+    {
+      "daily_rate": 27,
+      "monthly_rate": 821.26,
+      "room_type": "Dvoposteljna soba z lastno kopalnico"
+    },
+    {
+      "daily_rate": 28.28,
+      "monthly_rate": 860.19,
+      "room_type": "Enoposteljna soba"
+    },
+    {
+      "daily_rate": 30.85,
+      "monthly_rate": 938.36,
+      "room_type": "Enoposteljna soba z lastno kopalnico"
+    }
+  ],
+  "pricing_page": "https://www.duidrija.si/ceniki",
+  "_metadata": {
+    "source": "https://www.duidrija.si/ceniki",
+    "extractedAt": "2026-12-19T19:47:59.211Z",
+    "script": "extract-pricing-data.js"
+  }
+}

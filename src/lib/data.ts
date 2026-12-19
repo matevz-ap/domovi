@@ -1,4 +1,5 @@
 import chartDataRaw from "../data/chart.json";
+import pricingSourcesRaw from "../../scripts/pricing-sources.json";
 
 export type FacilityType = "J" | "Z" | "P";
 
@@ -58,6 +59,22 @@ export interface PricingEntry {
   /** Page on the home's website that lists its price lists. */
   pricing_page: string | null;
   _metadata: { source: string | null; extractedAt: string; script: string };
+}
+
+export type PricingSourceStatus = "ok" | "missing" | "error" | "zsv-only" | "not_found" | "manual";
+
+export interface PricingSource {
+  slug: string;
+  name: string;
+  /** Official facility keys, "<REGION>:<id>", e.g. "CELJE:1". */
+  facilities?: string[];
+  website: string | null;
+  pricing_page: string | null;
+  pdf_url: string | null;
+  effective_date: string | null;
+  last_checked: string | null;
+  status: PricingSourceStatus;
+  notes?: string;
 }
 
 export interface TrendPoint {
@@ -173,6 +190,8 @@ export const headline = {
 
 export interface FacilityRow extends Facility {
   region: string;
+  /** "<REGION>:<id>" as used in scripts/pricing-sources.json */
+  key: string;
   pressure: number | null; // active applications per bed
 }
 
@@ -180,6 +199,7 @@ export const facilities: FacilityRow[] = regions.flatMap((r) =>
   r.facilities.map((f) => ({
     ...f,
     region: titleCase(r.name),
+    key: `${r.name}:${f.id}`,
     pressure:
       typeof f.activeApplications === "number" && f.capacity > 0
         ? f.activeApplications / f.capacity
@@ -248,11 +268,21 @@ const tidyName = (s: string) => {
     .join(" ");
 };
 
+const pricingSources = pricingSourcesRaw as PricingSource[];
+const sourceBySlug = new Map(pricingSources.map((s) => [s.slug, s]));
+const regionByKey = new Map(facilities.map((f) => [f.key, f.region]));
+
+/** Price lists before this date are the first ones under the long-term care law. */
+export const PRICING_BASELINE = "2025-12-01";
+
 export const pricing = Object.values(pricingModules)
   // skip entries the extractor could not identify
   .filter((p) => p.room_pricing?.length && !UNKNOWN.test(p.address?.city?.trim() ?? ""))
   .map((p) => {
     const rooms = [...p.room_pricing].sort((a, b) => a.monthly_rate - b.monthly_rate);
+    const source = sourceBySlug.get(p.slug);
+    const facilityKeys = source?.facilities ?? [];
+    const regions = [...new Set(facilityKeys.map((k) => regionByKey.get(k)).filter(Boolean))] as string[];
     return {
       ...p,
       name: tidyName(p.name),
@@ -260,9 +290,38 @@ export const pricing = Object.values(pricingModules)
       room_pricing: rooms,
       min: rooms[0].monthly_rate,
       max: rooms[rooms.length - 1].monthly_rate,
+      facilityKeys,
+      regions,
+      sourceUrl: p._metadata?.source ?? source?.pdf_url ?? null,
+      isNew: Boolean(p.effective_date && p.effective_date > PRICING_BASELINE),
     };
   })
   .sort((a, b) => a.min - b.min);
+
+export type PricingRow = (typeof pricing)[number];
+
+/** Cheapest price list per official facility key. */
+export const pricingByFacility = new Map<string, PricingRow>();
+for (const p of pricing) {
+  for (const key of p.facilityKeys) {
+    if (!pricingByFacility.has(key)) pricingByFacility.set(key, p);
+  }
+}
+
+/** Homes that publish no long-term care price list (only an old-system one, or nothing). */
+export const pricingGaps = pricingSources
+  .filter((s) => s.status === "zsv-only" || s.status === "not_found")
+  .map((s) => ({
+    name: s.name,
+    status: s.status,
+    regions: [...new Set((s.facilities ?? []).map((k) => regionByKey.get(k)).filter(Boolean))] as string[],
+    url: s.pricing_page ?? s.website,
+  }));
+
+export const pricingCoverage = {
+  facilities: pricingByFacility.size,
+  total: facilities.length,
+};
 
 export const pricingExtent = pricing.length
   ? {

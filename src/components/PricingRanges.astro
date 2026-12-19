@@ -1,9 +1,23 @@
 ---
 import { Card } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Tooltip, TooltipTrigger, TooltipContent } from "@/components/ui/tooltip";
-import { fmtEur, pricing, pricingExtent } from "@/lib/data";
+import Search from "@lucide/astro/icons/search";
+import ArrowUpRight from "@lucide/astro/icons/arrow-up-right";
+import {
+  fmtEur,
+  pricing,
+  pricingCoverage,
+  pricingExtent,
+  pricingGaps,
+  regionStats,
+  type PricingRow,
+} from "@/lib/data";
 
 // round axis to nice 100 € steps
 const axisMin = Math.floor(pricingExtent.min / 100) * 100;
@@ -20,6 +34,20 @@ const median = (() => {
   return all.length % 2 ? all[m] : (all[m - 1] + all[m]) / 2;
 })();
 const fmtFull = (n: number) => fmtEur(n, 2);
+const fmtDate = (iso: string | null) => {
+  if (!iso) return null;
+  const [y, m, d] = iso.split("-");
+  return `${Number(d)}. ${Number(m)}. ${y}`;
+};
+const newCount = pricing.filter((p) => p.isNew).length;
+const regionsSorted = [...regionStats].sort((a, b) => a.name.localeCompare(b.name, "sl"));
+
+// filter attributes shared by the range rows and the table rows
+const filterAttrs = (p: PricingRow) => ({
+  "data-pricing-item": p.slug,
+  "data-search": `${p.name} ${p.address.city} ${p.regions.join(" ")}`.toLocaleLowerCase("sl-SI"),
+  "data-regions": `|${p.regions.join("|")}|`,
+});
 ---
 
 {
@@ -27,10 +55,15 @@ const fmtFull = (n: number) => fmtEur(n, 2);
     <section id="cene" class="mx-auto max-w-7xl scroll-mt-20 px-4 py-20 sm:px-6 lg:px-8">
       <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
         <div>
-          <p class="eyebrow">Cene</p>
+          <p class="eyebrow">Stroški bivanja</p>
           <h2 class="mt-3 font-display text-4xl font-medium tracking-tight text-balance sm:text-5xl">
-            Mesečne cene oskrbe
+            Koliko stane mesec?
           </h2>
+          <p class="mt-4 max-w-xl text-sm leading-relaxed text-muted-foreground">
+            Cena nastanitve in prehrane po zakonu o dolgotrajni oskrbi, iz uradnih cenikov domov.
+            Ceniki pokrivajo <strong class="font-mono text-foreground num">{pricingCoverage.facilities}</strong> od{" "}
+            {pricingCoverage.total} domov in enot.
+          </p>
         </div>
         <div class="flex gap-8">
           <div>
@@ -44,117 +77,263 @@ const fmtFull = (n: number) => fmtEur(n, 2);
         </div>
       </div>
 
-      <Tabs defaultValue="range" class="mt-10">
-        <TabsList>
-          <TabsTrigger value="range" class="px-3">Razpon cen</TabsTrigger>
-          <TabsTrigger value="table" class="px-3">Vse sobe</TabsTrigger>
-        </TabsList>
-
-        <TabsContent value="range" animation="fade" class="mt-4">
-          <Card class="gap-0 px-4 py-6 shadow-none sm:px-6">
-            {/* axis */}
-            <div class="grid grid-cols-1 gap-x-6 md:grid-cols-[16rem_minmax(0,1fr)]">
-              <div class="hidden md:block" />
-              <div class="relative mb-2 hidden h-5 md:block">
-                {ticks.map((t) => (
-                  <span
-                    class="absolute -translate-x-1/2 font-mono text-[0.65rem] text-muted-foreground num"
-                    style={`left:${pos(t)}%`}
-                  >
-                    {fmtEur(t)}
-                  </span>
-                ))}
-              </div>
+      <div data-pricing>
+        <Tabs defaultValue="range" class="mt-10">
+          <div class="flex flex-col gap-3 lg:flex-row lg:items-center">
+            <TabsList>
+              <TabsTrigger value="range" class="px-3">Razpon cen</TabsTrigger>
+              <TabsTrigger value="table" class="px-3">Vse sobe</TabsTrigger>
+            </TabsList>
+            <div class="flex flex-1 flex-col gap-3 sm:flex-row lg:justify-end">
+              <label class="relative sm:w-72">
+                <span class="sr-only">Išči dom</span>
+                <Search class="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
+                <Input
+                  type="search"
+                  placeholder="Išči po imenu ali kraju …"
+                  class="data-[size=default]:h-9 data-[size=default]:pl-9"
+                  data-pricing-q
+                  autocomplete="off"
+                />
+              </label>
+              <NativeSelect data-pricing-region aria-label="Regija" class="min-w-44" size="default">
+                <NativeSelectOption value="">Vse regije</NativeSelectOption>
+                {regionsSorted.map((r) => <NativeSelectOption value={r.name}>{r.name}</NativeSelectOption>)}
+              </NativeSelect>
             </div>
+          </div>
 
-            <ul class="divide-y divide-border/70">
-              {pricing.map((p) => (
-                <li class="grid grid-cols-1 items-center gap-x-6 gap-y-2 py-3.5 md:grid-cols-[16rem_minmax(0,1fr)]">
-                  <div class="flex items-baseline justify-between gap-3 md:block">
-                    <p class="truncate font-medium" title={p.name}>{p.name}</p>
-                    <p class="shrink-0 text-xs text-muted-foreground">
-                      {p.address.city}
-                      <span class="font-mono md:hidden"> · {fmtEur(p.min)}–{fmtEur(p.max)}</span>
-                    </p>
-                  </div>
-                  <div class="relative h-8">
-                    {/* grid lines */}
-                    {ticks.map((t) => (
-                      <span class="absolute inset-y-0 w-px bg-border/70" style={`left:${pos(t)}%`} />
-                    ))}
-                    {/* range bar */}
+          <TabsContent value="range" animation="fade" class="mt-4">
+            <Card class="gap-0 px-4 py-6 shadow-none sm:px-6">
+              {/* axis */}
+              <div class="grid grid-cols-1 gap-x-6 md:grid-cols-[18rem_minmax(0,1fr)]">
+                <div class="hidden md:block" />
+                <div class="relative mb-2 hidden h-5 md:block">
+                  {ticks.map((t) => (
                     <span
-                      class="absolute top-1/2 h-2 -translate-y-1/2 rounded-full bg-gradient-to-r from-free/50 to-wait/60"
-                      style={`left:${pos(p.min)}%;width:${Math.max(pos(p.max) - pos(p.min), 0.6)}%`}
-                    />
-                    {p.room_pricing.map((room, idx) => (
-                      <Tooltip class="absolute top-1/2 -translate-x-1/2 -translate-y-1/2" style={`left:${pos(room.monthly_rate)}%`} delay={80}>
-                        <TooltipTrigger
-                          class={`block size-3.5 rounded-full border-2 border-card shadow-sm transition-transform hover:scale-150 focus-visible:scale-150 focus-visible:outline-none ${
-                            idx === 0 ? "bg-free" : idx === p.room_pricing.length - 1 ? "bg-wait" : "bg-foreground/70"
-                          }`}
-                          aria-label={`${room.room_type}: ${fmtFull(room.monthly_rate)} na mesec`}
-                        />
-                        <TooltipContent class="flex-col items-start gap-0.5">
-                          <span class="font-semibold">{fmtFull(room.monthly_rate)} / mesec</span>
-                          <span class="opacity-75">{room.room_type}</span>
-                          <span class="font-mono opacity-75">{fmtFull(room.daily_rate)} / dan</span>
-                        </TooltipContent>
-                      </Tooltip>
-                    ))}
-                    <span
-                      class="absolute top-1/2 hidden -translate-y-1/2 pl-3 font-mono text-[0.68rem] text-muted-foreground lg:block num"
-                      style={`left:${pos(p.max)}%`}
+                      class="absolute -translate-x-1/2 font-mono text-[0.65rem] text-muted-foreground num"
+                      style={`left:${pos(t)}%`}
                     >
-                      {pos(p.max) < 88 ? `${fmtEur(p.min)}–${fmtEur(p.max)}` : ""}
+                      {fmtEur(t)}
                     </span>
-                  </div>
+                  ))}
+                </div>
+              </div>
+
+              <ul class="max-h-[min(70vh,720px)] divide-y divide-border/70 overflow-y-auto overscroll-contain">
+                {pricing.map((p) => (
+                  <li
+                    {...filterAttrs(p)}
+                    class="grid grid-cols-1 items-center gap-x-6 gap-y-2 py-3.5 md:grid-cols-[18rem_minmax(0,1fr)]"
+                  >
+                    <div class="flex items-baseline justify-between gap-3 md:block">
+                      <div class="min-w-0">
+                        <p class="flex items-center gap-2">
+                          {p.sourceUrl ? (
+                            <a
+                              href={p.sourceUrl}
+                              target="_blank"
+                              rel="noopener"
+                              class="group inline-flex min-w-0 items-center gap-1 font-medium hover:underline"
+                              title={`${p.name}: odpri uradni cenik`}
+                            >
+                              <span class="truncate">{p.name}</span>
+                              <ArrowUpRight class="size-3.5 shrink-0 text-muted-foreground group-hover:text-foreground" />
+                            </a>
+                          ) : (
+                            <span class="truncate font-medium" title={p.name}>{p.name}</span>
+                          )}
+                          {p.isNew && (
+                            <Badge variant="outline" size="sm" shape="pill" class="shrink-0 border-free/30 text-free">
+                              nov cenik
+                            </Badge>
+                          )}
+                        </p>
+                        <p class="text-xs text-muted-foreground">
+                          {p.address.city}
+                          {p.effective_date && <span> · velja od {fmtDate(p.effective_date)}</span>}
+                        </p>
+                      </div>
+                      <p class="shrink-0 font-mono text-xs text-muted-foreground md:hidden num">
+                        {fmtEur(p.min)}–{fmtEur(p.max)}
+                      </p>
+                    </div>
+                    <div class="relative h-8">
+                      {/* grid lines */}
+                      {ticks.map((t) => (
+                        <span class="absolute inset-y-0 w-px bg-border/70" style={`left:${pos(t)}%`} />
+                      ))}
+                      {/* range bar */}
+                      <span
+                        class="absolute top-1/2 h-2 -translate-y-1/2 rounded-full bg-gradient-to-r from-free/50 to-wait/60"
+                        style={`left:${pos(p.min)}%;width:${Math.max(pos(p.max) - pos(p.min), 0.6)}%`}
+                      />
+                      {p.room_pricing.map((room, idx) => (
+                        <Tooltip class="absolute top-1/2 -translate-x-1/2 -translate-y-1/2" style={`left:${pos(room.monthly_rate)}%`} delay={80}>
+                          <TooltipTrigger
+                            class={`block size-3.5 rounded-full border-2 border-card shadow-sm transition-transform hover:scale-150 focus-visible:scale-150 focus-visible:outline-none ${
+                              idx === 0 ? "bg-free" : idx === p.room_pricing.length - 1 ? "bg-wait" : "bg-foreground/70"
+                            }`}
+                            aria-label={`${room.room_type}: ${fmtFull(room.monthly_rate)} na mesec`}
+                          />
+                          <TooltipContent class="flex-col items-start gap-0.5">
+                            <span class="font-semibold">{fmtFull(room.monthly_rate)} / mesec</span>
+                            <span class="opacity-75">{room.room_type}</span>
+                            <span class="font-mono opacity-75">{fmtFull(room.daily_rate)} / dan</span>
+                          </TooltipContent>
+                        </Tooltip>
+                      ))}
+                      <span
+                        class="absolute top-1/2 hidden -translate-y-1/2 pl-3 font-mono text-[0.68rem] text-muted-foreground lg:block num"
+                        style={`left:${pos(p.max)}%`}
+                      >
+                        {pos(p.max) < 88 ? `${fmtEur(p.min)}–${fmtEur(p.max)}` : ""}
+                      </span>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+              <div data-pricing-empty hidden class="py-12 text-center">
+                <p class="font-display text-xl">Ni zadetkov.</p>
+                <Button variant="outline" size="sm" class="mt-4" data-pricing-reset>Počisti filtre</Button>
+              </div>
+              <div class="mt-5 flex flex-wrap gap-x-6 gap-y-2 text-xs text-muted-foreground">
+                <span class="inline-flex items-center gap-2"><span class="size-2.5 rounded-full bg-free" />najcenejša soba</span>
+                <span class="inline-flex items-center gap-2"><span class="size-2.5 rounded-full bg-foreground/70" />ostale vrste sob</span>
+                <span class="inline-flex items-center gap-2"><span class="size-2.5 rounded-full bg-wait" />najdražja soba</span>
+                <span class="ml-auto">
+                  Prikazanih <strong class="font-mono text-foreground num" data-pricing-count>{pricing.length}</strong> od {pricing.length} cenikov.
+                  Mesec = 30,417 dni.
+                </span>
+              </div>
+            </Card>
+          </TabsContent>
+
+          <TabsContent value="table" animation="fade" class="mt-4">
+            <Card class="gap-0 py-0 shadow-none">
+              <Table containerClass="max-h-[min(70vh,720px)] overflow-y-auto overscroll-contain">
+                <TableHeader class="sticky top-0 z-10 bg-card shadow-[0_1px_0_var(--border)]">
+                  <TableRow class="hover:bg-transparent">
+                    <TableHead class="h-11 pl-4 font-mono text-[0.68rem] uppercase tracking-[0.14em] text-muted-foreground sm:pl-6">Dom</TableHead>
+                    <TableHead class="font-mono text-[0.68rem] uppercase tracking-[0.14em] text-muted-foreground">Vrsta sobe</TableHead>
+                    <TableHead class="text-right font-mono text-[0.68rem] uppercase tracking-[0.14em] text-muted-foreground">Na dan</TableHead>
+                    <TableHead class="pr-4 text-right font-mono text-[0.68rem] uppercase tracking-[0.14em] text-muted-foreground sm:pr-6">Na mesec</TableHead>
+                  </TableRow>
+                </TableHeader>
+                <TableBody>
+                  {pricing.map((p) =>
+                    p.room_pricing.map((room, idx) => (
+                      <TableRow
+                        {...filterAttrs(p)}
+                        class={idx === p.room_pricing.length - 1 ? "border-b-2 border-border" : "border-border/50"}
+                      >
+                        <TableCell class="pl-4 align-top sm:pl-6">
+                          {idx === 0 && (
+                            <>
+                              <p class="font-medium">{p.name}</p>
+                              <p class="text-xs text-muted-foreground">
+                                {p.address.city}
+                                {p.effective_date && <span> · od {fmtDate(p.effective_date)}</span>}
+                              </p>
+                              {p.sourceUrl && (
+                                <a
+                                  href={p.sourceUrl}
+                                  target="_blank"
+                                  rel="noopener"
+                                  class="mt-1 inline-flex items-center gap-0.5 text-xs text-muted-foreground underline-offset-2 hover:text-foreground hover:underline"
+                                >
+                                  cenik <ArrowUpRight class="size-3" />
+                                </a>
+                              )}
+                            </>
+                          )}
+                        </TableCell>
+                        <TableCell class="whitespace-normal text-muted-foreground">{room.room_type}</TableCell>
+                        <TableCell class="text-right font-mono num">{fmtFull(room.daily_rate)}</TableCell>
+                        <TableCell class="pr-4 text-right font-mono font-semibold num sm:pr-6">{fmtFull(room.monthly_rate)}</TableCell>
+                      </TableRow>
+                    )),
+                  )}
+                </TableBody>
+              </Table>
+            </Card>
+          </TabsContent>
+        </Tabs>
+      </div>
+
+      <div class="mt-6 grid gap-4 text-sm md:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)]">
+        <div class="leading-relaxed text-muted-foreground">
+          <p>
+            Večina cenikov velja od 1. 12. 2025, ko je začel veljati zakon o dolgotrajni oskrbi.
+            {newCount > 0 && (
+              <>
+                {" "}
+                <strong class="font-mono text-foreground num">{newCount}</strong> domov je od takrat objavilo nov cenik
+                (oznaka <span class="text-free">nov cenik</span>).
+              </>
+            )}
+          </p>
+          <p class="mt-2">
+            Cene so povzete iz uradnih cenikov in lahko vsebujejo napake. Pred odločitvijo preverite cenik na strani doma.
+          </p>
+        </div>
+        {pricingGaps.length > 0 && (
+          <details class="group rounded-lg border border-border px-4 py-3">
+            <summary class="cursor-pointer list-none text-muted-foreground marker:hidden">
+              <span class="font-medium text-foreground">{pricingGaps.length} domov brez cenika dolgotrajne oskrbe</span>
+              <span class="ml-1 group-open:hidden">· prikaži</span>
+            </summary>
+            <ul class="mt-3 grid gap-x-6 gap-y-1.5 text-xs sm:grid-cols-2">
+              {pricingGaps.map((g) => (
+                <li class="flex items-baseline justify-between gap-3">
+                  {g.url ? (
+                    <a href={g.url} target="_blank" rel="noopener" class="truncate hover:underline">{g.name}</a>
+                  ) : (
+                    <span class="truncate">{g.name}</span>
+                  )}
+                  <span class="shrink-0 text-muted-foreground">
+                    {g.status === "zsv-only" ? "le star cenik" : "ni objavljen"}
+                  </span>
                 </li>
               ))}
             </ul>
-            <div class="mt-5 flex flex-wrap gap-x-6 gap-y-2 text-xs text-muted-foreground">
-              <span class="inline-flex items-center gap-2"><span class="size-2.5 rounded-full bg-free" />najcenejša soba</span>
-              <span class="inline-flex items-center gap-2"><span class="size-2.5 rounded-full bg-foreground/70" />ostale vrste sob</span>
-              <span class="inline-flex items-center gap-2"><span class="size-2.5 rounded-full bg-wait" />najdražja soba</span>
-              <span class="ml-auto">Postavite miško na pikico za podrobnosti. Mesec = 30,417 dni.</span>
-            </div>
-          </Card>
-        </TabsContent>
-
-        <TabsContent value="table" animation="fade" class="mt-4">
-          <Card class="gap-0 py-0 shadow-none">
-            <Table>
-              <TableHeader class="bg-muted/40">
-                <TableRow class="hover:bg-transparent">
-                  <TableHead class="h-11 pl-4 font-mono text-[0.68rem] uppercase tracking-[0.14em] text-muted-foreground sm:pl-6">Dom</TableHead>
-                  <TableHead class="font-mono text-[0.68rem] uppercase tracking-[0.14em] text-muted-foreground">Vrsta sobe</TableHead>
-                  <TableHead class="text-right font-mono text-[0.68rem] uppercase tracking-[0.14em] text-muted-foreground">Na dan</TableHead>
-                  <TableHead class="pr-4 text-right font-mono text-[0.68rem] uppercase tracking-[0.14em] text-muted-foreground sm:pr-6">Na mesec</TableHead>
-                </TableRow>
-              </TableHeader>
-              <TableBody>
-                {pricing.map((p) =>
-                  p.room_pricing.map((room, idx) => (
-                    <TableRow class={idx === p.room_pricing.length - 1 ? "border-b-2 border-border" : "border-border/50"}>
-                      <TableCell class="pl-4 align-top sm:pl-6">
-                        {idx === 0 && (
-                          <>
-                            <p class="font-medium">{p.name}</p>
-                            <p class="text-xs text-muted-foreground">{p.address.city}</p>
-                          </>
-                        )}
-                      </TableCell>
-                      <TableCell class="whitespace-normal text-muted-foreground">{room.room_type}</TableCell>
-                      <TableCell class="text-right font-mono num">{fmtFull(room.daily_rate)}</TableCell>
-                      <TableCell class="pr-4 text-right font-mono font-semibold num sm:pr-6">{fmtFull(room.monthly_rate)}</TableCell>
-                    </TableRow>
-                  )),
-                )}
-              </TableBody>
-            </Table>
-          </Card>
-        </TabsContent>
-      </Tabs>
+          </details>
+        )}
+      </div>
     </section>
   )
 }
+
+<script>
+  const root = document.querySelector<HTMLElement>("[data-pricing]");
+  if (root) {
+    const items = Array.from(root.querySelectorAll<HTMLElement>("[data-pricing-item]"));
+    const q = root.querySelector<HTMLInputElement>("[data-pricing-q]")!;
+    const region = root.querySelector<HTMLSelectElement>("[data-pricing-region] select, select[data-pricing-region]")!;
+    const count = root.querySelector<HTMLElement>("[data-pricing-count]")!;
+    const empty = root.querySelector<HTMLElement>("[data-pricing-empty]")!;
+
+    const apply = () => {
+      const needle = q.value.trim().toLocaleLowerCase("sl-SI");
+      const reg = region.value;
+      const shown = new Set<string>();
+      for (const el of items) {
+        const ok =
+          (!needle || el.dataset.search!.includes(needle)) &&
+          (!reg || el.dataset.regions!.includes(`|${reg}|`));
+        el.hidden = !ok;
+        if (ok) shown.add(el.dataset.pricingItem!);
+      }
+      count.textContent = String(shown.size);
+      empty.hidden = shown.size > 0;
+    };
+
+    q.addEventListener("input", apply);
+    region.addEventListener("change", apply);
+    root.querySelector("[data-pricing-reset]")?.addEventListener("click", () => {
+      q.value = "";
+      region.value = "";
+      apply();
+    });
+  }
+</script>

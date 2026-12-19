@@ -1,0 +1,45 @@
+{
+  "slug": "senecura-maribor",
+  "name": "SeneCura Maribor",
+  "address": {
+    "street": "",
+    "number": "",
+    "post_code": "",
+    "city": "Maribor"
+  },
+  "effective_date": "2025-12-01",
+  "room_pricing": [
+    {
+      "room_type": "Dvoposteljna soba",
+      "daily_rate": 25.71,
+      "monthly_rate": 782.02
+    },
+    {
+      "room_type": "Enoposteljna soba",
+      "daily_rate": 28.28,
+      "monthly_rate": 860.19
+    },
+    {
+      "room_type": "Enoposteljna soba z lastnimi sanitarijami",
+      "daily_rate": 29.57,
+      "monthly_rate": 899.43
+    },
+    {
+      "room_type": "Enoposteljna soba z lastno kopalnico",
+      "daily_rate": 30.85,
+      "monthly_rate": 938.36
+    },
+    {
+      "room_type": "Garsonjera",
+      "daily_rate": 33.42,
+      "monthly_rate": 1016.54
+    }
+  ],
+  "absence_deduction_daily": null,
+  "pricing_page": "https://maribor.senecura.si/ceniki/",
+  "_metadata": {
+    "source": "https://maribor.senecura.si/wp-content/uploads/sites/268/2025/12/Cenik-DO-1.12.2025.pdf",
+    "extractedAt": "2026-12-19T19:54:03.108Z",
+    "script": "extract-pricing-data.js"
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "slug": "mavida-ribnica",
+  "name": "Mavida Ribnica",
+  "address": {
+    "street": "Krošnjarska pot",
+    "number": "2",
+    "post_code": "1310",
+    "city": "Ribnica"
+  },
+  "effective_date": "2025-12-01",
+  "room_pricing": [
+    {
+      "room_type": "Dvoposteljna soba s souporabo sanitarij",
+      "daily_rate": 25.71,
+      "monthly_rate": 782.02
+    },
+    {
+      "room_type": "Dvoposteljna soba z lastno kopalnico in dodatno opremo, brez balkona",
+      "daily_rate": 29.57,
+      "monthly_rate": 899.43
+    },
+    {
+      "room_type": "Dvoposteljna soba z lastno kopalnico, dodatno opremo in balkonom",
+      "daily_rate": 30.85,
+      "monthly_rate": 938.36
+    },
+    {
+      "room_type": "Enoposteljna soba z lastno kopalnico in dodatno opremo, brez balkona",
+      "daily_rate": 32.14,
+      "monthly_rate": 977.6
+    },
+    {
+      "room_type": "Enoposteljna soba z lastno kopalnico, dodatno opremo in balkonom",
+      "daily_rate": 33.42,
+      "monthly_rate": 1016.54
+    },
+    {
+      "room_type": "Dvoposteljni apartma",
+      "daily_rate": 33.42,
+      "monthly_rate": 1016.54
+    }
+  ],
+  "absence_deduction_daily": 4.5,
+  "pricing_page": "https://mavidagroup.eu/si/residence/mavida-residence-ribnica/",
+  "_metadata": {
+    "source": "https://mavidagroup.eu/wp-content/uploads/2025/11/MAV_RIB_Cenik_po_DO_1_DEC_2025_CORR_072026.pdf",
+    "extractedAt": "2026-12-19T19:53:37.909Z",
+    "script": "extract-pricing-data.js"
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "slug": "dom-starejsih-obcanov-metlika",
+  "name": "Dom starejših občanov Metlika",
+  "address": {
+    "street": "Mestni trg",
+    "number": "16",
+    "post_code": "8330",
+    "city": "Metlika"
+  },
+  "effective_date": "2025-12-01",
+  "room_pricing": [
+    {
+      "room_type": "Štiriposteljna soba",
+      "daily_rate": 22.66,
+      "monthly_rate": 689.25
+    },
+    {
+      "room_type": "Triposteljna soba",
+      "daily_rate": 23.92,
+      "monthly_rate": 727.57
+    },
+    {
+      "room_type": "Dvoposteljna soba",
+      "daily_rate": 25.18,
+      "monthly_rate": 765.9
+    },
+    {
+      "room_type": "Dvoposteljna soba z lastno kopalnico",
+      "daily_rate": 26.44,
+      "monthly_rate": 804.23
+    },
+    {
+      "room_type": "Enoposteljna soba",
+      "daily_rate": 27.7,
+      "monthly_rate": 842.55
+    },
+    {
+      "room_type": "Apartma",
+      "daily_rate": 28.96,
+      "monthly_rate": 880.88
+    },
+    {
+      "room_type": "Enoposteljna soba z lastno kopalnico",
+      "daily_rate": 30.22,
+      "monthly_rate": 919.2
+    }
+  ],
+  "absence_deduction_daily": null,
+  "pricing_page": "https://dso-metlika.si/cenik/",
+  "_metadata": {
+    "source": "https://dso-metlika.si/site/assets/files/1051/cenik_nastanitve_in_prehrane.pdf",
+    "extractedAt": "2026-12-19T19:54:36.964Z",
+    "script": "extract-pricing-data.js"
+  }
+}

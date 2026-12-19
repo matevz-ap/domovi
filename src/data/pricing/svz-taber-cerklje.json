@@ -1,0 +1,35 @@
+{
+  "slug": "svz-taber-cerklje",
+  "name": "SVZ Taber Cerklje",
+  "address": {
+    "street": "Šmartno",
+    "number": "70",
+    "post_code": "4207",
+    "city": "Cerklje na Gorenjskem"
+  },
+  "effective_date": "2025-12-01",
+  "room_pricing": [
+    {
+      "room_type": "Dvoposteljna soba",
+      "daily_rate": 25.71,
+      "monthly_rate": 782.02
+    },
+    {
+      "room_type": "Dvoposteljna soba z lastno kopalnico",
+      "daily_rate": 28.28,
+      "monthly_rate": 860.19
+    },
+    {
+      "room_type": "Enoposteljna soba z lastno kopalnico",
+      "daily_rate": 33.43,
+      "monthly_rate": 1016.84
+    }
+  ],
+  "absence_deduction_daily": 3.64,
+  "pricing_page": "https://domtaber.si/ceniki/",
+  "_metadata": {
+    "source": "https://domtaber.si/f/docs/dokumenti-domtaber/Cenik-DO-namestitev-in-prehrana-od-1.12.2025_podpisan.pdf",
+    "extractedAt": "2026-12-19T19:45:10.308Z",
+    "script": "extract-pricing-data.js"
+  }
+}

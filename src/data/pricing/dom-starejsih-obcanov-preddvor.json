@@ -1,0 +1,50 @@
+{
+  "slug": "dom-starejsih-obcanov-preddvor",
+  "name": "Dom starejših občanov Preddvor",
+  "address": {
+    "street": "Potoče",
+    "number": "2",
+    "post_code": "4205",
+    "city": "Preddvor"
+  },
+  "effective_date": "2026-03-01",
+  "room_pricing": [
+    {
+      "room_type": "Štiri in več posteljna soba",
+      "daily_rate": 21.11,
+      "monthly_rate": 642.1
+    },
+    {
+      "room_type": "Triposteljna soba",
+      "daily_rate": 22.29,
+      "monthly_rate": 677.99
+    },
+    {
+      "room_type": "Dvoposteljna soba",
+      "daily_rate": 23.46,
+      "monthly_rate": 713.58
+    },
+    {
+      "room_type": "Dvoposteljna soba z lastno kopalnico",
+      "daily_rate": 24.63,
+      "monthly_rate": 749.17
+    },
+    {
+      "room_type": "Enoposteljna soba",
+      "daily_rate": 25.81,
+      "monthly_rate": 785.06
+    },
+    {
+      "room_type": "Enoposteljna soba z lastno kopalnico",
+      "daily_rate": 28.16,
+      "monthly_rate": 856.54
+    }
+  ],
+  "absence_deduction_daily": 4.03,
+  "pricing_page": "https://www.dso-preddvor.si/dso-preddvor/ceniki",
+  "_metadata": {
+    "source": "https://www.dso-preddvor.si/att/Cenik_nastanitve_prehrane_1_3_2026.pdf",
+    "extractedAt": "2026-12-19T19:43:46.545Z",
+    "script": "extract-pricing-data.js"
+  }
+}

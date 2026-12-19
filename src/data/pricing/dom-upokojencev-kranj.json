@@ -1,0 +1,50 @@
+{
+  "slug": "dom-upokojencev-kranj",
+  "name": "Dom upokojencev Kranj",
+  "absence_deduction_daily": 5.08,
+  "address": {
+    "city": "Kranj",
+    "number": "59",
+    "post_code": "4000",
+    "street": "Cesta 1. maja"
+  },
+  "effective_date": "2025-12-01",
+  "room_pricing": [
+    {
+      "daily_rate": 22.91,
+      "monthly_rate": 696.85,
+      "room_type": "Dvoposteljna soba"
+    },
+    {
+      "daily_rate": 23.48,
+      "monthly_rate": 714.19,
+      "room_type": "Dvoposteljna soba z lastnimi sanitarijami"
+    },
+    {
+      "daily_rate": 24.06,
+      "monthly_rate": 731.83,
+      "room_type": "Dvoposteljna soba z lastno kopalnico"
+    },
+    {
+      "daily_rate": 26.35,
+      "monthly_rate": 801.49,
+      "room_type": "Enoposteljna soba z lastnimi sanitarijami"
+    },
+    {
+      "daily_rate": 27.49,
+      "monthly_rate": 836.16,
+      "room_type": "Enoposteljna soba z lastno kopalnico"
+    },
+    {
+      "daily_rate": 29.78,
+      "monthly_rate": 905.82,
+      "room_type": "Garsonjera"
+    }
+  ],
+  "pricing_page": "https://www.du-kranj.si/ceniki",
+  "_metadata": {
+    "source": "https://www.du-kranj.si/ceniki",
+    "extractedAt": "2026-12-19T19:43:34.856Z",
+    "script": "extract-pricing-data.js"
+  }
+}

@@ -1,207 +1,1570 @@
 [
   {
+    "slug": "dom-ob-savinji-celje",
+    "name": "Dom ob Savinji Celje",
+    "facilities": [
+      "CELJE:1"
+    ],
+    "website": "https://www.domobsavinji.si",
+    "pricing_page": "https://www.domobsavinji.si/obrazci-vloge-in-ceniki",
+    "pdf_url": "https://www.domobsavinji.si/sites/default/files/priloge/Dom%20ob%20Savinji%20Celje%20-%20Cenik%20Dolgotrajna%20oskrba.pdf",
+    "effective_date": "2025-12-01",
+    "last_checked": "2026-12-19",
+    "status": "ok",
+    "notes": "Old hint URL 404; this is the current link. Double room 23,47 EUR/day."
+  },
+  {
+    "slug": "dom-sv-jozefa-celje",
+    "name": "Dom sv. Jožefa Celje",
+    "facilities": [
+      "CELJE:2"
+    ],
+    "website": "https://www.jozef.si",
+    "pricing_page": "https://www.jozef.si/cenik-socialno-varstvenih-in-dodatnih-storitev/",
+    "pdf_url": "https://www.jozef.si/wp-content/uploads/2019/01/Cenik-nastanitve-in-prehrane-DO.pdf",
+    "effective_date": "2025-12-01",
+    "last_checked": "2026-12-19",
+    "status": "ok",
+    "notes": "Upload path says 2019 but content is 'se uporablja od 1.12.2025' (double room 25,71). Same page has ZSV list from 1.4.2026 (not DO)."
+  },
+  {
+    "slug": "thermana-dom-starejsih-lasko",
+    "name": "Thermana Dom starejših Laško",
+    "facilities": [
+      "CELJE:3"
+    ],
+    "website": "https://www.thermana.si",
+    "pricing_page": "https://www.thermana.si/sl/dom-starejsih-lasko-dom-dobrega-pocutja/cenik-nastanitve-in-prehrane",
+    "pdf_url": "https://www.thermana.si/sl/dom-starejsih-lasko-dom-dobrega-pocutja/cenik-nastanitve-in-prehrane",
+    "format": "html",
+    "effective_date": "2025-12-01",
+    "last_checked": "2026-12-19",
+    "status": "ok",
+    "notes": "HTML page 'Cenik nastanitve in prehrane pri izvajalcu DO', veljavnost od 1.12.2025; prices not read in detail."
+  },
+  {
+    "slug": "lambrechtov-dom-slovenske-konjice",
+    "name": "Lambrechtov dom Slovenske Konjice",
+    "facilities": [
+      "CELJE:4"
+    ],
+    "website": "https://www.lambrechtov-dom.si",
+    "pricing_page": "https://www.lambrechtov-dom.si/cenik/",
+    "pdf_url": "https://www.lambrechtov-dom.si/wp-content/uploads/2025/12/Cenik-nastanitve-in-prehrane-pri-izvajalcu-DO-v-instituciji-01.12.2025.pdf",
+    "effective_date": "2025-12-01",
+    "last_checked": "2026-12-19",
+    "status": "ok",
+    "notes": "Double room 24,01. Verified."
+  },
+  {
+    "slug": "dom-starejsih-sentjur",
+    "name": "Dom starejših Šentjur",
+    "facilities": [
+      "CELJE:5"
+    ],
+    "website": "https://www.dom-starejsih-sentjur.si",
+    "pricing_page": "https://www.dom-starejsih-sentjur.si/ceniki/",
+    "pdf_url": "https://www.dom-starejsih-sentjur.si/wp-content/uploads/2025/12/cenik-nastanitve-in-prehrane.pdf",
+    "effective_date": "2026-10-01",
+    "last_checked": "2026-12-19",
+    "status": "ok",
+    "notes": "Same URL (link has ?v=20261001) now holds the list valid from 1.10.2026 (double 23,83, single 26,21); earlier 1.12.2025 version was overwritten."
+  },
+  {
+    "slug": "dom-upokojencev-smarje-pri-jelsah",
+    "name": "Dom upokojencev Šmarje pri Jelšah",
+    "facilities": [
+      "CELJE:6"
+    ],
+    "website": "http://www.dusmarje.si",
+    "pricing_page": "http://www.dusmarje.si/si/472/ceniki.aspx",
+    "pdf_url": "http://www.dusmarje.si/Files/pdf/53536.pdf",
+    "effective_date": "2025-12-01",
+    "last_checked": "2026-12-19",
+    "status": "ok",
+    "notes": "Covers Šmarje, Podčetrtek, Rogatec, Kozje. Double 25,64. Verified."
+  },
+  {
+    "slug": "dom-lipa-store",
+    "name": "Dom Lipa Štore",
+    "facilities": [
+      "CELJE:7"
+    ],
+    "website": "http://www.domlipa.si",
+    "pricing_page": "http://www.domlipa.si/ceniki/",
+    "pdf_url": "http://www.domlipa.si/wp-content/uploads/2025/12/cenik-nastanitve-in-prehrane.pdf",
+    "effective_date": "2025-12-01",
+    "last_checked": "2026-12-19",
+    "status": "ok",
+    "notes": "Double 25,30, single 27,83. Verified."
+  },
+  {
+    "slug": "dom-upokojencev-polzela",
+    "name": "Dom upokojencev Polzela",
+    "facilities": [
+      "CELJE:8"
+    ],
+    "website": "https://dupolzela.si",
+    "pricing_page": "https://dupolzela.si/ceniki/",
+    "pdf_url": "https://dupolzela.si/wp-content/uploads/2025/11/Cenik-nastanitve-in-prehrane-dolgotrajne-oskrbe-1.12.2025.pdf",
+    "effective_date": "2025-12-01",
+    "last_checked": "2026-12-19",
+    "status": "ok",
+    "notes": "Image-style PDF (scanned look), double room 24,17. Also HTML subpage /ceniki/cenik-storitev-nastanitve-in-prehrane-dolgotrajne-oskrbe-od-1-12-2025/.",
+    "city": "Polzela"
+  },
+  {
+    "slug": "mavida-rogaska-slatina",
+    "name": "Mavida Rogaška Slatina",
+    "facilities": [
+      "CELJE:9"
+    ],
+    "website": "https://mavidagroup.eu",
+    "pricing_page": "https://mavidagroup.eu/si/residence/mavida-residence-rogaska-slatina/",
+    "pdf_url": "https://mavidagroup.eu/wp-content/uploads/2025/11/MAV_ROG_Cenik_po_DO_1_DEC_2025_CORR_072026.pdf",
+    "effective_date": "2025-12-01",
+    "last_checked": "2026-12-19",
+    "status": "ok",
+    "notes": "Corrected version (CORR_072026), still valid from 1.12.2025; base 25,71. Titled 'Cenik oskrbnega dne'."
+  },
+  {
+    "slug": "senecura-vojnik",
+    "name": "SeneCura Vojnik",
+    "facilities": [
+      "CELJE:10"
+    ],
+    "website": "https://vojnik.senecura.si",
+    "pricing_page": "https://vojnik.senecura.si/ceniki/",
+    "pdf_url": "https://vojnik.senecura.si/wp-content/uploads/sites/267/2025/12/Cenik-DO-01122025.pdf",
+    "effective_date": "2025-12-01",
+    "last_checked": "2026-12-19",
+    "status": "ok",
+    "notes": "Double 25,71. Verified."
+  },
+  {
+    "slug": "zavod-sv-rafaela-vransko",
+    "name": "Zavod sv. Rafaela Vransko",
+    "facilities": [
+      "CELJE:11"
+    ],
+    "website": "https://www.nasdom-vransko.com",
+    "pricing_page": "https://www.nasdom-vransko.com/dolgotrajna-oskrba",
+    "pdf_url": "https://www.nasdom-vransko.com/s/Cenik-nastanitve-in-prehrane-pri-izvajalcu-DO-od-1122025-dalje.pdf",
+    "effective_date": "2025-12-01",
+    "last_checked": "2026-12-19",
+    "status": "ok",
+    "notes": "Image/scanned PDF (needs OCR). Double 25,71. Alt squarespace URL also exists."
+  },
+  {
+    "slug": "dom-nine-pokorn-grmovje",
+    "name": "Dom Nine Pokorn Grmovje",
+    "facilities": [
+      "CELJE:12"
+    ],
+    "website": "https://www.dnpg.si",
+    "pricing_page": "https://www.dnpg.si/si/informacije/cenik/",
+    "pdf_url": null,
+    "effective_date": null,
+    "last_checked": "2026-12-19",
+    "status": "zsv-only",
+    "notes": "Special institution; only 'Cenik oskrbnega dne' (ZSV, oskrba 1-8, from 1.3.2026) as HTML table on pricing page, no DO accommodation list found. Page: https://www.dnpg.si/si/informacije/cenik/"
+  },
+  {
+    "slug": "deos-center-starejsih-koper",
+    "name": "DEOS Center starejših Koper",
+    "facilities": [
+      "KOPER:1"
+    ],
+    "website": "https://www.deos.si",
+    "pricing_page": "https://www.deos.si/koper/",
+    "pdf_url": "https://www.deos.si/wp-content/uploads/2025/12/10-KP-CENIK-DO-1.12.2025.pdf",
+    "effective_date": "2025-12-01",
+    "last_checked": "2026-12-19",
+    "status": "ok",
+    "notes": "Newest DO list on page; 25.71 EUR/day double room shared bath. Same PDF also contains additional services list. ZSV list 1.3.2026 is separate."
+  },
+  {
+    "slug": "dso-ilirska-bistrica",
+    "name": "Dom starejših občanov Ilirska Bistrica",
+    "facilities": [
+      "KOPER:2"
+    ],
+    "website": "https://www.dso-ilb.si",
+    "pricing_page": "https://www.dso-ilb.si/ceniki-vloge-in-obrazci",
+    "pdf_url": "https://www.dso-ilb.si/sites/default/files/priloge/CENIK%20DOLGOTRAJNE%20OSKRBE.pdf",
+    "effective_date": "2025-12-01",
+    "last_checked": "2026-12-19",
+    "status": "ok",
+    "notes": "Old URL in pricing-sources.json (wp-content/.../CenikDO2025.pdf) is 404; new URL is this one. 23.44 EUR/day double room. Page also has a separate 'dnevne DO' cenik (not wanted)."
+  },
+  {
+    "slug": "dom-upokojencev-izola",
+    "name": "Dom upokojencev Izola",
+    "facilities": [
+      "KOPER:3"
+    ],
+    "website": "https://dom-izola.si",
+    "pricing_page": "https://dom-izola.si/ceniki-storitev-2/",
+    "pdf_url": "https://dom-izola.si/wp-content/uploads/2026/03/Cenik-DUI-DOsk-1_01032026.pdf",
+    "effective_date": "2026-03-01",
+    "last_checked": "2026-12-19",
+    "status": "ok",
+    "notes": "Newer than known entry (CENIK-od-1.12.2025-DOsk-1.pdf, which is still online). 23.76 EUR/day double room; approved by council 26.02.2026. Page also has Cenik-prehrane-prevoza-kavcije 1.12.2025 (not wanted)."
+  },
+  {
+    "slug": "obalni-dom-upokojencev-koper",
+    "name": "Obalni dom upokojencev Koper",
+    "facilities": [
+      "KOPER:4"
+    ],
+    "website": "https://odu-koper.si",
+    "pricing_page": "https://odu-koper.si/ceniki/",
+    "pdf_url": "https://odu-koper.si/wp-content/uploads/2026/10/Cenik-dolgotrajne-oskrbe-v-instituciji-10-2026.pdf",
+    "effective_date": "2026-10-01",
+    "last_checked": "2026-12-19",
+    "status": "ok",
+    "notes": "Cenik DO v instituciji od 1.10.2026: 24,11 EUR/day double room shared sanitary. Earlier Dec 2025 list (24.91 per press) no longer linked. Old site odu.si is a placeholder."
+  },
+  {
+    "slug": "center-za-starejse-obcane-lucija",
+    "name": "Center za starejše občane Lucija",
+    "facilities": [
+      "KOPER:5"
+    ],
+    "website": "https://center-lucija.si",
+    "pricing_page": "https://center-lucija.si/cenik/",
+    "pdf_url": "https://center-lucija.si/wp-content/uploads/2026/01/cenik-dolgotrajne-oskrbe-zadnji.pdf",
+    "city": "Lucija",
+    "effective_date": "2025-12-01",
+    "last_checked": "2026-12-19",
+    "status": "ok",
+    "notes": "25,71 EUR/day double room shared sanitary; adopted 28.11.2025. Page also has cenik-institucionalnega-varstva (2026/02, ZSV)."
+  },
+  {
+    "slug": "dom-upokojencev-postojna",
+    "name": "Dom upokojencev Postojna",
+    "facilities": [
+      "KOPER:6"
+    ],
+    "website": "https://du-po.si",
+    "pricing_page": "https://du-po.si/ponudba/ceniki/",
+    "pdf_url": "https://du-po.si/wp-content/uploads/2025/12/Cenik-do.pdf",
+    "effective_date": "2025-12-01",
+    "last_checked": "2026-12-19",
+    "status": "ok",
+    "notes": "23,05 EUR/day. Only ZSV list updated 2026-03-01; DO list still 1.12.2025. Scanned image, poor text."
+  },
+  {
+    "slug": "talita-kum-postojna",
+    "name": "Talita Kum zavod Postojna",
+    "facilities": [
+      "KOPER:7"
+    ],
+    "website": "https://talitakum.si",
+    "pricing_page": "https://talitakum.si/cenik/",
+    "pdf_url": "https://talitakum.si/wp-content/uploads/2025/12/cenik-DO.pdf",
+    "effective_date": "2025-12-01",
+    "last_checked": "2026-12-19",
+    "status": "ok",
+    "notes": "Double room 25,71 EUR/day (OSKRBA I column); ministry consent 19.11.2025. Matches known entry."
+  },
+  {
+    "slug": "dom-upokojencev-sezana",
+    "name": "Dom upokojencev Sežana",
+    "facilities": [
+      "KOPER:8"
+    ],
+    "website": "https://www.dus.si",
+    "pricing_page": "https://www.dus.si/sprejem/cenik-namestitev-in-storitev/",
+    "pdf_url": "https://www.dus.si/wp-content/uploads/2026/03/Cenik-namestitev-in-prehrane-pri-izvajalcu-dolgotrajne-oskrbe.pdf",
+    "effective_date": "2025-12-01",
+    "last_checked": "2026-12-19",
+    "status": "ok",
+    "notes": "23,33 EUR/day double room. PDF uploaded 2026-03 but states 'Cene veljajo od 1.12.2025'. Page's ZSV list is valid from 1.3.2026 (not wanted)."
+  },
+  {
+    "slug": "dom-na-krasu-dutovlje",
+    "name": "Dom na Krasu Dutovlje",
+    "facilities": [
+      "KOPER:9"
+    ],
+    "website": "https://www.domnakrasu.si",
+    "pricing_page": "https://www.domnakrasu.si/sprejem-v-zavod/cenik/",
+    "pdf_url": null,
+    "effective_date": null,
+    "last_checked": "2026-12-19",
+    "status": "zsv-only",
+    "notes": "Only old-style ZSV 'Cenik storitev oskrbe' (oskrba I-VIII, 68-124 EUR/day) from 1.3.2026; no DO list published. Institution for adults with mental/developmental disorders. Old-system list: https://www.domnakrasu.si/wp-content/uploads/2026/03/CENIK-od-1.3.2026.pdf"
+  },
+  {
+    "slug": "senecura-pivka",
+    "name": "SeneCura Pivka",
+    "facilities": [
+      "KOPER:10"
+    ],
+    "website": "https://pivka.senecura.si",
+    "pricing_page": "https://pivka.senecura.si/ceniki/",
+    "pdf_url": "https://pivka.senecura.si/wp-content/uploads/sites/272/2025/12/Cenik-DO-Pivka.pdf",
+    "effective_date": "2025-12-01",
+    "last_checked": "2026-12-19",
+    "status": "ok",
+    "notes": "25,71 EUR/day. The 1.3.2026 'Pivka-cenik-1.3.2026.xlsx.pdf' is ZSV oskrba I-IV (not DO).",
+    "city": "Pivka"
+  },
+  {
+    "slug": "dom-upokojencev-ptuj",
+    "name": "Dom upokojencev Ptuj",
+    "facilities": [
+      "KOPER:11",
+      "MARIBOR:1",
+      "MARIBOR:9"
+    ],
+    "website": "https://www.dom-upokojencev.si",
+    "pricing_page": "https://www.dom-upokojencev.si/ceniki/",
+    "pdf_url": "https://www.dom-upokojencev.si/wp-content/uploads/2026/12/Cenik-nastanitve-in-prehrane-DO-veljaven-od-1.12.2026-dalje.pdf",
+    "effective_date": "2026-12-01",
+    "last_checked": "2026-12-19",
+    "status": "ok",
+    "notes": "Newer than known entry: single DO list 'v vseh enotah' valid from 1.12.2026 (23,12 EUR/day), approved 8.12.2026. Old 'vse enote 1.12.2025' PDF no longer linked. Shared with Ptuj and other units. Newer than the 2025-12-01 list in pricing-sources.json; PDF contents not opened (no PDF tools), date from filename. Assumed to cover all units. Newer than the 2025-12-01 list in pricing-sources.json; PDF contents not opened (no PDF tools), date from filename. Assumed to cover all units. Previous list: Cenik-nastanitve-in-prehrane-dolgotrajne-oskrbe-vse-enote-1.-12.-2025.pdf now 404."
+  },
+  {
+    "slug": "mavida-kranjska-gora",
+    "name": "Mavida Kranjska Gora",
+    "facilities": [
+      "KRANJ:1.1"
+    ],
+    "website": "https://mavidagroup.eu",
+    "pricing_page": "https://mavidagroup.eu/si/residence/mavida-residence-kranjska-gora/",
+    "pdf_url": "https://mavidagroup.eu/wp-content/uploads/2025/11/MAV_KRA_Cenik_po_DO_1_DEC_2025_CORR_072026.pdf",
+    "effective_date": "2025-12-01",
+    "last_checked": "2026-12-19",
+    "status": "ok",
+    "notes": "Corrected version (CORR_072026) of the 1.12.2025 list"
+  },
+  {
+    "slug": "mavida-sencur",
+    "name": "Mavida Šenčur",
+    "facilities": [
+      "KRANJ:1.2"
+    ],
+    "website": "https://mavidagroup.eu",
+    "pricing_page": "https://mavidagroup.eu/si/residence/mavida-residence-sencur/",
+    "pdf_url": "https://mavidagroup.eu/wp-content/uploads/2025/11/MAV_SEN_Cenik_po_DO_1_DEC_2025_CORR_072026.pdf",
+    "effective_date": "2025-12-01",
+    "last_checked": "2026-12-19",
+    "status": "ok",
+    "notes": "Corrected version (CORR_072026) of the 1.12.2025 list; scanned status inferred from file structure (has fonts)"
+  },
+  {
+    "slug": "dom-sv-martina-bohinj",
+    "name": "Dom sv. Martina Bohinj",
+    "facilities": [
+      "KRANJ:2"
+    ],
+    "website": "https://www.zavodsvetegamartina.si",
+    "pricing_page": "https://www.zavodsvetegamartina.si/ceniki/",
+    "pdf_url": "https://www.zavodsvetegamartina.si/wp-content/uploads/2026/10/Cenik-CENIK-NASTANITVE-IN-PREHRANE-ZA-DOLGOTRAJNO-OSKRBO-V-ZSM-1.-12.-2025-3.pdf",
+    "effective_date": "2025-12-01",
+    "last_checked": "2026-12-19",
+    "status": "ok",
+    "notes": "Double room 25,71/day, single 28,28"
+  },
+  {
+    "slug": "dom-upokojencev-jesenice",
+    "name": "Dom upokojencev dr. Franceta Bergelja Jesenice",
+    "facilities": [
+      "KRANJ:3"
+    ],
+    "website": "https://dfb.si",
+    "pricing_page": "https://dfb.si/ostale-informacije/ceniki/",
+    "pdf_url": "https://dfb.si/wp-content/uploads/2025/11/Cenik-nastanitev-dolgotrajne-oskrbe-PDF.pdf",
+    "effective_date": "2025-12-01",
+    "last_checked": "2026-12-19",
+    "status": "ok",
+    "notes": "Double room 22,92/day"
+  },
+  {
+    "slug": "dom-upokojencev-kranj",
+    "name": "Dom upokojencev Kranj",
+    "facilities": [
+      "KRANJ:4"
+    ],
+    "website": "https://www.du-kranj.si",
+    "pricing_page": "https://www.du-kranj.si/ceniki",
+    "pdf_url": "https://www.du-kranj.si/ceniki",
+    "format": "html",
+    "effective_date": "2025-12-01",
+    "last_checked": "2026-12-19",
+    "status": "ok",
+    "notes": "No PDF; price table inline on Ceniki page (accordion 'Cenik storitev nastanitve in prehrane po zakonu o dolgotrajni oskrbi od 1.12.2025 dalje')"
+  },
+  {
+    "slug": "dom-starejsih-obcanov-preddvor",
+    "name": "Dom starejših občanov Preddvor",
+    "facilities": [
+      "KRANJ:5"
+    ],
+    "website": "https://www.dso-preddvor.si",
+    "pricing_page": "https://www.dso-preddvor.si/dso-preddvor/ceniki",
+    "pdf_url": "https://www.dso-preddvor.si/att/Cenik_nastanitve_prehrane_1_3_2026.pdf",
+    "effective_date": "2026-03-01",
+    "last_checked": "2026-12-19",
+    "status": "ok",
+    "notes": "Newer list valid from 1.3.2026 (replaces 1.12.2025)"
+  },
+  {
+    "slug": "dom-dr-janka-benedika-radovljica",
+    "name": "Dom dr. Janka Benedika Radovljica",
+    "facilities": [
+      "KRANJ:6.1"
+    ],
+    "website": "https://djb.si",
+    "pricing_page": "https://djb.si/ceniki/",
+    "pdf_url": "https://djb.si/wp-content/uploads/2025/11/CENIK-NASTANITEV-IN-PREHRANE-DO-_1.12.2025.pdf",
+    "effective_date": "2025-12-01",
+    "last_checked": "2026-12-19",
+    "status": "ok"
+  },
+  {
+    "slug": "css-skofja-loka",
+    "name": "Center slepih, slabovidnih in starejših Škofja Loka",
+    "facilities": [
+      "KRANJ:7"
+    ],
+    "website": "https://www.css-sl.si",
+    "pricing_page": "https://www.css-sl.si/ceniki-dokumenti-in-obrazci/",
+    "pdf_url": "https://www.css-sl.si/dokumenti/cenik-nastanitve-in-prehrane.pdf",
+    "effective_date": "2025-12-01",
+    "last_checked": "2026-12-19",
+    "status": "ok",
+    "notes": "Double room 22,99/day. Separate 'cenik dnevne oskrbe po ZDOsk' is day care, not used"
+  },
+  {
+    "slug": "dom-petra-uzarja-trzic",
+    "name": "Dom Petra Uzarja Tržič",
+    "facilities": [
+      "KRANJ:8"
+    ],
+    "website": "https://dputrzic.si",
+    "pricing_page": "https://dputrzic.si/sprejem/ceniki/",
+    "pdf_url": "https://dputrzic.si/wp-content/uploads/2026/01/Cenik-storitev-nastanitve-in-prehrane-v-DPU-Trzic-od-1.12.2025.pdf",
+    "effective_date": "2025-12-01",
+    "last_checked": "2026-12-19",
+    "status": "ok",
+    "notes": "Content not opened; identified by title/link text. Covers Naklo unit presumably"
+  },
+  {
+    "slug": "svz-taber-cerklje",
+    "name": "SVZ Taber Cerklje",
+    "facilities": [
+      "KRANJ:9"
+    ],
+    "website": "https://domtaber.si",
+    "pricing_page": "https://domtaber.si/ceniki/",
+    "pdf_url": "https://domtaber.si/f/docs/dokumenti-domtaber/Cenik-DO-namestitev-in-prehrana-od-1.12.2025_podpisan.pdf",
+    "effective_date": "2025-12-01",
+    "last_checked": "2026-12-19",
+    "status": "ok"
+  },
+  {
+    "slug": "senecura-ziri",
+    "name": "SeneCura Žiri",
+    "facilities": [
+      "KRANJ:10"
+    ],
+    "website": "https://ziri.senecura.si",
+    "pricing_page": "https://ziri.senecura.si/ceniki/",
+    "pdf_url": "https://ziri.senecura.si/wp-content/uploads/sites/269/2025/12/Cenik-DO-Ziri.pdf",
+    "effective_date": "2025-12-01",
+    "last_checked": "2026-12-19",
+    "status": "ok",
+    "notes": "Standard 25,71/day; single room and own bathroom +2,57 each",
+    "city": "Žiri"
+  },
+  {
+    "slug": "dom-starejsih-obcanov-krsko",
+    "name": "Dom starejših občanov Krško",
+    "facilities": [
+      "KRŠKO:1"
+    ],
+    "website": "https://dsokrsko.si",
+    "pricing_page": "https://dsokrsko.si/ceniki/",
+    "pdf_url": "https://dsokrsko.si/wp-content/uploads/2025/12/CENIK-DOLG.-OSKR.-CENE-1.12.2025.doc",
+    "format": "doc",
+    "effective_date": "2025-12-01",
+    "last_checked": "2026-12-19",
+    "status": "ok",
+    "notes": "File is a Word .doc (format given as pdf for lack of a doc option; actually .doc). Site currently shows 'under construction' placeholder to curl; link found via Wayback snapshot of Ceniki page (2026-05-13) and file returns HTTP 200. Title 'CENIK DOLG. OSKR. CENE 1.12.2025'; contents not opened"
+  },
+  {
+    "slug": "duo-impoljca",
+    "name": "Dom upokojencev Sevnica (enoti Brežice in Sevnica)",
+    "facilities": [
+      "KRŠKO:2.1",
+      "KRŠKO:2.3"
+    ],
+    "website": "https://brezice.impoljca.si",
+    "pricing_page": "https://brezice.impoljca.si/sprejem-v-dom/sprejem-po-zakonu-o-dolgotrajni-oskrbi.html",
+    "pdf_url": "https://brezice.impoljca.si/images/doc/ceniki/Cenik_nast_prehr26.pdf",
+    "effective_date": "2025-12-01",
+    "last_checked": "2026-12-19",
+    "status": "ok",
+    "notes": "One PDF shared by Brezice and Sevnica units (valid 1.12.2025 despite '26' in filename); same file also at sevnica.impoljca.si One PDF shared by Brezice and Sevnica units (valid 1.12.2025 despite '26' in filename); same file also at sevnica.impoljca.si. Double room 23,71/day, single 26,08"
+  },
+  {
+    "slug": "duo-impoljca-sedez",
+    "name": "Dom upokojencev Sevnica (sedež)",
+    "facilities": [
+      "KRŠKO:2.2"
+    ],
+    "website": "https://impoljca.si",
+    "pricing_page": "https://impoljca.si/",
+    "pdf_url": null,
+    "effective_date": null,
+    "last_checked": "2026-12-19",
+    "status": "not_found",
+    "notes": "Headquarters at Impoljca (Studenec) is not an accommodation facility; the DO list covers only Brežice and Sevnica units (https://brezice.impoljca.si/images/doc/ceniki/Cenik_nast_prehr26.pdf)"
+  },
+  {
+    "slug": "trubarjev-dom-upokojencev-loka",
+    "name": "Trubarjev dom upokojencev Loka",
+    "facilities": [
+      "KRŠKO:3"
+    ],
+    "website": "https://www.tdu-loka.si",
+    "pricing_page": "https://www.tdu-loka.si/cenik-za-dolgotrajno-oskrbo.php",
+    "pdf_url": "https://www.tdu-loka.si/cenik-za-dolgotrajno-oskrbo.php",
+    "format": "html",
+    "effective_date": "2025-12-01",
+    "last_checked": "2026-12-19",
+    "status": "ok",
+    "notes": "HTML page only; double 23,21/day, single 25,53 (per search snippet)"
+  },
+  {
+    "slug": "dom-upokojencev-domzale",
+    "name": "Dom upokojencev Domžale",
+    "facilities": [
+      "LJUBLJANA:1"
+    ],
+    "website": "https://www.dom-upokojencev-domzale.com",
+    "pricing_page": "https://www.dom-upokojencev-domzale.com/splosne-informacije/ceniki/",
+    "pdf_url": "https://www.dom-upokojencev-domzale.com/dokumentacija/cenik-nastanitve-prehrane.pdf",
+    "effective_date": "2025-12-01",
+    "last_checked": "2026-12-19",
+    "status": "ok",
+    "notes": "Verified: dated 5.11.2025, valid from 1.12.2025; 23,82 EUR std double room."
+  },
+  {
+    "slug": "zavod-sv-terezije-videm",
+    "name": "Zavod sv. Terezije Videm",
+    "facilities": [
+      "LJUBLJANA:2"
+    ],
+    "website": "https://zst.si",
+    "pricing_page": "https://zst.si/services/dolgotrajna-oskrba-v-instituciji/",
+    "pdf_url": "https://nova.zst.si/wp-content/uploads/2025/12/cenik-1.12.2025-dalje-dolgotrajna-oskrba.pdf",
+    "effective_date": "2025-12-01",
+    "last_checked": "2026-12-19",
+    "status": "ok",
+    "notes": "Verified; 25,71 EUR std double room."
+  },
+  {
+    "slug": "dso-grosuplje",
+    "name": "Dom starejših občanov Grosuplje",
+    "facilities": [
+      "LJUBLJANA:3"
+    ],
+    "website": "https://www.dso-grosuplje.si",
+    "pricing_page": "https://www.dso-grosuplje.si/cenik-nastanitve-in-prehrane-v-dolgotrajni-oskrbi/",
+    "pdf_url": "https://www.dso-grosuplje.si/wp-content/uploads/2026/11/1.11.2026-CENIK-NASTANITEV-IN-PREHRANA.docx",
+    "format": "docx",
+    "effective_date": "2026-11-01",
+    "last_checked": "2026-12-19",
+    "status": "ok",
+    "notes": "Only a .docx (not PDF) is linked on the DO price page, valid from 1.11.2026 (newer than 1.12.2025; date from filename, not opened). Page is dedicated DO list page. Older 1.12.2025 version not linked. Separate pages exist for units Bloke etc."
+  },
+  {
     "slug": "dom-starejsih-hrastnik",
     "name": "Dom starejših Hrastnik",
+    "facilities": [
+      "LJUBLJANA:4"
+    ],
     "website": "https://www.dom-hrastnik.si",
     "pricing_page": "https://www.dom-hrastnik.si/splosne-informacije/cenik/",
     "pdf_url": "https://www.dom-hrastnik.si/wp-content/uploads/2022/12/cenik-do-1-12-2025.pdf",
     "effective_date": "2025-12-01",
     "last_checked": "2026-12-19",
+    "status": "ok",
+    "notes": "Same as known entry; still newest DO list on page (other lists are ZSV 1.3.2026 and market)."
+  },
+  {
+    "slug": "dom-upokojencev-idrija",
+    "name": "Dom upokojencev Idrija",
+    "facilities": [
+      "LJUBLJANA:5.1",
+      "LJUBLJANA:5.2"
+    ],
+    "website": "https://www.duidrija.si",
+    "pricing_page": "https://www.duidrija.si/ceniki",
+    "pdf_url": "https://www.duidrija.si/ceniki",
+    "format": "html",
+    "effective_date": "2025-12-01",
+    "last_checked": "2026-12-19",
+    "status": "ok",
+    "notes": "DO list is an HTML tab 'Cenik namestitve in prehrane (dolgotrajna oskrba)' on the ceniki page, valid from 1.12.2025; 25,71 EUR std double room. Shared with Marof unit. Same HTML DO price list as the Idrija seat."
+  },
+  {
+    "slug": "vitadom-crni-vrh",
+    "name": "Vitadom Dom starejših Črni Vrh (Bor)",
+    "facilities": [
+      "LJUBLJANA:6.1"
+    ],
+    "website": "https://vitadom.si/crni-vrh/",
+    "pricing_page": "https://vitadom.si/crni-vrh/sprejem-v-dom/",
+    "pdf_url": "http://vitadom.si/wp-content/uploads/2025/12/DO_CRNI-VRH_CENIK-01122025.pdf",
+    "effective_date": "2025-12-01",
+    "last_checked": "2026-12-19",
+    "status": "ok",
+    "notes": "From filename; not opened."
+  },
+  {
+    "slug": "vitadom-skofljica",
+    "name": "Vitadom Dom starejših Škofljica",
+    "facilities": [
+      "LJUBLJANA:6.2"
+    ],
+    "website": "https://vitadom.si/skofljica/",
+    "pricing_page": "https://vitadom.si/skofljica/sprejem-v-dom/",
+    "pdf_url": "http://vitadom.si/wp-content/uploads/2025/12/DO_CENIK-SKOFLJICA-01.12.2025.pdf",
+    "effective_date": "2025-12-01",
+    "last_checked": "2026-12-19",
+    "status": "ok",
+    "notes": "From filename; not opened."
+  },
+  {
+    "slug": "dso-kamnik",
+    "name": "Dom starejših občanov Kamnik",
+    "facilities": [
+      "LJUBLJANA:7"
+    ],
+    "website": "https://www.dso-kamnik.si",
+    "pricing_page": "https://www.dso-kamnik.si/cenik/",
+    "pdf_url": "https://www.dso-kamnik.si/wp-content/uploads/2025/12/Ineo_5020i_Tajnistvo_DSO_042486.pdf",
+    "effective_date": "2025-12-01",
+    "last_checked": "2026-12-19",
+    "status": "ok",
+    "notes": "Linked under heading 'Cenik dolgotrajne oskrbe za nastanitev in prehrano od 1.12.2025 dalje'; filename is a scanner name so possibly scanned; not opened. The 2026/08 'Cenik-Namestitev-od-1.04.2026' is the ZSV list."
+  },
+  {
+    "slug": "dso-kocevje",
+    "name": "Dom starejših občanov Kočevje",
+    "facilities": [
+      "LJUBLJANA:8"
+    ],
+    "website": "https://www.dsokocevje.si",
+    "pricing_page": "https://www.dsokocevje.si/o-domu/cenik/",
+    "pdf_url": "https://www.dsokocevje.si/wp-content/uploads/2025/12/Cenik-od-1.-12.-2025-DO.pdf",
+    "effective_date": "2025-12-01",
+    "last_checked": "2026-12-19",
+    "status": "ok",
+    "notes": "Other 2026 lists on page (1.3.2026) appear to be ZSV."
+  },
+  {
+    "slug": "dom-tisje-smartno-pri-litiji",
+    "name": "Dom Tisje Šmartno pri Litiji",
+    "facilities": [
+      "LJUBLJANA:9"
+    ],
+    "website": "https://dom-tisje.com",
+    "pricing_page": "https://dom-tisje.com/nase-storitve/ceniki/cenik-dolgotrajne-oskrbe",
+    "pdf_url": "https://domtisje.b-cdn.net/media/Cenik/CENIK%20OD%2001.12.2025/cenik-prehrane-in-nastavitve-23122025.pdf",
+    "effective_date": "2025-12-01",
+    "last_checked": "2026-12-19",
+    "status": "ok",
+    "notes": "One DO PDF for main home (Črni Potok) and Litija unit; filename has 23122025 but folder says 01.12.2025."
+  },
+  {
+    "slug": "dso-bezigrad",
+    "name": "Dom starejših občanov Bežigrad",
+    "facilities": [
+      "LJUBLJANA:10"
+    ],
+    "website": "https://www.dsolj-bezigrad.si",
+    "pricing_page": "https://www.dsolj-bezigrad.si/splosne-informacije/ceniki/",
+    "pdf_url": "https://www.dsolj-bezigrad.si/wp-content/uploads/2017/05/cenik-nastanitve-prehrane-do-od-1-12-2025.pdf",
+    "effective_date": "2025-12-01",
+    "last_checked": "2026-12-19",
     "status": "ok"
   },
   {
+    "slug": "dom-upokojencev-center-tabor-poljane",
+    "name": "Dom upokojencev Center Tabor-Poljane",
+    "facilities": [
+      "LJUBLJANA:11"
+    ],
+    "website": "https://duc.si",
+    "pricing_page": "https://duc.si/ceniki/",
+    "pdf_url": "https://duc.si/wp-content/uploads/2025/12/Cenik-nastanitve-in-prehrane-DO-1.12.2025.pdf",
+    "effective_date": "2025-12-01",
+    "last_checked": "2026-12-19",
+    "status": "ok"
+  },
+  {
+    "slug": "dso-fuzine",
+    "name": "Dom starejših občanov Fužine",
+    "facilities": [
+      "LJUBLJANA:12"
+    ],
+    "website": "https://www.dso-fuzine.si",
+    "pricing_page": "https://www.dso-fuzine.si/cenik-DSO/",
+    "pdf_url": "https://www.dso-fuzine.si/f/docs/cenik-DSO/CENIK-OSKRBNEGA-DNE-PO-ZAKONU-O-DOLGOTRAJNI-OSKRBI_1.12.2025.pdf",
+    "effective_date": "2025-12-01",
+    "last_checked": "2026-12-19",
+    "status": "ok",
+    "notes": "Verified: titled 'Cenik oskrbnega dne po ZDOsk' but is the accommodation+food list (Pravilnik 80/25); 22,70 EUR base; looks like a scan/image."
+  },
+  {
+    "slug": "dso-moste-polje",
+    "name": "Dom starejših občanov Moste-Polje",
+    "facilities": [
+      "LJUBLJANA:13"
+    ],
+    "website": "https://dso-moste.si",
+    "pricing_page": "https://dso-moste.si/ceniki",
+    "pdf_url": "https://dso-moste.si/sites/default/files/priloge/Cenik%20nastanitve%20in%20prehrane%20DO%20od%201.12.2025_0.pdf",
+    "effective_date": "2025-12-01",
+    "last_checked": "2026-12-19",
+    "status": "ok"
+  },
+  {
+    "slug": "dso-siska",
+    "name": "Dom starejših občanov Šiška",
+    "facilities": [
+      "LJUBLJANA:14"
+    ],
+    "website": "https://domsiska.si",
+    "pricing_page": "https://domsiska.si/ceniki/cenik-oskrbe/",
+    "pdf_url": "http://domsiska.si/wp-content/uploads/2025/12/Cenik-Nastanitve-in-prehrane-DO-1.-12.-2025.pdf",
+    "effective_date": "2025-12-01",
+    "last_checked": "2026-12-19",
+    "status": "ok"
+  },
+  {
+    "slug": "dso-vic-rudnik-bokalce",
+    "name": "Dom Ljubljana Vič-Rudnik - Enota Bokalce",
+    "facilities": [
+      "LJUBLJANA:15.1"
+    ],
+    "website": "https://www.dso-vic.si",
+    "pricing_page": "https://www.dso-vic.si/galerije-slik/cenik-dolgotrajne-oskrbe-bokalce",
+    "pdf_url": "https://www.dso-vic.si/wp-content/uploads/2025/12/Enota-Bokalce-Cenik-nastanitev-in-prehrane-pri-izvajalcu-dolgotrajne-oskrbe-v-instituciji-od-1.-12.-2025.pdf",
+    "effective_date": "2025-12-01",
+    "last_checked": "2026-12-19",
+    "status": "ok"
+  },
+  {
+    "slug": "dso-vic-rudnik-kolezija",
+    "name": "Dom Ljubljana Vič-Rudnik - Enota Kolezija",
+    "facilities": [
+      "LJUBLJANA:15.2"
+    ],
+    "website": "https://www.dso-vic.si",
+    "pricing_page": "https://www.dso-vic.si/galerije-slik/cenik-dolgotrajne-oskrbe-kolezija",
+    "pdf_url": "https://www.dso-vic.si/wp-content/uploads/2025/12/Enota-Kolezija-Cenik-nastanitve-in-prehrane-pri-izvajalcu-dolgotrajne-oskrbe-v-instituciji-od-01.12.2025.pdf",
+    "effective_date": "2025-12-01",
+    "last_checked": "2026-12-19",
+    "status": "ok"
+  },
+  {
+    "slug": "dom-janeza-krstnika-trnovo",
+    "name": "Dom Janeza Krstnika Trnovo",
+    "facilities": [
+      "LJUBLJANA:16"
+    ],
+    "website": "https://dom-janeza-krstnika.si",
+    "pricing_page": "https://dom-janeza-krstnika.si/ceniki/cenik-nastanitve-in-prehrane-do",
+    "pdf_url": "http://www.dom-janeza-krstnika.si/images/Dokumenti/CENIK_nastanitve_in_prehrane_DO/CENIK_nastanitve_in_prehrane_DO_od_01.12.2025.jpg",
+    "format": "image",
+    "effective_date": "2025-12-01",
+    "last_checked": "2026-12-19",
+    "status": "ok",
+    "notes": "Price list published only as a JPG image on the page."
+  },
+  {
+    "slug": "deos-center-starejsih-cerknica",
+    "name": "DEOS Center starejših Cerknica",
+    "facilities": [
+      "LJUBLJANA:17.1"
+    ],
+    "website": "https://www.deos.si",
+    "pricing_page": "https://www.deos.si/cerknica/",
+    "pdf_url": "https://www.deos.si/wp-content/uploads/2025/12/03-CE-CENIK-DO-1.12.2025.pdf",
+    "effective_date": "2025-12-01",
+    "last_checked": "2026-12-19",
+    "status": "ok",
+    "notes": "Per-unit DO list; ZSV list valid 1.3.2026 also on page (not DO)."
+  },
+  {
+    "slug": "deos-center-starejsih-trnovo",
+    "name": "DEOS Center starejših Trnovo",
+    "facilities": [
+      "LJUBLJANA:17.2"
+    ],
+    "website": "https://www.deos.si",
+    "pricing_page": "https://www.deos.si/trnovo/",
+    "pdf_url": "https://www.deos.si/wp-content/uploads/2025/12/04-TR-CENIK-DO-1.12.2025.pdf",
+    "effective_date": "2025-12-01",
+    "last_checked": "2026-12-19",
+    "status": "ok",
+    "notes": "Per-unit DO list; ZSV list valid 1.3.2026 also on page (not DO)."
+  },
+  {
+    "slug": "deos-center-starejsih-medvode",
+    "name": "DEOS Center starejših Medvode",
+    "facilities": [
+      "LJUBLJANA:17.3"
+    ],
+    "website": "https://www.deos.si",
+    "pricing_page": "https://www.deos.si/medvode/",
+    "pdf_url": "https://www.deos.si/wp-content/uploads/2025/12/02-ME-CENIK-DO-1.12.2025.pdf",
+    "effective_date": "2025-12-01",
+    "last_checked": "2026-12-19",
+    "status": "ok",
+    "notes": "Per-unit DO list; ZSV list valid 1.3.2026 also on page (not DO)."
+  },
+  {
+    "slug": "deos-center-starejsih-horjul",
+    "name": "DEOS Center starejših Horjul",
+    "facilities": [
+      "LJUBLJANA:17.4"
+    ],
+    "website": "https://www.deos.si",
+    "pricing_page": "https://www.deos.si/horjul/",
+    "pdf_url": "https://www.deos.si/wp-content/uploads/2025/12/05-HO-CENIK-DO-1.12.2025.pdf",
+    "effective_date": "2025-12-01",
+    "last_checked": "2026-12-19",
+    "status": "ok",
+    "notes": "Per-unit DO list; ZSV list valid 1.3.2026 also on page (not DO)."
+  },
+  {
+    "slug": "deos-center-starejsih-notranje-gorice",
+    "name": "DEOS Center starejših Notranje Gorice",
+    "facilities": [
+      "LJUBLJANA:17.5"
+    ],
+    "website": "https://www.deos.si",
+    "pricing_page": "https://www.deos.si/notranje-gorice/",
+    "pdf_url": "https://www.deos.si/wp-content/uploads/2025/12/06-NG-CENIK-DO-1.12.2025.pdf",
+    "effective_date": "2025-12-01",
+    "last_checked": "2026-12-19",
+    "status": "ok",
+    "notes": "Per-unit DO list; ZSV list valid 1.3.2026 also on page (not DO)."
+  },
+  {
     "slug": "deos-center-starejsih-crnuce",
-    "name": "DEOS, Center starejših Črnuče",
+    "name": "DEOS Center starejših Črnuče",
+    "facilities": [
+      "LJUBLJANA:17.6"
+    ],
     "website": "https://www.deos.si",
     "pricing_page": "https://www.deos.si/crnuce/",
     "pdf_url": "https://www.deos.si/wp-content/uploads/2025/12/07-CR-CENIK-DO-1.12.2025.pdf",
     "effective_date": "2025-12-01",
-    "last_checked": null,
-    "status": "ok"
+    "last_checked": "2026-12-19",
+    "status": "ok",
+    "notes": "Per-unit DO list; ZSV list valid 1.3.2026 also on page (not DO)."
   },
   {
-    "slug": "deos-center-starejsih-koper",
-    "name": "DEOS, Center starejših Koper",
-    "website": "https://www.deos.si",
-    "pricing_page": "https://www.deos.si/koper/",
-    "pdf_url": "https://www.deos.si/wp-content/uploads/2025/12/10-KP-CENIK-DO-1.12.2025.pdf",
-    "effective_date": "2025-12-01",
-    "last_checked": null,
-    "status": "ok"
-  },
-  {
-    "slug": "center-za-starejse-obcane-lucija",
-    "name": "Center za starejše občane Lucija",
-    "website": "https://center-lucija.si",
-    "pricing_page": "https://center-lucija.si/cenik/",
-    "pdf_url": "https://center-lucija.si/wp-content/uploads/2026/01/cenik-dolgotrajne-oskrbe-zadnji.pdf",
-    "effective_date": "2025-12-01",
-    "last_checked": null,
-    "status": "ok"
-  },
-  {
-    "slug": "dom-starejsih-sentjur",
-    "name": "Dom starejših Šentjur",
-    "website": "https://www.dom-starejsih-sentjur.si",
-    "pricing_page": "https://www.dom-starejsih-sentjur.si/ceniki/",
-    "pdf_url": "https://www.dom-starejsih-sentjur.si/wp-content/uploads/2025/12/cenik-nastanitve-in-prehrane.pdf",
-    "effective_date": null,
-    "last_checked": null,
-    "status": "missing"
-  },
-  {
-    "slug": "dom-ob-savinji-celje",
-    "name": "Dom ob Savinji Celje",
-    "website": "https://www.domobsavinji.si",
-    "pricing_page": "https://www.domobsavinji.si/obrazci-vloge-in-ceniki",
-    "pdf_url": "https://www.domobsavinji.si/sites/default/files/Cenik%20Dolgotrajna%20oskrba%20-%20nastanitev%20in%20prehrana%201.12.2025.pdf",
-    "effective_date": null,
-    "last_checked": null,
-    "status": "missing"
-  },
-  {
-    "slug": "dom-sv-jozefa-celje",
-    "name": "Dom sv. Jožefa Celje",
-    "website": "https://www.jozef.si",
-    "pricing_page": "https://www.jozef.si/cenik-socialno-varstvenih-in-dodatnih-storitev/",
-    "pdf_url": "https://www.jozef.si/wp-content/uploads/2019/01/Cenik-nastanitve-in-prehrane-DO.pdf",
-    "effective_date": null,
-    "last_checked": null,
-    "status": "missing"
-  },
-  {
-    "slug": "lambrechtov-dom-slovenske-konjice",
-    "name": "Lambrechtov dom Slovenske Konjice",
-    "website": "https://www.lambrechtov-dom.si",
-    "pricing_page": "https://www.lambrechtov-dom.si/cenik/",
-    "pdf_url": "https://www.lambrechtov-dom.si/wp-content/uploads/2025/12/Cenik-nastanitve-in-prehrane-pri-izvajalcu-DO-v-instituciji-01.12.2025.pdf",
-    "effective_date": null,
-    "last_checked": null,
-    "status": "missing"
-  },
-  {
-    "slug": "dom-upokojencev-smarje-pri-jelsah",
-    "name": "Dom upokojencev Šmarje pri Jelšah",
-    "website": "http://www.dusmarje.si",
-    "pricing_page": "http://www.dusmarje.si/si/472/ceniki.aspx",
-    "pdf_url": "http://www.dusmarje.si/Files/pdf/53536.pdf",
-    "effective_date": "2025-12-01",
-    "last_checked": null,
-    "status": "ok"
-  },
-  {
-    "slug": "dom-lipa-store",
-    "name": "Dom Lipa Štore",
-    "website": "http://www.domlipa.si",
-    "pricing_page": "http://www.domlipa.si/ceniki/",
-    "pdf_url": "http://www.domlipa.si/wp-content/uploads/2025/12/cenik-nastanitve-in-prehrane.pdf",
-    "effective_date": null,
-    "last_checked": null,
-    "status": "missing"
-  },
-  {
-    "slug": "dom-upokojencev-polzela",
-    "name": "Dom upokojencev Polzela",
-    "website": "https://dupolzela.si",
-    "pricing_page": "https://dupolzela.si/ceniki/",
-    "pdf_url": "https://dupolzela.si/wp-content/uploads/2025/11/Cenik-nastanitve-in-prehrane-dolgotrajne-oskrbe-1.12.2025.pdf",
-    "effective_date": null,
-    "last_checked": null,
-    "status": "missing"
-  },
-  {
-    "slug": "senecura-vojnik",
-    "name": "SeneCura Vojnik",
-    "website": "https://vojnik.senecura.si",
-    "pricing_page": "https://vojnik.senecura.si/ceniki/",
-    "pdf_url": "https://vojnik.senecura.si/wp-content/uploads/sites/267/2025/12/Cenik-DO-01122025.pdf",
-    "effective_date": "2025-12-01",
-    "last_checked": null,
-    "status": "ok"
-  },
-  {
-    "slug": "senecura-pivka",
-    "name": "SeneCura Pivka",
-    "website": "https://pivka.senecura.si",
-    "pricing_page": "https://pivka.senecura.si/ceniki/",
-    "pdf_url": "https://pivka.senecura.si/wp-content/uploads/sites/272/2025/12/Cenik-DO-Pivka.pdf",
-    "effective_date": "2025-12-01",
-    "last_checked": null,
-    "status": "ok"
-  },
-  {
-    "slug": "zavod-sv-rafaela-vransko",
-    "name": "Zavod sv. Rafaela Vransko",
-    "website": "https://www.nasdom-vransko.com",
-    "pricing_page": "https://www.nasdom-vransko.com/dolgotrajna-oskrba",
-    "pdf_url": "https://static1.squarespace.com/static/63e670c8029b8054ba145c38/t/6925f45194149a0ab175a541/1764095057684/Cenik+nastanitve+in+prehrane+pri+izvajalcu+DO+od+1.12.2025+dalje.pdf",
-    "pdf_engine": "mistral-ocr",
-    "effective_date": null,
-    "last_checked": null,
-    "status": "missing",
-    "notes": "Scanned PDF, needs OCR."
-  },
-  {
-    "slug": "dso-ilirska-bistrica",
-    "name": "Dom starejših občanov Ilirska Bistrica",
-    "website": "https://www.dso-ilb.si",
-    "pricing_page": "https://www.dso-ilb.si/ceniki-vloge-in-obrazci",
-    "pdf_url": "https://www.dso-ilb.si/wp-content/uploads/2025/12/CenikDO2025.pdf",
-    "effective_date": "2025-12-01",
-    "last_checked": null,
-    "status": "ok"
-  },
-  {
-    "slug": "dom-upokojencev-izola",
-    "name": "Dom upokojencev Izola",
-    "website": "https://dom-izola.si",
-    "pricing_page": "https://dom-izola.si/ceniki-storitev-2/",
-    "pdf_url": "https://dom-izola.si/wp-content/uploads/2025/12/CENIK-od-1.12.2025-DOsk-1.pdf",
-    "effective_date": null,
-    "last_checked": null,
-    "status": "missing"
-  },
-  {
-    "slug": "dom-upokojencev-postojna",
-    "name": "Dom upokojencev Postojna",
-    "website": "https://du-po.si",
-    "pricing_page": "https://du-po.si/ponudba/ceniki/",
-    "pdf_url": "https://du-po.si/wp-content/uploads/2025/12/Cenik-do.pdf",
-    "effective_date": "2025-12-01",
-    "last_checked": null,
-    "status": "ok"
-  },
-  {
-    "slug": "talita-kum-postojna",
-    "name": "Talita Kum zavod Postojna",
-    "website": "https://talitakum.si",
-    "pricing_page": "https://talitakum.si/cenik/",
-    "pdf_url": "https://talitakum.si/wp-content/uploads/2025/12/cenik-DO.pdf",
-    "pdf_engine": "mistral-ocr",
+    "slug": "dom-starejsih-logatec",
+    "name": "Dom starejših Logatec",
+    "facilities": [
+      "LJUBLJANA:18"
+    ],
+    "website": "https://ds-logatec.si",
+    "pricing_page": "https://ds-logatec.si/ceniki/",
+    "pdf_url": "https://ds-logatec.si/wp-content/uploads/2025/12/Cenik-od-1.12.2025.pdf",
     "effective_date": "2025-12-01",
     "last_checked": "2026-12-19",
     "status": "ok",
-    "notes": "Scanned PDF, needs OCR. Data entered by hand from the PDF on 2026-12-19; the earlier automatic extraction made up a 'Vič-Rudnik' price list."
+    "notes": "2-page PDF: page 1 = old-system oskrba I-IV list, page 2 = 'Cenik storitev nastanitve in prehrane' (DO, 23,41 EUR/day double room). Appears to be scan-like; text layer not verified."
   },
   {
-    "slug": "dom-upokojencev-ptuj",
-    "name": "Dom upokojencev Ptuj",
-    "website": "https://www.dom-upokojencev.si",
-    "pricing_page": "https://www.dom-upokojencev.si/ceniki/",
-    "pdf_url": "https://www.dom-upokojencev.si/wp-content/uploads/2025/12/Cenik-nastanitve-in-prehrane-dolgotrajne-oskrbe-vse-enote-1.-12.-2025.pdf",
+    "slug": "dom-marije-in-marte-logatec",
+    "name": "Dom Marije in Marte Logatec",
+    "facilities": [
+      "LJUBLJANA:19"
+    ],
+    "website": "https://zupnija-dolnji-logatec.rkc.si/dom-marije-in-marte/",
+    "pricing_page": "https://zupnija-dolnji-logatec.rkc.si/dom-marije-in-marte/cenik/",
+    "pdf_url": "https://zupnija-dolnji-logatec.rkc.si/wp-content/uploads/2026/01/20251201_cenik-nastanitve-in-prehrane.pdf",
     "effective_date": "2025-12-01",
-    "last_checked": null,
+    "last_checked": "2026-12-19",
+    "status": "ok",
+    "notes": "Date from filename 20251201; content not opened."
+  },
+  {
+    "slug": "dom-pocitka-menges",
+    "name": "Dom počitka Mengeš",
+    "facilities": [
+      "LJUBLJANA:20"
+    ],
+    "website": "https://dpm.si",
+    "pricing_page": "https://dpm.si/ceniki/",
+    "pdf_url": "https://dpm.si/assets/files/CENIKI/Cenik-dolgotrajne-oskrbe.pdf",
+    "effective_date": "2025-12-01",
+    "last_checked": "2026-12-19",
+    "status": "ok",
+    "notes": "Verified: valid from 1.12.2025, 25,55 EUR/day double room. Single DO list on site, covers Mengeš (Trzin has no separate DO list found)."
+  },
+  {
+    "slug": "mavida-ribnica",
+    "name": "Mavida Ribnica",
+    "facilities": [
+      "LJUBLJANA:21"
+    ],
+    "website": "https://mavidagroup.eu",
+    "pricing_page": "https://mavidagroup.eu/si/residence/mavida-residence-ribnica/",
+    "pdf_url": "https://mavidagroup.eu/wp-content/uploads/2025/11/MAV_RIB_Cenik_po_DO_1_DEC_2025_CORR_072026.pdf",
+    "effective_date": "2025-12-01",
+    "last_checked": "2026-12-19",
+    "status": "ok",
+    "notes": "Filename suggests correction in 07/2026; valid from 1.12.2025 per filename. Not opened."
+  },
+  {
+    "slug": "dom-franca-salamona",
+    "name": "Dom Franca Salamona Trbovlje",
+    "facilities": [
+      "LJUBLJANA:22.1",
+      "LJUBLJANA:22.2"
+    ],
+    "website": "https://www.dufs.eu",
+    "pricing_page": "https://www.dufs.eu/informacije/cenik/cenik-trbovlje/",
+    "pdf_url": "https://www.dufs.eu/wp-content/uploads/2026/04/cenik-DO-NASTANITEV-in-PREHRANA-1.12.2025.pdf",
+    "effective_date": "2025-12-01",
+    "last_checked": "2026-12-19",
+    "status": "ok",
+    "notes": "Same PDF as Trbovlje (header 'Dom upokojencev Franc Salamon Trbovlje z enoto Prebold'). Verified: 23,90 EUR/day double room. Also available as .xlsx."
+  },
+  {
+    "slug": "dom-upokojencev-vrhnika",
+    "name": "Dom upokojencev Vrhnika",
+    "facilities": [
+      "LJUBLJANA:23"
+    ],
+    "website": "https://du-vrhnika.si",
+    "pricing_page": "https://du-vrhnika.si/ceniki/",
+    "pdf_url": "https://du-vrhnika.si/wp-content/uploads/2025/12/cenik-oskrbe-po-DO-01122025.pdf",
+    "effective_date": "2025-12-01",
+    "last_checked": "2026-12-19",
+    "status": "ok",
+    "notes": "Date from filename; content not opened. The cenik-oskrbe_01042026.pdf on the page is the ZSV oskrba I-IV list (not DO)."
+  },
+  {
+    "slug": "dom-polde-eberl-jamski-izlake",
+    "name": "Dom Polde Eberl-Jamski Izlake",
+    "facilities": [
+      "LJUBLJANA:24"
+    ],
+    "website": "https://www.dso-izlake.si",
+    "pricing_page": "https://www.dso-izlake.si/uporabne-povezave/cenik.html",
+    "pdf_url": "https://www.dso-izlake.si/uporabne-povezave/cenik.html?_hash=9iHwJDON1%2Fv5TTZh7hSdn2wxG%2FqoJp76Kt%2Bv9Jf77Os%3D&ctx=a%3A1%3A%7Bs%3A2%3A%22id%22%3Bi%3A238%3B%7D&d=attachment&f=Cenik+storitev+nastanitve+in+prehrane+ter+dolgotrajne+oskrbe+od+1.12.2025+dalje.pdf&p=dokumenti%2Fceniki%2FCene+storitve+institucionalnega+varstva%2FCenik+storitev+nastanitve+in+prehrane+ter+dolgotrajne+oskrbe+od+1.12.2025+dalje.pdf",
+    "effective_date": "2025-12-01",
+    "last_checked": "2026-12-19",
+    "status": "ok",
+    "notes": "Download link with _hash token (CMS attachment URL); verified it returns a 2-page PDF. Content not read."
+  },
+  {
+    "slug": "prizma-ponikve",
+    "name": "Prizma Ponikve",
+    "facilities": [
+      "LJUBLJANA:25"
+    ],
+    "website": "https://www.prizma-ponikve.si",
+    "pricing_page": "https://www.prizma-ponikve.si/",
+    "pdf_url": null,
+    "effective_date": null,
+    "last_checked": "2026-12-19",
+    "status": "not_found",
+    "notes": "Website is a placeholder ('Spletna stran je v izdelavi'); no price list found via web search."
+  },
+  {
+    "slug": "zavod-usmiljenk-dom-sv-katarine",
+    "name": "Zavod usmiljenk Dom sv. Katarine",
+    "facilities": [
+      "LJUBLJANA:26"
+    ],
+    "website": "https://www.zavod-usmiljenk.si",
+    "pricing_page": "https://www.zavod-usmiljenk.si/splosne-informacije/cenik/",
+    "pdf_url": null,
+    "effective_date": null,
+    "last_checked": "2026-12-19",
+    "status": "zsv-only",
+    "notes": "Only old-system 'cenik oskrbnega dne' valid 1.3.2025 (oskrba I-IV, ZSV); no DO list published as of page modified 2025-08. Home is in Mengeš. Old-system list: https://www.zavod-usmiljenk.si/wp-content/uploads/2025/08/Cenik_2025.pdf"
+  },
+  {
+    "slug": "mgc-bistrica-domzale",
+    "name": "MGC Bistrica Domžale",
+    "facilities": [
+      "LJUBLJANA:27"
+    ],
+    "website": "https://www.mgc-bistrica.si",
+    "pricing_page": "https://www.mgc-bistrica.si/spoznajte-nas/#ceniki",
+    "pdf_url": "https://www.mgc-bistrica.si/wp-content/uploads/2025/12/Cenik-nastanitev-in-prehrane-od-1_12_2025.pdf",
+    "effective_date": "2025-12-01",
+    "last_checked": "2026-12-19",
+    "status": "ok",
+    "notes": "Date from filename; 2 pages, not opened. Another file Cenik-storitev-institu.varstva-od-1.12.2025-dalje-KONCNA-VERZIJA-15.1.2026.pdf (2026/01) exists, likely ZSV/other."
+  },
+  {
+    "slug": "senecura-komenda",
+    "name": "SeneCura Komenda",
+    "facilities": [
+      "LJUBLJANA:28"
+    ],
+    "website": "https://komenda.senecura.si",
+    "pricing_page": "https://komenda.senecura.si/ceniki/",
+    "pdf_url": "https://komenda.senecura.si/wp-content/uploads/sites/271/2025/12/Cenik-DO-Komenda.pdf",
+    "effective_date": "2025-12-01",
+    "last_checked": "2026-12-19",
+    "status": "ok",
+    "notes": "Date from upload folder 2025/12 and name; not opened. KOMENDA-cenik-1.3.2026.pdf is the old-system oskrba list (ZSV), not DO."
+  },
+  {
+    "slug": "dom-sv-lenart",
+    "name": "Dom sv. Lenart",
+    "facilities": [
+      "MARIBOR:2"
+    ],
+    "website": "https://www.domlenart.si",
+    "pricing_page": "https://www.domlenart.si/ceniki",
+    "pdf_url": "https://www.domlenart.si/dokumenti/ceniki/2025/december/cenik-nastanitev-in-prehrana-veljavnost-od-1-12-2025-veljavno_polno.pdf",
+    "effective_date": "2025-12-01",
+    "last_checked": "2026-12-19",
+    "status": "ok",
+    "notes": "Covers Dom sv. Lenart and Dom sv. Agate."
+  },
+  {
+    "slug": "deos-center-starejsih-idila",
+    "name": "DEOS Center starejših Idila",
+    "facilities": [
+      "MARIBOR:3"
+    ],
+    "website": "https://www.deos.si",
+    "pricing_page": "https://www.deos.si/idila/",
+    "pdf_url": "https://www.deos.si/wp-content/uploads/2025/12/09-ID-CENIK-DO-1.12.2025.pdf",
+    "effective_date": "2025-12-01",
+    "last_checked": "2026-12-19",
+    "status": "ok",
+    "notes": "Also a ZSV list 1.3.2026 on page (ignored)."
+  },
+  {
+    "slug": "dom-danice-vogrinec",
+    "name": "Dom Danice Vogrinec Maribor",
+    "facilities": [
+      "MARIBOR:4.1",
+      "MARIBOR:4.2"
+    ],
+    "website": "https://www.danica-vogrinec.si",
+    "pricing_page": "https://www.danica-vogrinec.si/index.php/cenik",
+    "pdf_url": "https://www.danica-vogrinec.si/images/stories/Ceniki/ceniki_oskrbe/Cenik_1_12_2025_dolgotrajna.pdf",
+    "effective_date": "2025-12-01",
+    "last_checked": "2026-12-19",
+    "status": "ok",
+    "notes": "Same shared PDF as Pobrežje. Single DO PDF (last-modified Jan 2026) assumed shared by both units; contents not opened. Site returns 403 for plain /cenik, use /index.php/cenik."
+  },
+  {
+    "slug": "dom-starejsih-obcanov-tezno",
+    "name": "Dom starejših občanov Tezno",
+    "facilities": [
+      "MARIBOR:5"
+    ],
+    "website": "https://dso-tezno.si",
+    "pricing_page": "https://dso-tezno.si/ceniki/",
+    "pdf_url": "https://dso-tezno.si/ceniki/",
+    "format": "html",
+    "effective_date": "2025-12-01",
+    "last_checked": "2026-12-19",
+    "status": "ok",
+    "notes": "HTML table on ceniki page, 'Cenik namestitve in prehrane od 1.12.2025 (Dolgotrajna oskrba)', standard 22,72.",
+    "city": "Maribor"
+  },
+  {
+    "slug": "senecura-maribor",
+    "name": "SeneCura Maribor",
+    "facilities": [
+      "MARIBOR:6"
+    ],
+    "website": "https://maribor.senecura.si",
+    "pricing_page": "https://maribor.senecura.si/ceniki/",
+    "pdf_url": "https://maribor.senecura.si/wp-content/uploads/sites/268/2025/12/Cenik-DO-1.12.2025.pdf",
+    "effective_date": "2025-12-01",
+    "last_checked": "2026-12-19",
     "status": "ok"
   },
   {
-    "slug": "dom-za-starejse-lasko",
-    "name": "Dom za starejše Laško",
-    "website": null,
+    "slug": "senecura-hoce-slivnica",
+    "name": "SeneCura Hoče-Slivnica",
+    "facilities": [
+      "MARIBOR:12"
+    ],
+    "website": "https://hoce-slivnica.senecura.si",
+    "pricing_page": "https://hoce-slivnica.senecura.si/ceniki/",
+    "pdf_url": "https://hoce-slivnica.senecura.si/wp-content/uploads/sites/270/2025/12/Cenik-SC-HS_DO-pravi.pdf",
+    "effective_date": "2025-12-01",
+    "last_checked": "2026-12-19",
+    "status": "ok",
+    "notes": "Filename not dated; uploaded 2025/12. Another list 2026/03 (Hoce-Slivnica-cenik-1.03.2026.pdf) is likely ZSV, not checked."
+  },
+  {
+    "slug": "dom-pod-gorco-maribor",
+    "name": "Dom pod Gorco Maribor",
+    "facilities": [
+      "MARIBOR:7"
+    ],
+    "website": "https://dompodgorco.si",
+    "pricing_page": "https://dompodgorco.si/cenik/",
+    "pdf_url": "https://dompodgorco.si/wp-content/uploads/2026/03/Cenik-nastanitve-in-prehrane-od-1.3.2026.pdf",
+    "effective_date": "2026-03-01",
+    "last_checked": "2026-12-19",
+    "status": "ok",
+    "notes": "Newer than the 1.12.2025 list (Cenik-oskrbnega-dne-od-1.12.2025.pdf)."
+  },
+  {
+    "slug": "cso-ormoz",
+    "name": "CSO Ormož",
+    "facilities": [
+      "MARIBOR:8"
+    ],
+    "website": "https://www.cso-ormoz.si",
+    "pricing_page": "https://www.cso-ormoz.si/ceniki.html",
+    "pdf_url": "https://www.cso-ormoz.si/img/ceniki/Cenik_nastanitve_in_prehrane_Ormoz.pdf",
+    "effective_date": "2025-12-01",
+    "last_checked": "2026-12-19",
+    "status": "ok",
+    "notes": "Per-unit PDFs (Ormoz; also Sveti_Tomaz, Grosljeva_vila). PDF appears image-based; date from page/last-modified Dec 2025, not verified in content."
+  },
+  {
+    "slug": "dom-dr-jozeta-potrca-poljcane",
+    "name": "Dom dr. Jožeta Potrča Poljčane",
+    "facilities": [
+      "MARIBOR:10.1",
+      "MARIBOR:10.2"
+    ],
+    "website": "https://www.dom-poljcane.si",
+    "pricing_page": "https://www.dom-poljcane.si/dolgotrajna-oskrba/cenik-nastanitve-in-prehrane/",
+    "pdf_url": "https://www.dom-poljcane.si/wp-content/uploads/2026/10/cenik-nastanitve-in-prehrane-od-1.10.2026-vkljucno-z-enoto-CIDO-Majsperk.pdf",
+    "effective_date": "2026-10-01",
+    "last_checked": "2026-12-19",
+    "status": "ok",
+    "notes": "Date from filename; unit coverage (Poljčane/Sl. Bistrica) assumed. Unit HTML pages also exist. Shared PDF with Poljčane; coverage assumed."
+  },
+  {
+    "slug": "svz-hrastovec",
+    "name": "SVZ Hrastovec",
+    "facilities": [
+      "MARIBOR:11"
+    ],
+    "website": "https://www.hrastovec.org",
+    "pricing_page": "https://www.hrastovec.org/index.php/cenik",
+    "pdf_url": null,
+    "effective_date": null,
+    "last_checked": "2026-12-19",
+    "status": "zsv-only",
+    "notes": "No DO accommodation/food list found; only ZSV lists from 1.3.2026. Old-system list: https://www.hrastovec.org/images/2026/Cenik_storitev_institucionalnega_varstva_starejših_-od_1.3.2026.pdf"
+  },
+  {
+    "slug": "dom-janka-skrabana-beltinci",
+    "name": "Dom Janka Škrabana Beltinci",
+    "facilities": [
+      "MURSKA SOBOTA:1"
+    ],
+    "website": "https://www.domjankaskrabana.com",
+    "pricing_page": "https://www.domjankaskrabana.com/index.php/cenik/cenik-oskrbe-2",
+    "pdf_url": "https://www.domjankaskrabana.com/images/dokumenti/Ceniki/Dolgotrajna_oskrba/ZCM-DO-NP_CENIK_od_1dec2025.pdf",
+    "effective_date": "2025-12-01",
+    "last_checked": "2026-12-19",
+    "status": "ok",
+    "notes": "Standard double room 25,71 EUR/day."
+  },
+  {
+    "slug": "dom-starejsih-obcanov-gornja-radgona",
+    "name": "Dom starejših občanov Gornja Radgona",
+    "facilities": [
+      "MURSKA SOBOTA:2"
+    ],
+    "website": "https://www.dso-gr.si",
+    "pricing_page": "https://www.dso-gr.si/sprejem-v-dom/",
+    "pdf_url": "https://www.dso-gr.si/wp-content/uploads/2025/12/Cenik_2025.pdf",
+    "effective_date": "2025-12-01",
+    "last_checked": "2026-12-19",
+    "status": "ok",
+    "notes": "File titled 'Cenik storitev' but it is the DO nastanitev in prehrana list (double room with bathroom 27,00 EUR/day)."
+  },
+  {
+    "slug": "dom-kuzma",
+    "name": "Dom Kuzma",
+    "facilities": [
+      "MURSKA SOBOTA:3"
+    ],
+    "website": "https://www.dom-kuzma.si",
+    "pricing_page": "https://www.dom-kuzma.si/cenik",
+    "pdf_url": null,
+    "effective_date": null,
+    "last_checked": "2026-12-19",
+    "status": "zsv-only",
+    "notes": "Only old ZSV oskrba list (1.6.2024) and 1.3.2024 list on site; no DO list published as of check. Gov.si table lists it so a DO list likely exists but is not on the website. Old-system list: https://www.dom-kuzma.si/sites/default/files/docs/CENIK%20STORITEV%20OSKRBE%2001.06.2024.pdf"
+  },
+  {
+    "slug": "dom-starejsih-lendava",
+    "name": "Dom starejših Lendava",
+    "facilities": [
+      "MURSKA SOBOTA:4"
+    ],
+    "website": "https://dslendava.si",
+    "pricing_page": "https://dslendava.si/cenik-storitev/",
+    "pdf_url": "https://dslendava.si/wp-content/uploads/2025/12/cenik-dolgotrajna-oskrba.pdf",
+    "effective_date": "2025-12-01",
+    "last_checked": "2026-12-19",
+    "status": "ok",
+    "notes": "Standard double room with bathroom 25,32 EUR/day. Page cenik-storitev also has 'cenik-oskrba-od-1-12-25.pdf' (old-system oskrba, ignore)."
+  },
+  {
+    "slug": "dom-starejsih-obcanov-ljutomer",
+    "name": "Dom starejših občanov Ljutomer",
+    "facilities": [
+      "MURSKA SOBOTA:5"
+    ],
+    "website": "https://www.dso-ljutomer.si",
+    "pricing_page": "https://www.dso-ljutomer.si/delovna-podrocja/?cenik",
+    "pdf_url": "https://www.dso-ljutomer.si/wp-content/uploads/2025/12/CENIK-STORITEV-NASTANITVE-IN-PREHRANE-po-ZDO.pdf",
+    "effective_date": "2025-12-01",
+    "last_checked": "2026-12-19",
+    "status": "ok",
+    "notes": "Standard 23,55 EUR/day. Covers whole zavod incl. Stročja vas (assumed)."
+  },
+  {
+    "slug": "dom-starejsih-rakican",
+    "name": "Dom starejših Rakičan",
+    "facilities": [
+      "MURSKA SOBOTA:6"
+    ],
+    "website": "https://www.dom-rakican.si",
     "pricing_page": null,
     "pdf_url": null,
+    "effective_date": null,
+    "last_checked": "2026-12-19",
+    "status": "not_found",
+    "notes": "Could not locate the home's website (several domain guesses and searches failed); gov.si table lists it as JZ with DO price 739,82 EUR/month info only."
+  },
+  {
+    "slug": "senecura-dom-starejsih-radenci",
+    "name": "SeneCura Dom starejših Radenci",
+    "facilities": [
+      "MURSKA SOBOTA:7"
+    ],
+    "website": "https://radenci.senecura.si",
+    "pricing_page": "https://radenci.senecura.si/ceniki/",
+    "pdf_url": "https://radenci.senecura.si/wp-content/uploads/sites/9/2025/12/Cenik-dolgotrajne-oskrbe-1.12.2025-Radenci.pdf",
     "effective_date": "2025-12-01",
-    "last_checked": null,
-    "status": "manual",
-    "notes": "Entered by hand; original source not recorded."
+    "last_checked": "2026-12-19",
+    "status": "ok",
+    "notes": "Standard 25,71 EUR/day. Same page also has 'Cenik oskrbe od 1.3.2026' (old-system oskrba I-IV, double room 34,01) - not DO, ignored."
+  },
+  {
+    "slug": "dom-danijela-halasa-velika-polana",
+    "name": "Dom Danijela Halasa Velika Polana",
+    "facilities": [
+      "MURSKA SOBOTA:8"
+    ],
+    "website": "https://www.domhalas.si",
+    "pricing_page": "https://www.domhalas.si/index.php/cenik",
+    "pdf_url": "https://www.domhalas.si/images/datoteke/cenik%20od%2001.12.2025%20po%20zakonu%20o%20dolgotrajni%20oskrbi.pdf",
+    "effective_date": "2025-12-01",
+    "last_checked": "2026-12-19",
+    "status": "ok",
+    "notes": "Standard 25,71 EUR/day. Site also has separate ZSV list from 1.12.2025."
+  },
+  {
+    "slug": "dom-lukavci",
+    "name": "Dom Lukavci",
+    "facilities": [
+      "MURSKA SOBOTA:9"
+    ],
+    "website": "https://www.lukavci.si",
+    "pricing_page": "https://www.lukavci.si/cenik/",
+    "pdf_url": null,
+    "effective_date": null,
+    "last_checked": "2026-12-19",
+    "status": "zsv-only",
+    "notes": "Cenik page is HTML with only old ZSV oskrba I/III/V prices (valid from 1.9.2026, 'medletna uskladitev'); no DO nastanitev list found. Page: https://www.lukavci.si/cenik/"
+  },
+  {
+    "slug": "dom-starejsih-obcanov-ajdovscina",
+    "name": "Dom starejših občanov Ajdovščina",
+    "facilities": [
+      "NOVA GORICA:1"
+    ],
+    "website": "https://dso-ajdovscina.si",
+    "pricing_page": "https://dso-ajdovscina.si/cenik/",
+    "pdf_url": "https://dso-ajdovscina.si/wp-content/uploads/2025/12/Cenik-nastanitve-in-prehrane-1.12.2025.pdf",
+    "effective_date": "2025-12-01",
+    "last_checked": "2026-12-19",
+    "status": "ok",
+    "notes": "Double room 24,32 EUR/day. Newer 'cenik-.pdf' (1.4.2026) on same page is old-system oskrba I-IV, not DO."
+  },
+  {
+    "slug": "dom-upokojencev-nova-gorica",
+    "name": "Dom upokojencev Nova Gorica",
+    "facilities": [
+      "NOVA GORICA:2"
+    ],
+    "website": "https://www.dung.si",
+    "pricing_page": "https://www.dung.si/cenik",
+    "pdf_url": null,
+    "effective_date": null,
+    "last_checked": "2026-12-19",
+    "status": "zsv-only",
+    "notes": "Site Ceniki page has only old-system oskrba list (Enota Nova Gorica, 1.4.2026) and Podsabotin list (splet-Cenik-PODSABOTIN-splet-1.4.2026.pdf); no DO nastanitev list found. Old-system list: https://www.dung.si/wp-content/uploads/2026/06/splet-Cenik-NG-splet-1.-4.-2026.pdf"
+  },
+  {
+    "slug": "dom-upokojencev-gradisce",
+    "name": "Dom upokojencev Gradišče",
+    "facilities": [
+      "NOVA GORICA:3"
+    ],
+    "website": "https://domgradisce.si",
+    "pricing_page": "https://domgradisce.si/cenik/",
+    "pdf_url": "https://domgradisce.si/mma/Cenik_nastanitve_in_prehrane_1.12.2025.pdf/2025120110010265/?m=1764579662",
+    "effective_date": "2025-12-01",
+    "last_checked": "2026-12-19",
+    "status": "ok",
+    "notes": "Standard double room 23,18 EUR/day."
+  },
+  {
+    "slug": "turzis-medic-hotel-rence",
+    "name": "Medic Hotel Renče (TURZIS)",
+    "facilities": [
+      "NOVA GORICA:4"
+    ],
+    "website": "https://medichotel.com",
+    "pricing_page": "https://medichotel.com/cenik/",
+    "pdf_url": "https://medichotel.com/wp-content/uploads/2025/12/Cenik_dolgotrajna_oskrba.pdf",
+    "effective_date": "2025-12-01",
+    "last_checked": "2026-12-19",
+    "status": "ok",
+    "notes": "Standard 25,71 EUR/day. Page also has Cenik_domsko_varstvo.pdf (2026/04, ZSV)."
+  },
+  {
+    "slug": "dom-upokojencev-podbrdo",
+    "name": "Dom upokojencev Podbrdo",
+    "facilities": [
+      "NOVA GORICA:5"
+    ],
+    "website": "https://dompodbrdo.si",
+    "pricing_page": "https://dompodbrdo.si/enota-tolmin/",
+    "pdf_url": null,
+    "effective_date": null,
+    "last_checked": "2026-12-19",
+    "status": "zsv-only",
+    "notes": "Only ZSV oskrba list (valid 1.3.2026, shared for all units) found; no DO nastanitev list. Meals list 'Cenik-prehrane-vse-enote.pdf' not a DO list. Old-system list: https://dompodbrdo.si/wp-content/uploads/2026/10/Cena-storitve-institucionalno-varstvo-starejsih-nad-65.-1.3.-podpisano.pdf"
+  },
+  {
+    "slug": "center-starejsih-pristan-vipava",
+    "name": "Center starejših Pristan Vipava",
+    "facilities": [
+      "NOVA GORICA:6"
+    ],
+    "website": "https://www.pristan.si",
+    "pricing_page": "https://www.pristan.si/center-starejsih-pristan-vipava/cenik-storitev-v-centru-starejsih-pristan-vipava/",
+    "pdf_url": "https://www.pristan.si/center-starejsih-pristan-vipava/cenik-storitev-v-centru-starejsih-pristan-vipava/",
+    "format": "html",
+    "effective_date": "2025-12-01",
+    "last_checked": "2026-12-19",
+    "status": "ok",
+    "notes": "HTML page; DO section 'velja od 1.12.2025' (double room 24,39 EUR/day). ZSV section on same page valid from 1.4.2026."
+  },
+  {
+    "slug": "dom-starejsih-obcanov-vrtojba",
+    "name": "Dom starejših občanov Vrtojba",
+    "facilities": [
+      "NOVA GORICA:7"
+    ],
+    "website": "https://vrtojba.si",
+    "pricing_page": "https://vrtojba.si/index.php/cenik/",
+    "pdf_url": null,
+    "effective_date": null,
+    "last_checked": "2026-12-19",
+    "status": "zsv-only",
+    "notes": "Cenik page only offers old ZSV 'cenik oskrbnega dne' (1.3.2025) and dodatne storitve; PDF content not opened. No DO list found. Old-system list: https://vrtojba.si/wp-content/uploads/2025/05/CENIK-1.3.2025.pdf"
+  },
+  {
+    "slug": "dom-starejsih-obcanov-crnomelj",
+    "name": "Dom starejših občanov Črnomelj",
+    "facilities": [
+      "NOVO MESTO:1"
+    ],
+    "website": "https://www.domcrnomelj.si",
+    "pricing_page": "https://www.domcrnomelj.si/sl/DO/",
+    "pdf_url": "https://www.domcrnomelj.si/sl/DO/",
+    "format": "html",
+    "effective_date": "2025-12-01",
+    "last_checked": "2026-12-19",
+    "status": "ok",
+    "notes": "HTML page 'Cenik storitev nastanitve in prehrane v instituciji po ZDOsk', velja od 01.12.2025; double room 23,97 EUR/dan. No PDF."
+  },
+  {
+    "slug": "dom-starejsih-obcanov-metlika",
+    "name": "Dom starejših občanov Metlika",
+    "facilities": [
+      "NOVO MESTO:2"
+    ],
+    "website": "https://dso-metlika.si",
+    "pricing_page": "https://dso-metlika.si/cenik/",
+    "pdf_url": "https://dso-metlika.si/site/assets/files/1051/cenik_nastanitve_in_prehrane.pdf",
+    "effective_date": "2025-12-01",
+    "last_checked": "2026-12-19",
+    "status": "ok",
+    "notes": "Official name in list differs (Dom starejših občanov Metlika). Double room 25,18 EUR/dan. Other PDFs on page (cenik_1_3_2026_dso_-_podpisan.pdf) appear to be ZSV/oskrba, not opened; scanned status not verified (looks like signed digital PDF)."
+  },
+  {
+    "slug": "dom-starejsih-obcanov-novo-mesto",
+    "name": "Dom starejših občanov Novo mesto",
+    "facilities": [
+      "NOVO MESTO:3"
+    ],
+    "website": "https://www.dso-novomesto.com",
+    "pricing_page": "https://www.dso-novomesto.com/informacije-javnega-znacaja/cenik-storitev/",
+    "pdf_url": "https://www.dso-novomesto.com/wp-content/uploads/2026/01/CENIK-STORITEV-namestitve-in-prehrane.pdf",
+    "effective_date": "2025-12-01",
+    "last_checked": "2026-12-19",
+    "status": "ok",
+    "notes": "Double room 22,77 EUR/dan, 692,73/month. Other PDFs on page are oskrba (01.03.2026) and external users (01.05.2026)."
+  },
+  {
+    "slug": "penzion-sreca-smarjeske-toplice",
+    "name": "Penzion Sreča Šmarješke Toplice",
+    "facilities": [
+      "NOVO MESTO:4"
+    ],
+    "website": "https://penzion-sreca.si",
+    "pricing_page": "https://penzion-sreca.si/cenik/",
+    "pdf_url": "https://penzion-sreca.si/wp-content/uploads/2025/12/Scan-20251203-01_compressed.pdf",
+    "effective_date": "2025-12-01",
+    "last_checked": "2026-12-19",
+    "status": "ok",
+    "notes": "Embedded 3-page scanned PDF 'Cenik' (filename dated 2025-12-03); could not render/verify contents (no PDF renderer) so unsure it is the DO list vs ZSV; effective date unknown (probably 1.12.2025). Needs manual check."
+  },
+  {
+    "slug": "dom-starejsih-obcanov-trebnje",
+    "name": "Dom starejših občanov Trebnje",
+    "facilities": [
+      "NOVO MESTO:5"
+    ],
+    "website": "https://www.dso-trebnje.si",
+    "pricing_page": "https://www.dso-trebnje.si/ceniki/",
+    "pdf_url": "https://www.dso-trebnje.si/wp-content/uploads/2026/01/Cenik-nastanitve-in-prehrane-DO-in-Dc-DSO-Trebnje-1.12.2025.pdf",
+    "effective_date": "2025-12-01",
+    "last_checked": "2026-12-19",
+    "status": "ok",
+    "notes": "Scanned (signed 22.12.2025). Double room 24,86 EUR/dan, single 27,35. Includes DO day care. Shared DO list with HQ (title says DSO Trebnje, no unit-specific DO list found). A separate unit Šmarjeta ZSV list exists (2026/04 podpisan-cenik-...-enoto-Smarjeta...), not DO."
+  },
+  {
+    "slug": "koroski-dom-starostnikov",
+    "name": "Koroški dom starostnikov",
+    "facilities": [
+      "RAVNE NA KOROŠKEM:1"
+    ],
+    "website": "https://kds-dravograd.si",
+    "pricing_page": "https://kds-dravograd.si/sprejem/cenik/",
+    "pdf_url": "https://kds-dravograd.si/wp-content/uploads/2023/01/cenik_nastanitve_in.pdf",
+    "effective_date": "2026-06-01",
+    "last_checked": "2026-12-19",
+    "status": "ok",
+    "notes": "Newest list valid from 1.6.2026 (double room 24,19 EUR/dan); earlier 1.12.2025 list no longer published on site. Press says same price in all units. Same PDF also at kds-dravograd.si/wp-content/uploads/2025/01/sklep-sveta-za-cene-nastanitve-od-1.6.2026.pdf (scanned sklep). Shared price list across units (valid 1.6.2026, 24,19 EUR/dan double). Unit page mapping (cenik-2 vs cenik-3) not fully verified; SG also has a separate market price list (2025-09-01), not wanted.",
+    "city": "Dravograd"
+  },
+  {
+    "slug": "dom-sv-eme-sentjanz",
+    "name": "Dom sv. Eme Šentjanž",
+    "facilities": [
+      "RAVNE NA KOROŠKEM:2"
+    ],
+    "website": "https://www.karitasmb.si/ustanove-karitas/zavod-karion/dom-sv-eme-sentjanz-pri-dravogradu/",
+    "pricing_page": "https://www.karitasmb.si/ustanove-karitas/zavod-karion/dom-sv-eme-sentjanz-pri-dravogradu/",
+    "pdf_url": null,
+    "effective_date": null,
+    "last_checked": "2026-12-19",
+    "status": "not_found",
+    "notes": "karion.si does not serve a site (404/parked); Karitas page has no price list. gov.si informative price (Zavod Karion K) is 781,94/month only."
+  },
+  {
+    "slug": "deos-center-starejsih-gornji-grad",
+    "name": "DEOS Center starejših Gornji Grad",
+    "facilities": [
+      "RAVNE NA KOROŠKEM:3"
+    ],
+    "website": "https://www.deos.si/",
+    "pricing_page": "https://www.deos.si/gornji-grad/",
+    "pdf_url": "https://www.deos.si/wp-content/uploads/2025/12/01-GG-CENIK-DO-1.12.2025-1.pdf",
+    "effective_date": "2025-12-01",
+    "last_checked": "2026-12-19",
+    "status": "ok",
+    "notes": "Page also has ZSV 1.3.2026 list (not wanted)."
+  },
+  {
+    "slug": "deos-center-starejsih-zimzelen-topolsica",
+    "name": "DEOS Center za starejše Zimzelen Topolšica",
+    "facilities": [
+      "RAVNE NA KOROŠKEM:3"
+    ],
+    "website": "https://www.deos.si/",
+    "pricing_page": "https://www.deos.si/zimzelen-topolsica/",
+    "pdf_url": "https://www.deos.si/wp-content/uploads/2025/12/08-TO-CENIK-DO-1.12.2025.pdf",
+    "effective_date": "2025-12-01",
+    "last_checked": "2026-12-19",
+    "status": "ok",
+    "notes": "Page also has ZSV 1.3.2026 list (not wanted)."
+  },
+  {
+    "slug": "dom-starejsih-na-fari-prevalje",
+    "name": "Dom starejših na Fari Prevalje",
+    "facilities": [
+      "RAVNE NA KOROŠKEM:4"
+    ],
+    "website": "https://www.ds-nafari.si",
+    "pricing_page": "https://www.ds-nafari.si/sprejem-v-dom/#cenik",
+    "pdf_url": null,
+    "effective_date": null,
+    "last_checked": "2026-12-19",
+    "status": "zsv-only",
+    "notes": "Only ZSV list (oskrba I-IV, valid 1.3.2025) published as 'Cenik'; site has a 'Dolgotrajna oskrba v instituciji' section but no DO price PDF found. gov.si informative price 704,50/month. Old-system list: https://www.ds-nafari.si/ceniki/cenik-socialnovarstvenih-storitev.pdf"
+  },
+  {
+    "slug": "mavida-radlje-dom-hmelina",
+    "name": "Mavida Radlje (Dom Hmelina)",
+    "facilities": [
+      "RAVNE NA KOROŠKEM:5"
+    ],
+    "website": "http://www.domhmelina.si",
+    "pricing_page": null,
+    "pdf_url": null,
+    "effective_date": null,
+    "last_checked": "2026-12-19",
+    "status": "not_found",
+    "notes": "Home site domhmelina.si no longer resolves in DNS; old cenik (1.3.2025 ZSV) only in search snippets. gov.si informative 781,94/month. Mavida group site mavida.eu returns nothing."
+  },
+  {
+    "slug": "dom-za-varstvo-odraslih-velenje",
+    "name": "Dom za varstvo odraslih Velenje",
+    "facilities": [
+      "RAVNE NA KOROŠKEM:6"
+    ],
+    "website": "https://domvelenje.si",
+    "pricing_page": "https://domvelenje.si/sprejem-v-dom/ceniki",
+    "pdf_url": "https://domvelenje.si/uploads/common/1776939155_file_upload.pdf",
+    "effective_date": "2025-12-01",
+    "last_checked": "2026-12-19",
+    "status": "ok",
+    "notes": "Double room 24,41 EUR/dan, single 26,85. Signed digitally 19.11.2025."
   }
 ]

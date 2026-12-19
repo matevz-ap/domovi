@@ -1,0 +1,70 @@
+{
+  "slug": "dom-starejsih-obcanov-novo-mesto",
+  "name": "Dom starejših občanov Novo mesto",
+  "address": {
+    "street": "Šmihel",
+    "number": "1",
+    "post_code": "8000",
+    "city": "Novo mesto"
+  },
+  "effective_date": "2025-12-01",
+  "room_pricing": [
+    {
+      "room_type": "Štiriposteljna soba",
+      "daily_rate": 20.49,
+      "monthly_rate": 623.24
+    },
+    {
+      "room_type": "Pomožna soba brez sanitarij",
+      "daily_rate": 20.49,
+      "monthly_rate": 623.24
+    },
+    {
+      "room_type": "Triposteljna soba",
+      "daily_rate": 21.63,
+      "monthly_rate": 657.92
+    },
+    {
+      "room_type": "Triposteljna soba z lastno kopalnico",
+      "daily_rate": 22.2,
+      "monthly_rate": 675.26
+    },
+    {
+      "room_type": "Dvoposteljna soba",
+      "daily_rate": 22.77,
+      "monthly_rate": 692.6
+    },
+    {
+      "room_type": "Dvoposteljna soba z lastnimi sanitarijami",
+      "daily_rate": 23.34,
+      "monthly_rate": 709.93
+    },
+    {
+      "room_type": "Dvoposteljna soba z lastno kopalnico",
+      "daily_rate": 23.91,
+      "monthly_rate": 727.27
+    },
+    {
+      "room_type": "Enoposteljna soba",
+      "daily_rate": 25.05,
+      "monthly_rate": 761.95
+    },
+    {
+      "room_type": "Enoposteljna soba z lastnimi sanitarijami",
+      "daily_rate": 26.19,
+      "monthly_rate": 796.62
+    },
+    {
+      "room_type": "Enoposteljna soba z lastno kopalnico",
+      "daily_rate": 27.33,
+      "monthly_rate": 831.3
+    }
+  ],
+  "absence_deduction_daily": 4.99,
+  "pricing_page": "https://www.dso-novomesto.com/informacije-javnega-znacaja/cenik-storitev/",
+  "_metadata": {
+    "source": "https://www.dso-novomesto.com/wp-content/uploads/2026/01/CENIK-STORITEV-namestitve-in-prehrane.pdf",
+    "extractedAt": "2026-12-19T19:59:32.229Z",
+    "script": "extract-pricing-data.js"
+  }
+}

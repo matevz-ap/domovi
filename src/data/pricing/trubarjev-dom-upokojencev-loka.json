@@ -1,0 +1,50 @@
+{
+  "slug": "trubarjev-dom-upokojencev-loka",
+  "name": "Trubarjev dom upokojencev Loka",
+  "address": {
+    "street": "Loka pri Zidanem Mostu",
+    "number": "48",
+    "post_code": "1434",
+    "city": "Loka pri Zidanem Mostu"
+  },
+  "effective_date": "2025-12-01",
+  "room_pricing": [
+    {
+      "room_type": "Triposteljna soba",
+      "daily_rate": 22.05,
+      "monthly_rate": 670.69
+    },
+    {
+      "room_type": "Dvoposteljna soba",
+      "daily_rate": 23.21,
+      "monthly_rate": 705.98
+    },
+    {
+      "room_type": "Enoposteljna soba",
+      "daily_rate": 25.53,
+      "monthly_rate": 776.55
+    },
+    {
+      "room_type": "Enoposteljna soba z lastnimi sanitarijami",
+      "daily_rate": 26.69,
+      "monthly_rate": 811.83
+    },
+    {
+      "room_type": "Enoposteljna soba z lastno kopalnico",
+      "daily_rate": 27.85,
+      "monthly_rate": 847.11
+    },
+    {
+      "room_type": "Apartma",
+      "daily_rate": 30.17,
+      "monthly_rate": 917.68
+    }
+  ],
+  "absence_deduction_daily": null,
+  "pricing_page": "https://www.tdu-loka.si/cenik-za-dolgotrajno-oskrbo.php",
+  "_metadata": {
+    "source": "https://www.tdu-loka.si/cenik-za-dolgotrajno-oskrbo.php",
+    "extractedAt": "2026-12-19T19:46:29.671Z",
+    "script": "extract-pricing-data.js"
+  }
+}

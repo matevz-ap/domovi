@@ -1,0 +1,70 @@
+{
+  "slug": "dom-upokojencev-domzale",
+  "name": "Dom upokojencev Domžale",
+  "address": {
+    "street": "Karantanska cesta",
+    "number": "5",
+    "post_code": "1230",
+    "city": "Domžale"
+  },
+  "effective_date": "2025-12-01",
+  "room_pricing": [
+    {
+      "room_type": "Dvoposteljna soba s souporabo sanitarij",
+      "daily_rate": 23.82,
+      "monthly_rate": 724.53
+    },
+    {
+      "room_type": "Dvoposteljna soba z balkonom",
+      "daily_rate": 24.42,
+      "monthly_rate": 742.78
+    },
+    {
+      "room_type": "Dvoposteljna soba brez balkona in lastno kopalnico",
+      "daily_rate": 25.01,
+      "monthly_rate": 760.73
+    },
+    {
+      "room_type": "Dvoposteljna soba z balkonom in lastnimi sanitarijami",
+      "daily_rate": 25.02,
+      "monthly_rate": 761.03
+    },
+    {
+      "room_type": "Dvoposteljna soba z balkonom in lastno kopalnico",
+      "daily_rate": 25.61,
+      "monthly_rate": 778.98
+    },
+    {
+      "room_type": "Enoposteljna soba brez balkona s souporabo sanitarij",
+      "daily_rate": 26.2,
+      "monthly_rate": 796.93
+    },
+    {
+      "room_type": "Enoposteljna soba z balkonom",
+      "daily_rate": 27.39,
+      "monthly_rate": 833.12
+    },
+    {
+      "room_type": "Enoposteljna soba brez balkona in lastno kopalnico",
+      "daily_rate": 28.58,
+      "monthly_rate": 869.32
+    },
+    {
+      "room_type": "Enoposteljna soba z balkonom in sanitarijami",
+      "daily_rate": 28.58,
+      "monthly_rate": 869.32
+    },
+    {
+      "room_type": "Enoposteljna soba z balkonom in lastno kopalnico",
+      "daily_rate": 29.77,
+      "monthly_rate": 905.51
+    }
+  ],
+  "absence_deduction_daily": 4.3,
+  "pricing_page": "https://www.dom-upokojencev-domzale.com/splosne-informacije/ceniki/",
+  "_metadata": {
+    "source": "https://www.dom-upokojencev-domzale.com/dokumentacija/cenik-nastanitve-prehrane.pdf",
+    "extractedAt": "2026-12-19T19:46:40.624Z",
+    "script": "extract-pricing-data.js"
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "slug": "dom-starejsih-obcanov-ajdovscina",
+  "name": "Dom starejših občanov Ajdovščina",
+  "address": {
+    "street": "",
+    "number": "",
+    "post_code": "",
+    "city": "Ajdovščina"
+  },
+  "effective_date": "2025-12-01",
+  "room_pricing": [
+    {
+      "room_type": "Dvoposteljna soba",
+      "daily_rate": 24.32,
+      "monthly_rate": 739.74
+    },
+    {
+      "room_type": "Dvoposteljna soba z lastno kopalnico",
+      "daily_rate": 25.4,
+      "monthly_rate": 772.59
+    },
+    {
+      "room_type": "Dvoposteljna soba z lastno kopalnico in balkonom",
+      "daily_rate": 25.74,
+      "monthly_rate": 782.93
+    },
+    {
+      "room_type": "Enoposteljna soba",
+      "daily_rate": 26.75,
+      "monthly_rate": 813.65
+    },
+    {
+      "room_type": "Enoposteljna soba z lastno kopalnico",
+      "daily_rate": 29.15,
+      "monthly_rate": 886.66
+    },
+    {
+      "room_type": "Enoposteljna soba z lastno kopalnico in balkonom",
+      "daily_rate": 29.59,
+      "monthly_rate": 900.04
+    }
+  ],
+  "absence_deduction_daily": null,
+  "pricing_page": "https://dso-ajdovscina.si/cenik/",
+  "_metadata": {
+    "source": "https://dso-ajdovscina.si/wp-content/uploads/2025/12/Cenik-nastanitve-in-prehrane-1.12.2025.pdf",
+    "extractedAt": "2026-12-19T19:54:28.057Z",
+    "script": "extract-pricing-data.js"
+  }
+}

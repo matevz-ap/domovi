@@ -1,0 +1,70 @@
+{
+  "slug": "dom-danice-vogrinec",
+  "name": "Dom Danice Vogrinec Maribor",
+  "address": {
+    "street": "",
+    "number": "",
+    "post_code": "",
+    "city": "Maribor"
+  },
+  "effective_date": "2025-12-01",
+  "room_pricing": [
+    {
+      "room_type": "Štiri in večposteljna soba",
+      "daily_rate": 20.93,
+      "monthly_rate": 636.63
+    },
+    {
+      "room_type": "Triposteljna soba",
+      "daily_rate": 22.1,
+      "monthly_rate": 672.22
+    },
+    {
+      "room_type": "Dvoposteljna soba s souporabo sanitarij",
+      "daily_rate": 23.26,
+      "monthly_rate": 707.5
+    },
+    {
+      "room_type": "Dvoposteljna soba z lastnimi sanitarijami",
+      "daily_rate": 24.42,
+      "monthly_rate": 742.78
+    },
+    {
+      "room_type": "Dvoposteljna soba z nadstandardno kvadraturo",
+      "daily_rate": 24.42,
+      "monthly_rate": 742.78
+    },
+    {
+      "room_type": "Dvoposteljna soba z lastno kopalnico",
+      "daily_rate": 25.59,
+      "monthly_rate": 778.37
+    },
+    {
+      "room_type": "Enoposteljna soba s souporabo sanitarij",
+      "daily_rate": 25.59,
+      "monthly_rate": 778.37
+    },
+    {
+      "room_type": "Enoposteljna soba z lastnimi sanitarijami",
+      "daily_rate": 26.75,
+      "monthly_rate": 813.65
+    },
+    {
+      "room_type": "Enoposteljna soba z nadstandardno kvadraturo",
+      "daily_rate": 26.75,
+      "monthly_rate": 813.65
+    },
+    {
+      "room_type": "Enoposteljna soba z lastno kopalnico",
+      "daily_rate": 27.91,
+      "monthly_rate": 848.94
+    }
+  ],
+  "absence_deduction_daily": 3.64,
+  "pricing_page": "https://www.danica-vogrinec.si/index.php/cenik",
+  "_metadata": {
+    "source": "https://www.danica-vogrinec.si/images/stories/Ceniki/ceniki_oskrbe/Cenik_1_12_2025_dolgotrajna.pdf",
+    "extractedAt": "2026-12-19T19:53:55.727Z",
+    "script": "extract-pricing-data.js"
+  }
+}

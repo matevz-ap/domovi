@@ -1,0 +1,50 @@
+{
+  "slug": "dom-starejsih-obcanov-krsko",
+  "name": "Dom starejših občanov Krško",
+  "address": {
+    "street": "",
+    "number": "",
+    "post_code": "",
+    "city": "Krško"
+  },
+  "effective_date": "2025-12-01",
+  "room_pricing": [
+    {
+      "room_type": "Večposteljna soba",
+      "daily_rate": 21.1,
+      "monthly_rate": 641.8
+    },
+    {
+      "room_type": "Triposteljna soba",
+      "daily_rate": 22.27,
+      "monthly_rate": 677.39
+    },
+    {
+      "room_type": "Dvoposteljna soba",
+      "daily_rate": 23.44,
+      "monthly_rate": 712.97
+    },
+    {
+      "room_type": "Enoposteljna soba",
+      "daily_rate": 25.78,
+      "monthly_rate": 784.15
+    },
+    {
+      "room_type": "Enoposteljna soba z lastnimi sanitarijami",
+      "daily_rate": 26.95,
+      "monthly_rate": 819.74
+    },
+    {
+      "room_type": "Enoposteljna soba z lastno kopalnico",
+      "daily_rate": 28.12,
+      "monthly_rate": 855.33
+    }
+  ],
+  "absence_deduction_daily": 5.2,
+  "pricing_page": "https://dsokrsko.si/ceniki/",
+  "_metadata": {
+    "source": "https://dsokrsko.si/wp-content/uploads/2025/12/CENIK-DOLG.-OSKR.-CENE-1.12.2025.doc",
+    "extractedAt": "2026-12-19T19:45:40.500Z",
+    "script": "extract-pricing-data.js"
+  }
+}

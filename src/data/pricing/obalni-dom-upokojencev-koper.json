@@ -1,0 +1,50 @@
+{
+  "slug": "obalni-dom-upokojencev-koper",
+  "name": "Obalni dom upokojencev Koper",
+  "address": {
+    "street": "Cesta Zore Perello Godina",
+    "number": "3",
+    "post_code": "6000",
+    "city": "Koper"
+  },
+  "effective_date": "2026-10-01",
+  "room_pricing": [
+    {
+      "room_type": "Dvoposteljna soba",
+      "daily_rate": 24.11,
+      "monthly_rate": 733.35
+    },
+    {
+      "room_type": "Dvoposteljna soba z lastno kopalnico",
+      "daily_rate": 25.32,
+      "monthly_rate": 770.16
+    },
+    {
+      "room_type": "Enoposteljna soba",
+      "daily_rate": 26.52,
+      "monthly_rate": 806.66
+    },
+    {
+      "room_type": "Enoposteljna soba z lastnimi sanitarijami",
+      "daily_rate": 27.73,
+      "monthly_rate": 843.46
+    },
+    {
+      "room_type": "Enoposteljna soba s souporabo kopalnice",
+      "daily_rate": 27.73,
+      "monthly_rate": 843.46
+    },
+    {
+      "room_type": "Enoposteljna soba z lastno kopalnico",
+      "daily_rate": 28.93,
+      "monthly_rate": 879.96
+    }
+  ],
+  "absence_deduction_daily": 4.19,
+  "pricing_page": "https://odu-koper.si/ceniki/",
+  "_metadata": {
+    "source": "https://odu-koper.si/wp-content/uploads/2026/10/Cenik-dolgotrajne-oskrbe-v-instituciji-10-2026.pdf",
+    "extractedAt": "2026-12-19T19:28:41.980Z",
+    "script": "extract-pricing-data.js"
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "slug": "dom-starejsih-obcanov-trebnje",
+  "name": "Dom starejših občanov Trebnje",
+  "address": {
+    "street": "Stari trg",
+    "number": "63",
+    "post_code": "8210",
+    "city": "Trebnje"
+  },
+  "effective_date": "2025-12-01",
+  "room_pricing": [
+    {
+      "room_type": "Štiri in več posteljna soba",
+      "daily_rate": 22.37,
+      "monthly_rate": 680.43
+    },
+    {
+      "room_type": "Dvoposteljna soba",
+      "daily_rate": 24.86,
+      "monthly_rate": 756.17
+    },
+    {
+      "room_type": "Dvoposteljna soba z balkonom",
+      "daily_rate": 26.1,
+      "monthly_rate": 793.88
+    },
+    {
+      "room_type": "Enoposteljna soba",
+      "daily_rate": 27.35,
+      "monthly_rate": 831.9
+    },
+    {
+      "room_type": "Enoposteljna soba z balkonom",
+      "daily_rate": 28.59,
+      "monthly_rate": 869.62
+    }
+  ],
+  "absence_deduction_daily": 4.5,
+  "pricing_page": "https://www.dso-trebnje.si/ceniki/",
+  "_metadata": {
+    "source": "https://www.dso-trebnje.si/wp-content/uploads/2026/01/Cenik-nastanitve-in-prehrane-DO-in-Dc-DSO-Trebnje-1.12.2025.pdf",
+    "extractedAt": "2026-12-19T19:54:45.766Z",
+    "script": "extract-pricing-data.js"
+  }
+}

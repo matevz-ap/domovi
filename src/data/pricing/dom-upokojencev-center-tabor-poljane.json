@@ -1,0 +1,50 @@
+{
+  "slug": "dom-upokojencev-center-tabor-poljane",
+  "name": "Dom upokojencev Center Tabor-Poljane",
+  "address": {
+    "street": "Tabor",
+    "number": "10",
+    "post_code": "1000",
+    "city": "Ljubljana"
+  },
+  "effective_date": "2025-12-01",
+  "room_pricing": [
+    {
+      "room_type": "Dvoposteljna soba",
+      "daily_rate": 23.33,
+      "monthly_rate": 709.63
+    },
+    {
+      "room_type": "Dvoposteljna soba z lastno kopalnico",
+      "daily_rate": 24.5,
+      "monthly_rate": 745.22
+    },
+    {
+      "room_type": "Enoposteljna soba",
+      "daily_rate": 25.66,
+      "monthly_rate": 780.5
+    },
+    {
+      "room_type": "Enoposteljna soba z lastnimi sanitarijami",
+      "daily_rate": 26.83,
+      "monthly_rate": 816.09
+    },
+    {
+      "room_type": "Enoposteljna soba z lastno kopalnico",
+      "daily_rate": 27.99,
+      "monthly_rate": 851.37
+    },
+    {
+      "room_type": "Apartma",
+      "daily_rate": 30.33,
+      "monthly_rate": 922.55
+    }
+  ],
+  "absence_deduction_daily": 4.5,
+  "pricing_page": "https://duc.si/ceniki/",
+  "_metadata": {
+    "source": "https://duc.si/wp-content/uploads/2025/12/Cenik-nastanitve-in-prehrane-DO-1.12.2025.pdf",
+    "extractedAt": "2026-12-19T19:52:53.617Z",
+    "script": "extract-pricing-data.js"
+  }
+}

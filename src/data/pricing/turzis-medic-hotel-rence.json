@@ -1,0 +1,50 @@
+{
+  "slug": "turzis-medic-hotel-rence",
+  "name": "Medic Hotel Renče (TURZIS)",
+  "address": {
+    "street": "Arčoni",
+    "number": "8a",
+    "post_code": "5292",
+    "city": "Renče"
+  },
+  "effective_date": "2025-12-01",
+  "room_pricing": [
+    {
+      "room_type": "Štiriposteljna soba",
+      "daily_rate": 23.14,
+      "monthly_rate": 703.85
+    },
+    {
+      "room_type": "Triposteljna soba",
+      "daily_rate": 24.42,
+      "monthly_rate": 742.78
+    },
+    {
+      "room_type": "Dvoposteljna soba s souporabo sanitarij",
+      "daily_rate": 25.71,
+      "monthly_rate": 782.02
+    },
+    {
+      "room_type": "Dvoposteljna soba z lastnimi sanitarijami in kopalnico",
+      "daily_rate": 28.28,
+      "monthly_rate": 860.19
+    },
+    {
+      "room_type": "Enoposteljna soba z lastnimi sanitarijami in kopalnico",
+      "daily_rate": 30.85,
+      "monthly_rate": 938.36
+    },
+    {
+      "room_type": "Apartma",
+      "daily_rate": 33.42,
+      "monthly_rate": 1016.54
+    }
+  ],
+  "absence_deduction_daily": null,
+  "pricing_page": "https://medichotel.com/cenik/",
+  "_metadata": {
+    "source": "https://medichotel.com/wp-content/uploads/2025/12/Cenik_dolgotrajna_oskrba.pdf",
+    "extractedAt": "2026-12-19T19:54:34.564Z",
+    "script": "extract-pricing-data.js"
+  }
+}

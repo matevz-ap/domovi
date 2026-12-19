@@ -1,0 +1,55 @@
+{
+  "slug": "dom-ob-savinji-celje",
+  "name": "Dom ob Savinji Celje",
+  "address": {
+    "street": "Jurčičeva",
+    "number": "6",
+    "post_code": "3000",
+    "city": "Celje"
+  },
+  "effective_date": "2025-12-01",
+  "room_pricing": [
+    {
+      "room_type": "Triposteljna soba",
+      "daily_rate": 22.3,
+      "monthly_rate": 678.3
+    },
+    {
+      "room_type": "Dvoposteljna soba",
+      "daily_rate": 23.47,
+      "monthly_rate": 713.89
+    },
+    {
+      "room_type": "Dvoposteljna soba z lastnimi sanitarijami",
+      "daily_rate": 24.06,
+      "monthly_rate": 731.83
+    },
+    {
+      "room_type": "Dvoposteljna soba z lastno kopalnico",
+      "daily_rate": 24.64,
+      "monthly_rate": 749.47
+    },
+    {
+      "room_type": "Enoposteljna soba",
+      "daily_rate": 25.82,
+      "monthly_rate": 785.37
+    },
+    {
+      "room_type": "Enoposteljna soba z lastnimi sanitarijami",
+      "daily_rate": 26.99,
+      "monthly_rate": 820.95
+    },
+    {
+      "room_type": "Enoposteljna soba z lastno kopalnico",
+      "daily_rate": 28.17,
+      "monthly_rate": 856.85
+    }
+  ],
+  "absence_deduction_daily": 4.76,
+  "pricing_page": "https://www.domobsavinji.si/obrazci-vloge-in-ceniki",
+  "_metadata": {
+    "source": "https://www.domobsavinji.si/sites/default/files/priloge/Dom%20ob%20Savinji%20Celje%20-%20Cenik%20Dolgotrajna%20oskrba.pdf",
+    "extractedAt": "2026-12-19T19:19:21.808Z",
+    "script": "extract-pricing-data.js"
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "slug": "zavod-sv-terezije-videm",
+  "name": "Zavod sv. Terezije Videm",
+  "address": {
+    "street": "Videm",
+    "number": "33a",
+    "post_code": "1312",
+    "city": "Videm – Dobrepolje"
+  },
+  "effective_date": "2025-12-01",
+  "room_pricing": [
+    {
+      "room_type": "Dvoposteljna soba s souporabo kopalnice",
+      "daily_rate": 25.71,
+      "monthly_rate": 782.02
+    },
+    {
+      "room_type": "Enoposteljna soba s souporabo kopalnice",
+      "daily_rate": 28.28,
+      "monthly_rate": 860.19
+    },
+    {
+      "room_type": "Dvoposteljna soba z lastno kopalnico",
+      "daily_rate": 28.28,
+      "monthly_rate": 860.19
+    },
+    {
+      "room_type": "Enoposteljna soba z lastno kopalnico",
+      "daily_rate": 30.85,
+      "monthly_rate": 938.36
+    },
+    {
+      "room_type": "Dvoposteljna soba s povečano kvadraturo in dodatno opremo",
+      "daily_rate": 30.85,
+      "monthly_rate": 938.36
+    },
+    {
+      "room_type": "Apartma – hiška 2/1",
+      "daily_rate": 33.42,
+      "monthly_rate": 1016.54
+    }
+  ],
+  "absence_deduction_daily": 3.82,
+  "pricing_page": "https://zst.si/services/dolgotrajna-oskrba-v-instituciji/",
+  "_metadata": {
+    "source": "https://nova.zst.si/wp-content/uploads/2025/12/cenik-1.12.2025-dalje-dolgotrajna-oskrba.pdf",
+    "extractedAt": "2026-12-19T19:46:53.947Z",
+    "script": "extract-pricing-data.js"
+  }
+}

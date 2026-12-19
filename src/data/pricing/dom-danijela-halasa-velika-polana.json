@@ -1,0 +1,50 @@
+{
+  "slug": "dom-danijela-halasa-velika-polana",
+  "name": "Dom Danijela Halasa Velika Polana",
+  "address": {
+    "street": "Velika Polana",
+    "number": "109",
+    "post_code": "9225",
+    "city": "Velika Polana"
+  },
+  "effective_date": "2025-12-01",
+  "room_pricing": [
+    {
+      "room_type": "Cutna oaza",
+      "daily_rate": 23.14,
+      "monthly_rate": 703.85
+    },
+    {
+      "room_type": "Dvoposteljna soba s souporabo sanitarij",
+      "daily_rate": 25.71,
+      "monthly_rate": 782.02
+    },
+    {
+      "room_type": "Dvoposteljna soba z lastnimi sanitarijami in tušem",
+      "daily_rate": 28.28,
+      "monthly_rate": 860.19
+    },
+    {
+      "room_type": "Dvoposteljna soba z lastnimi sanitarijami, tušem in balkonom",
+      "daily_rate": 29.57,
+      "monthly_rate": 899.43
+    },
+    {
+      "room_type": "Enoposteljna soba z lastnimi sanitarijami in tušem",
+      "daily_rate": 30.85,
+      "monthly_rate": 938.36
+    },
+    {
+      "room_type": "Enoposteljna soba z lastnimi sanitarijami, tušem in balkonom",
+      "daily_rate": 32.14,
+      "monthly_rate": 977.6
+    }
+  ],
+  "absence_deduction_daily": 5.92,
+  "pricing_page": "https://www.domhalas.si/index.php/cenik",
+  "_metadata": {
+    "source": "https://www.domhalas.si/images/datoteke/cenik%20od%2001.12.2025%20po%20zakonu%20o%20dolgotrajni%20oskrbi.pdf",
+    "extractedAt": "2026-12-19T19:54:26.859Z",
+    "script": "extract-pricing-data.js"
+  }
+}

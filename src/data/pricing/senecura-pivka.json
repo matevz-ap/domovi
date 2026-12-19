@@ -2,25 +2,20 @@
   "slug": "senecura-pivka",
   "name": "SeneCura Pivka",
   "address": {
-    "street": "Pivka",
-    "number": "n/a",
-    "post_code": "6257",
+    "street": "Juhantova pot",
+    "number": "9",
+    "post_code": "1218",
     "city": "Pivka"
   },
   "effective_date": "2025-12-01",
   "room_pricing": [
     {
-      "room_type": "Standardna namestitev (dvoposteljna soba brez lastne kopalnice)",
+      "room_type": "Dvoposteljna soba",
       "daily_rate": 25.71,
       "monthly_rate": 782.02
     },
     {
-      "room_type": "Enoposteljna soba brez lastne kopalnice",
-      "daily_rate": 28.28,
-      "monthly_rate": 860.19
-    },
-    {
-      "room_type": "Dvoposteljna soba z lastno kopalnico",
+      "room_type": "Enoposteljna soba",
       "daily_rate": 28.28,
       "monthly_rate": 860.19
     },
@@ -34,7 +29,7 @@
   "pricing_page": "https://pivka.senecura.si/ceniki/",
   "_metadata": {
     "source": "https://pivka.senecura.si/wp-content/uploads/sites/272/2025/12/Cenik-DO-Pivka.pdf",
-    "extractedAt": "2026-01-23T23:23:32.561Z",
+    "extractedAt": "2026-12-19T19:31:20.912Z",
     "script": "extract-pricing-data.js"
   }
 }

@@ -2,64 +2,59 @@
   "slug": "dso-ilirska-bistrica",
   "name": "Dom starejših občanov Ilirska Bistrica",
   "address": {
-    "street": "KIDRIČEVA ULICA",
+    "street": "Kidričeva ulica",
     "number": "15",
     "post_code": "6250",
-    "city": "ILIRSKA BISTRICA"
+    "city": "Ilirska Bistrica"
   },
   "effective_date": "2025-12-01",
   "room_pricing": [
     {
-      "room_type": "Dvoposteljna soba s souporabo sanitarij",
-      "daily_rate": 21.44,
-      "monthly_rate": 652.14
+      "room_type": "Štiriposteljna soba",
+      "daily_rate": 21.1,
+      "monthly_rate": 641.8
     },
     {
-      "room_type": "Enoposteljna soba s souporabo sanitarij",
+      "room_type": "Triposteljna soba",
+      "daily_rate": 22.27,
+      "monthly_rate": 677.39
+    },
+    {
+      "room_type": "Dvoposteljna pregra... soba",
+      "daily_rate": 22.74,
+      "monthly_rate": 691.68
+    },
+    {
+      "room_type": "Dvoposteljna soba",
+      "daily_rate": 23.44,
+      "monthly_rate": 712.97
+    },
+    {
+      "room_type": "Enoposteljna soba",
       "daily_rate": 25.78,
       "monthly_rate": 784.15
     },
     {
-      "room_type": "Enoposteljna soba (nadstandard)",
-      "daily_rate": 23.58,
-      "monthly_rate": 717.23
+      "room_type": "Dvoposteljna garsoniera (I. prizidek)",
+      "daily_rate": 26.96,
+      "monthly_rate": 820.04
     },
     {
-      "room_type": "Dvoposteljna garsoniera I. prizidek",
-      "daily_rate": 24.96,
-      "monthly_rate": 759.21
+      "room_type": "Enoposteljna garsoniera (II. prizidek)",
+      "daily_rate": 29.89,
+      "monthly_rate": 909.16
     },
     {
-      "room_type": "Enoposteljna garsoniera I. prizidek",
-      "daily_rate": 28.47,
-      "monthly_rate": 865.97
-    },
-    {
-      "room_type": "Enoposteljna garsoniera II. prizidek",
-      "daily_rate": 27.89,
-      "monthly_rate": 848.33
-    },
-    {
-      "room_type": "Dvoposteljna pregrajena soba (podstandard)",
-      "daily_rate": 20.74,
-      "monthly_rate": 630.85
-    },
-    {
-      "room_type": "Triposteljna soba (podstandard)",
-      "daily_rate": 20.27,
-      "monthly_rate": 616.55
-    },
-    {
-      "room_type": "Štiriposteljna soba (podstandard)",
-      "daily_rate": 19.1,
-      "monthly_rate": 580.96
+      "room_type": "Enoposteljna garsoniera (I. prizidek)",
+      "daily_rate": 30.47,
+      "monthly_rate": 926.81
     }
   ],
-  "absence_deduction_daily": 0,
+  "absence_deduction_daily": null,
   "pricing_page": "https://www.dso-ilb.si/ceniki-vloge-in-obrazci",
   "_metadata": {
-    "source": "https://www.dso-ilb.si/wp-content/uploads/2025/12/CenikDO2025.pdf",
-    "extractedAt": "2026-01-23T23:23:11.801Z",
+    "source": "https://www.dso-ilb.si/sites/default/files/priloge/CENIK%20DOLGOTRAJNE%20OSKRBE.pdf",
+    "extractedAt": "2026-12-19T19:27:35.008Z",
     "script": "extract-pricing-data.js"
   }
 }

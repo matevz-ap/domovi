@@ -1,0 +1,65 @@
+{
+  "slug": "dom-lipa-store",
+  "name": "Dom Lipa Štore",
+  "address": {
+    "street": "",
+    "number": "",
+    "post_code": "",
+    "city": "Štore"
+  },
+  "effective_date": "2025-12-01",
+  "room_pricing": [
+    {
+      "room_type": "Štiriposteljna soba",
+      "daily_rate": 22.77,
+      "monthly_rate": 692.6
+    },
+    {
+      "room_type": "Triposteljna soba",
+      "daily_rate": 24.03,
+      "monthly_rate": 730.92
+    },
+    {
+      "room_type": "Dvoposteljna soba",
+      "daily_rate": 25.3,
+      "monthly_rate": 769.55
+    },
+    {
+      "room_type": "Dvoposteljna soba z lastno kopalnico",
+      "daily_rate": 26.57,
+      "monthly_rate": 808.18
+    },
+    {
+      "room_type": "Enoposteljna soba",
+      "daily_rate": 27.83,
+      "monthly_rate": 846.51
+    },
+    {
+      "room_type": "Dvoposteljni apartma I",
+      "daily_rate": 27.83,
+      "monthly_rate": 846.51
+    },
+    {
+      "room_type": "Dvoposteljni apartma II",
+      "daily_rate": 29.1,
+      "monthly_rate": 885.13
+    },
+    {
+      "room_type": "Enoposteljna soba z lastno kopalnico",
+      "daily_rate": 30.36,
+      "monthly_rate": 923.46
+    },
+    {
+      "room_type": "Enoposteljni apartma I",
+      "daily_rate": 32.89,
+      "monthly_rate": 1000.42
+    }
+  ],
+  "absence_deduction_daily": 4.8,
+  "pricing_page": "http://www.domlipa.si/ceniki/",
+  "_metadata": {
+    "source": "http://www.domlipa.si/wp-content/uploads/2025/12/cenik-nastanitve-in-prehrane.pdf",
+    "extractedAt": "2026-12-19T19:52:50.609Z",
+    "script": "extract-pricing-data.js"
+  }
+}

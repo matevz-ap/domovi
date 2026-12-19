@@ -1,0 +1,60 @@
+{
+  "slug": "duo-impoljca",
+  "name": "Dom upokojencev Sevnica (enoti Brežice in Sevnica)",
+  "address": {
+    "street": "Arto",
+    "number": "13",
+    "post_code": "8293",
+    "city": "Studenec"
+  },
+  "effective_date": "2025-12-01",
+  "room_pricing": [
+    {
+      "room_type": "Štiri in več posteljna soba",
+      "daily_rate": 21.34,
+      "monthly_rate": 649.1
+    },
+    {
+      "room_type": "Triposteljna soba",
+      "daily_rate": 22.52,
+      "monthly_rate": 684.99
+    },
+    {
+      "room_type": "Dvoposteljna soba",
+      "daily_rate": 23.71,
+      "monthly_rate": 721.19
+    },
+    {
+      "room_type": "Dvoposteljna soba z lastnimi sanitarijami",
+      "daily_rate": 24.3,
+      "monthly_rate": 739.13
+    },
+    {
+      "room_type": "Dvoposteljna soba z lastno kopalnico",
+      "daily_rate": 24.9,
+      "monthly_rate": 757.38
+    },
+    {
+      "room_type": "Enoposteljna soba",
+      "daily_rate": 26.08,
+      "monthly_rate": 793.28
+    },
+    {
+      "room_type": "Enoposteljna soba z lastnimi sanitarijami",
+      "daily_rate": 27.27,
+      "monthly_rate": 829.47
+    },
+    {
+      "room_type": "Enoposteljna soba z lastno kopalnico",
+      "daily_rate": 28.45,
+      "monthly_rate": 865.36
+    }
+  ],
+  "absence_deduction_daily": 7.9,
+  "pricing_page": "https://brezice.impoljca.si/sprejem-v-dom/sprejem-po-zakonu-o-dolgotrajni-oskrbi.html",
+  "_metadata": {
+    "source": "https://brezice.impoljca.si/images/doc/ceniki/Cenik_nast_prehr26.pdf",
+    "extractedAt": "2026-12-19T19:45:52.456Z",
+    "script": "extract-pricing-data.js"
+  }
+}

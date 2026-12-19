@@ -1,0 +1,45 @@
+{
+  "slug": "dom-starejsih-obcanov-ljutomer",
+  "name": "Dom starejših občanov Ljutomer",
+  "address": {
+    "street": "Cesta I. slovenskega tabora",
+    "number": "5",
+    "post_code": "",
+    "city": "Ljutomer"
+  },
+  "effective_date": "2025-12-01",
+  "room_pricing": [
+    {
+      "room_type": "Triposteljna soba",
+      "daily_rate": 22.37,
+      "monthly_rate": 680.43
+    },
+    {
+      "room_type": "Dvoposteljna soba",
+      "daily_rate": 23.55,
+      "monthly_rate": 716.32
+    },
+    {
+      "room_type": "Dvoposteljna soba z lastno kopalnico",
+      "daily_rate": 24.73,
+      "monthly_rate": 752.21
+    },
+    {
+      "room_type": "Enoposteljna soba",
+      "daily_rate": 25.91,
+      "monthly_rate": 788.1
+    },
+    {
+      "room_type": "Enoposteljna soba z lastno kopalnico",
+      "daily_rate": 28.26,
+      "monthly_rate": 859.58
+    }
+  ],
+  "absence_deduction_daily": 4.56,
+  "pricing_page": "https://www.dso-ljutomer.si/delovna-podrocja/?cenik",
+  "_metadata": {
+    "source": "https://www.dso-ljutomer.si/wp-content/uploads/2025/12/CENIK-STORITEV-NASTANITVE-IN-PREHRANE-po-ZDO.pdf",
+    "extractedAt": "2026-12-19T19:54:23.683Z",
+    "script": "extract-pricing-data.js"
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "slug": "dom-janeza-krstnika-trnovo",
+  "name": "Dom Janeza Krstnika Trnovo",
+  "address": {
+    "street": "Kolezijska ulica",
+    "number": "1 A",
+    "post_code": "1000",
+    "city": "Ljubljana"
+  },
+  "effective_date": "2025-12-01",
+  "room_pricing": [
+    {
+      "room_type": "Dvoposteljna soba",
+      "daily_rate": 25.71,
+      "monthly_rate": 782.02
+    },
+    {
+      "room_type": "Dvoposteljna soba z lastno kopalnico",
+      "daily_rate": 28.28,
+      "monthly_rate": 860.19
+    },
+    {
+      "room_type": "Enoposteljna soba",
+      "daily_rate": 28.28,
+      "monthly_rate": 860.19
+    },
+    {
+      "room_type": "Enoposteljna soba z lastno kopalnico",
+      "daily_rate": 30.85,
+      "monthly_rate": 938.36
+    },
+    {
+      "room_type": "Apartma",
+      "daily_rate": 33.42,
+      "monthly_rate": 1016.54
+    }
+  ],
+  "absence_deduction_daily": 4.2,
+  "pricing_page": "https://dom-janeza-krstnika.si/ceniki/cenik-nastanitve-in-prehrane-do",
+  "_metadata": {
+    "source": "http://www.dom-janeza-krstnika.si/images/Dokumenti/CENIK_nastanitve_in_prehrane_DO/CENIK_nastanitve_in_prehrane_DO_od_01.12.2025.jpg",
+    "extractedAt": "2026-12-19T19:53:09.275Z",
+    "script": "extract-pricing-data.js"
+  }
+}

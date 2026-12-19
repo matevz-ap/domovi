@@ -1,0 +1,55 @@
+{
+  "slug": "dom-tisje-smartno-pri-litiji",
+  "name": "Dom Tisje Šmartno pri Litiji",
+  "address": {
+    "street": "",
+    "number": "",
+    "post_code": "",
+    "city": "Šmartno pri Litiji"
+  },
+  "effective_date": "2025-12-01",
+  "room_pricing": [
+    {
+      "room_type": "Štiriposteljna soba in več",
+      "daily_rate": 21.66,
+      "monthly_rate": 658.83
+    },
+    {
+      "room_type": "Triposteljna soba",
+      "daily_rate": 22.87,
+      "monthly_rate": 695.64
+    },
+    {
+      "room_type": "Dvoposteljna soba",
+      "daily_rate": 24.07,
+      "monthly_rate": 732.14
+    },
+    {
+      "room_type": "Dvoposteljna soba s souporabo kopalnice",
+      "daily_rate": 25.27,
+      "monthly_rate": 768.64
+    },
+    {
+      "room_type": "Enoposteljna soba",
+      "daily_rate": 26.48,
+      "monthly_rate": 805.44
+    },
+    {
+      "room_type": "Enoposteljna soba z lastno kopalnico",
+      "daily_rate": 28.89,
+      "monthly_rate": 878.75
+    },
+    {
+      "room_type": "Apartma",
+      "daily_rate": 31.29,
+      "monthly_rate": 951.75
+    }
+  ],
+  "absence_deduction_daily": 5.21,
+  "pricing_page": "https://dom-tisje.com/nase-storitve/ceniki/cenik-dolgotrajne-oskrbe",
+  "_metadata": {
+    "source": "https://domtisje.b-cdn.net/media/Cenik/CENIK%20OD%2001.12.2025/cenik-prehrane-in-nastavitve-23122025.pdf",
+    "extractedAt": "2026-12-19T19:52:36.209Z",
+    "script": "extract-pricing-data.js"
+  }
+}

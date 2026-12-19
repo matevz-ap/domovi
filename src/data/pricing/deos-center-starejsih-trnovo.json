@@ -1,0 +1,40 @@
+{
+  "slug": "deos-center-starejsih-trnovo",
+  "name": "DEOS Center starejših Trnovo",
+  "address": {
+    "street": "Devinska",
+    "number": "1",
+    "post_code": "1000",
+    "city": "Ljubljana"
+  },
+  "effective_date": "2025-12-01",
+  "room_pricing": [
+    {
+      "room_type": "Dvoposteljna soba s souporabo kopalnice",
+      "daily_rate": 25.71,
+      "monthly_rate": 782.02
+    },
+    {
+      "room_type": "Dvoposteljna soba nadstandardne velikosti s kopalnico, balkonom in dodatno opremo",
+      "daily_rate": 32.13,
+      "monthly_rate": 977.3
+    },
+    {
+      "room_type": "Enoposteljna soba nadstandardne velikosti s kopalnico in dodatno opremo",
+      "daily_rate": 33.42,
+      "monthly_rate": 1016.54
+    },
+    {
+      "room_type": "Enoposteljna soba nadstandardne velikosti s kopalnico, balkonom in dodatno opremo",
+      "daily_rate": 34.71,
+      "monthly_rate": 1055.77
+    }
+  ],
+  "absence_deduction_daily": 3.5,
+  "pricing_page": "https://www.deos.si/trnovo/",
+  "_metadata": {
+    "source": "https://www.deos.si/wp-content/uploads/2025/12/04-TR-CENIK-DO-1.12.2025.pdf",
+    "extractedAt": "2026-12-19T19:53:08.317Z",
+    "script": "extract-pricing-data.js"
+  }
+}

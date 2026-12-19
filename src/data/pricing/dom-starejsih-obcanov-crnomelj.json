@@ -1,0 +1,50 @@
+{
+  "slug": "dom-starejsih-obcanov-crnomelj",
+  "name": "Dom starejših občanov Črnomelj",
+  "absence_deduction_daily": null,
+  "address": {
+    "city": "Črnomelj",
+    "number": "19/c",
+    "post_code": "8340",
+    "street": "Ulica 21. oktobra"
+  },
+  "effective_date": "2025-12-01",
+  "room_pricing": [
+    {
+      "daily_rate": 22.77,
+      "monthly_rate": 692.6,
+      "room_type": "Triposteljna soba"
+    },
+    {
+      "daily_rate": 23.97,
+      "monthly_rate": 729.1,
+      "room_type": "Dvoposteljna soba"
+    },
+    {
+      "daily_rate": 26.37,
+      "monthly_rate": 802.1,
+      "room_type": "Dvoposteljna soba z lastno kopalnico"
+    },
+    {
+      "daily_rate": 26.37,
+      "monthly_rate": 802.1,
+      "room_type": "Enoposteljna soba"
+    },
+    {
+      "daily_rate": 28.77,
+      "monthly_rate": 875.1,
+      "room_type": "Enoposteljna soba z lastno kopalnico"
+    },
+    {
+      "daily_rate": 31.16,
+      "monthly_rate": 947.79,
+      "room_type": "Garsonjera"
+    }
+  ],
+  "pricing_page": "https://www.domcrnomelj.si/sl/DO/",
+  "_metadata": {
+    "source": "https://www.domcrnomelj.si/sl/DO/",
+    "extractedAt": "2026-12-19T19:54:46.430Z",
+    "script": "extract-pricing-data.js"
+  }
+}

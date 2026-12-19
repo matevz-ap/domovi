@@ -1,0 +1,55 @@
+{
+  "slug": "dso-grosuplje",
+  "name": "Dom starejših občanov Grosuplje",
+  "absence_deduction_daily": 3.8,
+  "address": {
+    "city": "Grosuplje",
+    "number": "",
+    "post_code": "",
+    "street": ""
+  },
+  "effective_date": "2026-11-01",
+  "room_pricing": [
+    {
+      "daily_rate": 24.82,
+      "monthly_rate": 754.95,
+      "room_type": "Dvoposteljna soba"
+    },
+    {
+      "daily_rate": 25.44,
+      "monthly_rate": 773.81,
+      "room_type": "Dvoposteljna soba z lastnimi sanitarijami"
+    },
+    {
+      "daily_rate": 26.06,
+      "monthly_rate": 792.67,
+      "room_type": "Dvoposteljna soba z lastno kopalnico"
+    },
+    {
+      "daily_rate": 27.3,
+      "monthly_rate": 830.38,
+      "room_type": "Enoposteljna soba"
+    },
+    {
+      "daily_rate": 28.54,
+      "monthly_rate": 868.1,
+      "room_type": "Enoposteljna soba z lastnimi sanitarijami"
+    },
+    {
+      "daily_rate": 29.78,
+      "monthly_rate": 905.82,
+      "room_type": "Enoposteljna soba z lastno kopalnico"
+    },
+    {
+      "daily_rate": 32.27,
+      "monthly_rate": 981.56,
+      "room_type": "Apartma"
+    }
+  ],
+  "pricing_page": "https://www.dso-grosuplje.si/cenik-nastanitve-in-prehrane-v-dolgotrajni-oskrbi/",
+  "_metadata": {
+    "source": "https://www.dso-grosuplje.si/wp-content/uploads/2026/11/1.11.2026-CENIK-NASTANITEV-IN-PREHRANA.docx",
+    "extractedAt": "2026-12-19T19:47:17.962Z",
+    "script": "extract-pricing-data.js"
+  }
+}

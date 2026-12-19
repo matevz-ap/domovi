@@ -1,0 +1,35 @@
+{
+  "slug": "dom-upokojencev-gradisce",
+  "name": "Dom upokojencev Gradišče",
+  "address": {
+    "street": "",
+    "number": "",
+    "post_code": "",
+    "city": "Nova Gorica"
+  },
+  "effective_date": "2025-12-01",
+  "room_pricing": [
+    {
+      "room_type": "Dvoposteljna soba",
+      "daily_rate": 23.18,
+      "monthly_rate": 705.07
+    },
+    {
+      "room_type": "Enoposteljna soba",
+      "daily_rate": 25.5,
+      "monthly_rate": 775.63
+    },
+    {
+      "room_type": "Enoposteljna soba z lastnimi sanitarijami",
+      "daily_rate": 26.66,
+      "monthly_rate": 810.92
+    }
+  ],
+  "absence_deduction_daily": null,
+  "pricing_page": "https://domgradisce.si/cenik/",
+  "_metadata": {
+    "source": "https://domgradisce.si/mma/Cenik_nastanitve_in_prehrane_1.12.2025.pdf/2025120110010265/?m=1764579662",
+    "extractedAt": "2026-12-19T19:54:30.993Z",
+    "script": "extract-pricing-data.js"
+  }
+}

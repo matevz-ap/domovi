@@ -1,0 +1,45 @@
+{
+  "slug": "dom-upokojencev-sezana",
+  "name": "Dom upokojencev Sežana",
+  "address": {
+    "street": "Ulica Ivana Turšiča",
+    "number": "6",
+    "post_code": "6210",
+    "city": "Sežana"
+  },
+  "effective_date": "2025-12-01",
+  "room_pricing": [
+    {
+      "room_type": "Triposteljna soba",
+      "daily_rate": 22.16,
+      "monthly_rate": 674.04
+    },
+    {
+      "room_type": "Dvoposteljna soba",
+      "daily_rate": 23.33,
+      "monthly_rate": 709.63
+    },
+    {
+      "room_type": "Enoposteljna soba",
+      "daily_rate": 25.66,
+      "monthly_rate": 780.5
+    },
+    {
+      "room_type": "Enoposteljna soba z lastno kopalnico",
+      "daily_rate": 27.96,
+      "monthly_rate": 850.46
+    },
+    {
+      "room_type": "Apartma",
+      "daily_rate": 30.33,
+      "monthly_rate": 922.55
+    }
+  ],
+  "absence_deduction_daily": null,
+  "pricing_page": "https://www.dus.si/sprejem/cenik-namestitev-in-storitev/",
+  "_metadata": {
+    "source": "https://www.dus.si/wp-content/uploads/2026/03/Cenik-namestitev-in-prehrane-pri-izvajalcu-dolgotrajne-oskrbe.pdf",
+    "extractedAt": "2026-12-19T19:31:04.071Z",
+    "script": "extract-pricing-data.js"
+  }
+}

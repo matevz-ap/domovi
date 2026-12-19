@@ -1,0 +1,60 @@
+{
+  "slug": "dom-marije-in-marte-logatec",
+  "name": "Dom Marije in Marte Logatec",
+  "address": {
+    "street": "",
+    "number": "",
+    "post_code": "",
+    "city": "Logatec"
+  },
+  "effective_date": "2025-12-01",
+  "room_pricing": [
+    {
+      "room_type": "Triposteljna soba",
+      "daily_rate": 24.42,
+      "monthly_rate": 742.78
+    },
+    {
+      "room_type": "Triposteljna soba z lastno kopalnico",
+      "daily_rate": 25.28,
+      "monthly_rate": 768.94
+    },
+    {
+      "room_type": "Dvoposteljna soba",
+      "daily_rate": 25.71,
+      "monthly_rate": 782.02
+    },
+    {
+      "room_type": "Dvoposteljna soba z lastnimi sanitarijami",
+      "daily_rate": 26.36,
+      "monthly_rate": 801.79
+    },
+    {
+      "room_type": "Dvoposteljna soba z lastno kopalnico",
+      "daily_rate": 27,
+      "monthly_rate": 821.26
+    },
+    {
+      "room_type": "Enoposteljna soba",
+      "daily_rate": 28.28,
+      "monthly_rate": 860.19
+    },
+    {
+      "room_type": "Enoposteljna soba z lastnimi sanitarijami",
+      "daily_rate": 29.57,
+      "monthly_rate": 899.43
+    },
+    {
+      "room_type": "Enoposteljna soba z lastno kopalnico",
+      "daily_rate": 30.85,
+      "monthly_rate": 938.36
+    }
+  ],
+  "absence_deduction_daily": 3.5,
+  "pricing_page": "https://zupnija-dolnji-logatec.rkc.si/dom-marije-in-marte/cenik/",
+  "_metadata": {
+    "source": "https://zupnija-dolnji-logatec.rkc.si/wp-content/uploads/2026/01/20251201_cenik-nastanitve-in-prehrane.pdf",
+    "extractedAt": "2026-12-19T19:53:29.348Z",
+    "script": "extract-pricing-data.js"
+  }
+}

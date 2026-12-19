@@ -1,0 +1,30 @@
+{
+  "slug": "zavod-sv-rafaela-vransko",
+  "name": "Zavod sv. Rafaela Vransko",
+  "address": {
+    "street": "Vransko",
+    "number": "144 a",
+    "post_code": "3305",
+    "city": "Vransko"
+  },
+  "effective_date": "2025-12-01",
+  "room_pricing": [
+    {
+      "room_type": "Dvoposteljna soba",
+      "daily_rate": 25.71,
+      "monthly_rate": 782.02
+    },
+    {
+      "room_type": "Enoposteljna soba z lastno kopalnico",
+      "daily_rate": 30.85,
+      "monthly_rate": 938.36
+    }
+  ],
+  "absence_deduction_daily": null,
+  "pricing_page": "https://www.nasdom-vransko.com/dolgotrajna-oskrba",
+  "_metadata": {
+    "source": "https://www.nasdom-vransko.com/s/Cenik-nastanitve-in-prehrane-pri-izvajalcu-DO-od-1122025-dalje.pdf",
+    "extractedAt": "2026-12-19T19:27:06.079Z",
+    "script": "extract-pricing-data.js"
+  }
+}

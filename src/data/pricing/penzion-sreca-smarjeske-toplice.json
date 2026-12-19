@@ -1,0 +1,40 @@
+{
+  "slug": "penzion-sreca-smarjeske-toplice",
+  "name": "Penzion Sreča Šmarješke Toplice",
+  "address": {
+    "street": "Orešje",
+    "number": "51",
+    "post_code": "8220",
+    "city": "Šmarješke toplice"
+  },
+  "effective_date": "2025-12-01",
+  "room_pricing": [
+    {
+      "room_type": "Štiriposteljna soba in več",
+      "daily_rate": 22.56,
+      "monthly_rate": 686.21
+    },
+    {
+      "room_type": "Triposteljna soba",
+      "daily_rate": 23.82,
+      "monthly_rate": 724.53
+    },
+    {
+      "room_type": "Dvoposteljna soba",
+      "daily_rate": 25.07,
+      "monthly_rate": 762.55
+    },
+    {
+      "room_type": "Enoposteljna soba",
+      "daily_rate": 27.58,
+      "monthly_rate": 838.9
+    }
+  ],
+  "absence_deduction_daily": 5.08,
+  "pricing_page": "https://penzion-sreca.si/cenik/",
+  "_metadata": {
+    "source": "https://penzion-sreca.si/wp-content/uploads/2025/12/Scan-20251203-01_compressed.pdf",
+    "extractedAt": "2026-12-19T19:59:33.039Z",
+    "script": "extract-pricing-data.js"
+  }
+}

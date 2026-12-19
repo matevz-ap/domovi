@@ -1,0 +1,50 @@
+{
+  "slug": "dom-starejsih-obcanov-tezno",
+  "name": "Dom starejših občanov Tezno",
+  "address": {
+    "street": "",
+    "number": "",
+    "post_code": "",
+    "city": "Maribor"
+  },
+  "effective_date": "2025-12-01",
+  "room_pricing": [
+    {
+      "room_type": "Dvoposteljna soba",
+      "daily_rate": 22.72,
+      "monthly_rate": 691.07
+    },
+    {
+      "room_type": "Dvoposteljna soba z lastnimi sanitarijami",
+      "daily_rate": 23.29,
+      "monthly_rate": 708.41
+    },
+    {
+      "room_type": "Dvoposteljna soba z lastno kopalnico",
+      "daily_rate": 23.86,
+      "monthly_rate": 725.75
+    },
+    {
+      "room_type": "Enoposteljna soba",
+      "daily_rate": 24.99,
+      "monthly_rate": 760.12
+    },
+    {
+      "room_type": "Enoposteljna soba z lastnimi sanitarijami",
+      "daily_rate": 26.13,
+      "monthly_rate": 794.8
+    },
+    {
+      "room_type": "Enoposteljna soba z lastno kopalnico",
+      "daily_rate": 27.26,
+      "monthly_rate": 829.17
+    }
+  ],
+  "absence_deduction_daily": 4.87,
+  "pricing_page": "https://dso-tezno.si/ceniki/",
+  "_metadata": {
+    "source": "https://dso-tezno.si/ceniki/",
+    "extractedAt": "2026-12-19T19:53:58.054Z",
+    "script": "extract-pricing-data.js"
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "slug": "dom-sv-lenart",
+  "name": "Dom sv. Lenart",
+  "address": {
+    "street": "Gobčeva ulica",
+    "number": "5",
+    "post_code": "2230",
+    "city": "Lenart v Slovenskih goricah"
+  },
+  "effective_date": "2025-12-01",
+  "room_pricing": [
+    {
+      "room_type": "Večposteljna soba - Oaza",
+      "daily_rate": 23.14,
+      "monthly_rate": 703.85
+    },
+    {
+      "room_type": "Dvoposteljna soba s souporabo sanitarij",
+      "daily_rate": 25.71,
+      "monthly_rate": 782.02
+    },
+    {
+      "room_type": "Dvoposteljna soba z lastno kopalnico",
+      "daily_rate": 28.28,
+      "monthly_rate": 860.19
+    },
+    {
+      "room_type": "Dvoposteljna soba z lastno kopalnico in balkonom",
+      "daily_rate": 29.57,
+      "monthly_rate": 899.43
+    },
+    {
+      "room_type": "Dvoposteljna soba z lastno kopalnico in večjo kvadraturo",
+      "daily_rate": 29.57,
+      "monthly_rate": 899.43
+    },
+    {
+      "room_type": "Enoposteljna soba z lastno kopalnico",
+      "daily_rate": 30.85,
+      "monthly_rate": 938.36
+    },
+    {
+      "room_type": "Dvoposteljna soba z lastno kopalnico, balkonom in večjo kvadraturo",
+      "daily_rate": 30.86,
+      "monthly_rate": 938.67
+    },
+    {
+      "room_type": "Enoposteljna soba z lastno kopalnico in balkonom",
+      "daily_rate": 32.14,
+      "monthly_rate": 977.6
+    },
+    {
+      "room_type": "Enoposteljna soba z lastno kopalnico in večjo kvadraturo",
+      "daily_rate": 32.14,
+      "monthly_rate": 977.6
+    },
+    {
+      "room_type": "Enoposteljna soba z lastno kopalnico, balkonom in večjo kvadraturo",
+      "daily_rate": 33.43,
+      "monthly_rate": 1016.84
+    }
+  ],
+  "absence_deduction_daily": 5.05,
+  "pricing_page": "https://www.domlenart.si/ceniki",
+  "_metadata": {
+    "source": "https://www.domlenart.si/dokumenti/ceniki/2025/december/cenik-nastanitev-in-prehrana-veljavnost-od-1-12-2025-veljavno_polno.pdf",
+    "extractedAt": "2026-12-19T19:54:01.113Z",
+    "script": "extract-pricing-data.js"
+  }
+}

@@ -2,15 +2,30 @@
   "slug": "dom-upokojencev-postojna",
   "name": "Dom upokojencev Postojna",
   "address": {
-    "street": "Rožna ulica",
-    "number": "10",
-    "post_code": "6230",
+    "street": "",
+    "number": "",
+    "post_code": "",
     "city": "Postojna"
   },
   "effective_date": "2025-12-01",
   "room_pricing": [
     {
-      "room_type": "Standardna dvoposteljna soba (osnovna cena)",
+      "room_type": "Pet in večposteljna soba",
+      "daily_rate": 19.59,
+      "monthly_rate": 595.87
+    },
+    {
+      "room_type": "Štiriposteljna soba",
+      "daily_rate": 20.75,
+      "monthly_rate": 631.15
+    },
+    {
+      "room_type": "Triposteljna soba",
+      "daily_rate": 21.9,
+      "monthly_rate": 666.13
+    },
+    {
+      "room_type": "Dvoposteljna soba",
       "daily_rate": 23.05,
       "monthly_rate": 701.11
     },
@@ -20,31 +35,21 @@
       "monthly_rate": 771.38
     },
     {
-      "room_type": "Troposteljna soba",
-      "daily_rate": 21.9,
-      "monthly_rate": 666.13
+      "room_type": "Apartma s kuhinjo v souporabi",
+      "daily_rate": 26.51,
+      "monthly_rate": 806.35
     },
     {
-      "room_type": "Štiriposteljna soba",
-      "daily_rate": 20.75,
-      "monthly_rate": 631.15
-    },
-    {
-      "room_type": "Pet in več posteljna soba",
-      "daily_rate": 19.59,
-      "monthly_rate": 595.87
-    },
-    {
-      "room_type": "Apartma/garsonjera s kuhinjo",
+      "room_type": "Apartma",
       "daily_rate": 29.97,
       "monthly_rate": 911.6
     }
   ],
-  "absence_deduction_daily": 0,
+  "absence_deduction_daily": null,
   "pricing_page": "https://du-po.si/ponudba/ceniki/",
   "_metadata": {
     "source": "https://du-po.si/wp-content/uploads/2025/12/Cenik-do.pdf",
-    "extractedAt": "2026-01-23T23:23:22.505Z",
+    "extractedAt": "2026-12-19T19:30:42.282Z",
     "script": "extract-pricing-data.js"
   }
 }

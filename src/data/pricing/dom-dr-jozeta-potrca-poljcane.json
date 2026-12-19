@@ -1,0 +1,50 @@
+{
+  "slug": "dom-dr-jozeta-potrca-poljcane",
+  "name": "Dom dr. Jožeta Potrča Poljčane",
+  "address": {
+    "street": "",
+    "number": "",
+    "post_code": "",
+    "city": "Poljčane"
+  },
+  "effective_date": "2026-10-01",
+  "room_pricing": [
+    {
+      "room_type": "Štiri in več posteljna soba",
+      "daily_rate": 20.56,
+      "monthly_rate": 625.37
+    },
+    {
+      "room_type": "Triposteljna soba",
+      "daily_rate": 21.71,
+      "monthly_rate": 660.35
+    },
+    {
+      "room_type": "Dvoposteljna soba",
+      "daily_rate": 22.85,
+      "monthly_rate": 695.03
+    },
+    {
+      "room_type": "Enoposteljna soba",
+      "daily_rate": 25.14,
+      "monthly_rate": 764.68
+    },
+    {
+      "room_type": "Enoposteljna soba z lastnimi sanitarijami",
+      "daily_rate": 26.28,
+      "monthly_rate": 799.36
+    },
+    {
+      "room_type": "Enoposteljna soba z lastno kopalnico",
+      "daily_rate": 27.43,
+      "monthly_rate": 834.34
+    }
+  ],
+  "absence_deduction_daily": 4.48,
+  "pricing_page": "https://www.dom-poljcane.si/dolgotrajna-oskrba/cenik-nastanitve-in-prehrane/",
+  "_metadata": {
+    "source": "https://www.dom-poljcane.si/wp-content/uploads/2026/10/cenik-nastanitve-in-prehrane-od-1.10.2026-vkljucno-z-enoto-CIDO-Majsperk.pdf",
+    "extractedAt": "2026-12-19T19:54:27.397Z",
+    "script": "extract-pricing-data.js"
+  }
+}

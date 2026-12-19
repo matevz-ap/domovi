@@ -1,0 +1,55 @@
+{
+  "slug": "dom-upokojencev-jesenice",
+  "name": "Dom upokojencev dr. Franceta Bergelja Jesenice",
+  "address": {
+    "street": "Ulica Staneta Bokala",
+    "number": "4",
+    "post_code": "4270",
+    "city": "Jesenice"
+  },
+  "effective_date": "2025-12-01",
+  "room_pricing": [
+    {
+      "room_type": "Triposteljna soba",
+      "daily_rate": 21.77,
+      "monthly_rate": 662.18
+    },
+    {
+      "room_type": "Dvoposteljna soba",
+      "daily_rate": 22.92,
+      "monthly_rate": 697.16
+    },
+    {
+      "room_type": "Dvoposteljna soba z lastnimi sanitarijami",
+      "daily_rate": 23.49,
+      "monthly_rate": 714.5
+    },
+    {
+      "room_type": "Dvoposteljna soba z lastno kopalnico",
+      "daily_rate": 24.07,
+      "monthly_rate": 732.14
+    },
+    {
+      "room_type": "Enoposteljna soba",
+      "daily_rate": 25.21,
+      "monthly_rate": 766.81
+    },
+    {
+      "room_type": "Enoposteljna soba z lastno kopalnico",
+      "daily_rate": 27.5,
+      "monthly_rate": 836.47
+    },
+    {
+      "room_type": "Garsonjera",
+      "daily_rate": 29.8,
+      "monthly_rate": 906.43
+    }
+  ],
+  "absence_deduction_daily": 4.89,
+  "pricing_page": "https://dfb.si/ostale-informacije/ceniki/",
+  "_metadata": {
+    "source": "https://dfb.si/wp-content/uploads/2025/11/Cenik-nastanitev-dolgotrajne-oskrbe-PDF.pdf",
+    "extractedAt": "2026-12-19T19:43:23.516Z",
+    "script": "extract-pricing-data.js"
+  }
+}

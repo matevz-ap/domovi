@@ -1,0 +1,50 @@
+{
+  "slug": "dom-polde-eberl-jamski-izlake",
+  "name": "Dom Polde Eberl-Jamski Izlake",
+  "address": {
+    "street": "Izlake",
+    "number": "13",
+    "post_code": "1411",
+    "city": "Izlake"
+  },
+  "effective_date": "2025-12-01",
+  "room_pricing": [
+    {
+      "room_type": "Triposteljna soba",
+      "daily_rate": 22.58,
+      "monthly_rate": 686.82
+    },
+    {
+      "room_type": "Dvoposteljna soba",
+      "daily_rate": 23.77,
+      "monthly_rate": 723.01
+    },
+    {
+      "room_type": "Dvoposteljna soba z lastno kopalnico",
+      "daily_rate": 24.96,
+      "monthly_rate": 759.21
+    },
+    {
+      "room_type": "Enoposteljna soba",
+      "daily_rate": 26.15,
+      "monthly_rate": 795.4
+    },
+    {
+      "room_type": "Enoposteljna soba z lastnimi sanitarijami",
+      "daily_rate": 27.34,
+      "monthly_rate": 831.6
+    },
+    {
+      "room_type": "Enoposteljna soba z lastno kopalnico",
+      "daily_rate": 28.53,
+      "monthly_rate": 867.8
+    }
+  ],
+  "absence_deduction_daily": 4.78,
+  "pricing_page": "https://www.dso-izlake.si/uporabne-povezave/cenik.html",
+  "_metadata": {
+    "source": "https://www.dso-izlake.si/uporabne-povezave/cenik.html?_hash=9iHwJDON1%2Fv5TTZh7hSdn2wxG%2FqoJp76Kt%2Bv9Jf77Os%3D&ctx=a%3A1%3A%7Bs%3A2%3A%22id%22%3Bi%3A238%3B%7D&d=attachment&f=Cenik+storitev+nastanitve+in+prehrane+ter+dolgotrajne+oskrbe+od+1.12.2025+dalje.pdf&p=dokumenti%2Fceniki%2FCene+storitve+institucionalnega+varstva%2FCenik+storitev+nastanitve+in+prehrane+ter+dolgotrajne+oskrbe+od+1.12.2025+dalje.pdf",
+    "extractedAt": "2026-12-19T19:53:36.681Z",
+    "script": "extract-pricing-data.js"
+  }
+}

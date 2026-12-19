@@ -1,0 +1,55 @@
+{
+  "slug": "mavida-kranjska-gora",
+  "name": "Mavida Kranjska Gora",
+  "address": {
+    "street": "Čičare",
+    "number": "14",
+    "post_code": "4280",
+    "city": "Kranjska Gora"
+  },
+  "effective_date": "2025-12-01",
+  "room_pricing": [
+    {
+      "room_type": "Dvoposteljna soba s souporabo sanitarij",
+      "daily_rate": 25.71,
+      "monthly_rate": 782.02
+    },
+    {
+      "room_type": "Dvoposteljna soba z lastno kopalnico in dodatno opremo, brez balkona",
+      "daily_rate": 30.85,
+      "monthly_rate": 938.36
+    },
+    {
+      "room_type": "Dvoposteljna soba z lastno kopalnico, dodatno opremo in balkonom",
+      "daily_rate": 32.14,
+      "monthly_rate": 977.6
+    },
+    {
+      "room_type": "Enoposteljna soba z lastno kopalnico in dodatno opremo, brez balkona",
+      "daily_rate": 33.42,
+      "monthly_rate": 1016.54
+    },
+    {
+      "room_type": "Dvoposteljni apartma",
+      "daily_rate": 33.42,
+      "monthly_rate": 1016.54
+    },
+    {
+      "room_type": "Enoposteljna soba z lastno kopalnico, dodatno opremo in balkonom",
+      "daily_rate": 34.71,
+      "monthly_rate": 1055.77
+    },
+    {
+      "room_type": "Enoposteljni apartma",
+      "daily_rate": 35.99,
+      "monthly_rate": 1094.71
+    }
+  ],
+  "absence_deduction_daily": 4.5,
+  "pricing_page": "https://mavidagroup.eu/si/residence/mavida-residence-kranjska-gora/",
+  "_metadata": {
+    "source": "https://mavidagroup.eu/wp-content/uploads/2025/11/MAV_KRA_Cenik_po_DO_1_DEC_2025_CORR_072026.pdf",
+    "extractedAt": "2026-12-19T19:31:48.405Z",
+    "script": "extract-pricing-data.js"
+  }
+}

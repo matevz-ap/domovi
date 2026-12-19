@@ -24,6 +24,9 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Install antiword (for .doc price lists)
+        run: sudo apt-get update && sudo apt-get install -y antiword
+
       - name: Run pricing extraction script
         env:
           OPEN_ROUTER: ${{ secrets.OPEN_ROUTER }}

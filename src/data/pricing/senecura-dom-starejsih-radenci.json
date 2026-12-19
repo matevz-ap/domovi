@@ -1,0 +1,40 @@
+{
+  "slug": "senecura-dom-starejsih-radenci",
+  "name": "SeneCura Dom starejših Radenci",
+  "address": {
+    "street": "Zdraviliško naselje",
+    "number": "12",
+    "post_code": "9252",
+    "city": "Radenci"
+  },
+  "effective_date": "2025-12-01",
+  "room_pricing": [
+    {
+      "room_type": "Dvoposteljna soba",
+      "daily_rate": 25.71,
+      "monthly_rate": 782.02
+    },
+    {
+      "room_type": "Enoposteljna soba",
+      "daily_rate": 28.28,
+      "monthly_rate": 860.19
+    },
+    {
+      "room_type": "Enoposteljna soba z lastno kopalnico",
+      "daily_rate": 30.85,
+      "monthly_rate": 938.36
+    },
+    {
+      "room_type": "Garsonjera",
+      "daily_rate": 33.42,
+      "monthly_rate": 1016.54
+    }
+  ],
+  "absence_deduction_daily": 3.41,
+  "pricing_page": "https://radenci.senecura.si/ceniki/",
+  "_metadata": {
+    "source": "https://radenci.senecura.si/wp-content/uploads/sites/9/2025/12/Cenik-dolgotrajne-oskrbe-1.12.2025-Radenci.pdf",
+    "extractedAt": "2026-12-19T19:54:31.224Z",
+    "script": "extract-pricing-data.js"
+  }
+}

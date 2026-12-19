@@ -1,0 +1,50 @@
+{
+  "slug": "mavida-rogaska-slatina",
+  "name": "Mavida Rogaška Slatina",
+  "address": {
+    "street": "Celjska cesta",
+    "number": "11",
+    "post_code": "3250",
+    "city": "Rogaška Slatina"
+  },
+  "effective_date": "2025-12-01",
+  "room_pricing": [
+    {
+      "room_type": "Dvoposteljna soba brez kopalnice",
+      "daily_rate": 27.77,
+      "monthly_rate": 844.68
+    },
+    {
+      "room_type": "Dvoposteljna soba s souporabo sanitarij",
+      "daily_rate": 28.28,
+      "monthly_rate": 860.19
+    },
+    {
+      "room_type": "Dvoposteljna soba z lastno kopalnico",
+      "daily_rate": 30.85,
+      "monthly_rate": 938.36
+    },
+    {
+      "room_type": "Enoposteljna soba s souporabo kopalnice",
+      "daily_rate": 30.85,
+      "monthly_rate": 938.36
+    },
+    {
+      "room_type": "Enoposteljna soba z lastno kopalnico",
+      "daily_rate": 33.42,
+      "monthly_rate": 1016.54
+    },
+    {
+      "room_type": "Dvoposteljni apartma",
+      "daily_rate": 33.42,
+      "monthly_rate": 1016.54
+    }
+  ],
+  "absence_deduction_daily": 4.5,
+  "pricing_page": "https://mavidagroup.eu/si/residence/mavida-residence-rogaska-slatina/",
+  "_metadata": {
+    "source": "https://mavidagroup.eu/wp-content/uploads/2025/11/MAV_ROG_Cenik_po_DO_1_DEC_2025_CORR_072026.pdf",
+    "extractedAt": "2026-12-19T19:26:41.761Z",
+    "script": "extract-pricing-data.js"
+  }
+}

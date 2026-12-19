@@ -1,0 +1,55 @@
+{
+  "slug": "dom-petra-uzarja-trzic",
+  "name": "Dom Petra Uzarja Tržič",
+  "address": {
+    "street": "",
+    "number": "",
+    "post_code": "",
+    "city": "Tržič"
+  },
+  "effective_date": "2025-12-01",
+  "room_pricing": [
+    {
+      "room_type": "Dvoposteljna soba",
+      "daily_rate": 23.66,
+      "monthly_rate": 719.67
+    },
+    {
+      "room_type": "Dvoposteljna soba z lastnimi sanitarijami",
+      "daily_rate": 24.84,
+      "monthly_rate": 755.56
+    },
+    {
+      "room_type": "Dvoposteljna soba z lastno kopalnico",
+      "daily_rate": 24.84,
+      "monthly_rate": 755.56
+    },
+    {
+      "room_type": "Enoposteljna soba",
+      "daily_rate": 26.03,
+      "monthly_rate": 791.75
+    },
+    {
+      "room_type": "Enoposteljna soba z lastnimi sanitarijami",
+      "daily_rate": 27.21,
+      "monthly_rate": 827.65
+    },
+    {
+      "room_type": "Enoposteljna soba z lastno kopalnico",
+      "daily_rate": 28.4,
+      "monthly_rate": 863.84
+    },
+    {
+      "room_type": "Apartma",
+      "daily_rate": 30.76,
+      "monthly_rate": 935.63
+    }
+  ],
+  "absence_deduction_daily": null,
+  "pricing_page": "https://dputrzic.si/sprejem/ceniki/",
+  "_metadata": {
+    "source": "https://dputrzic.si/wp-content/uploads/2026/01/Cenik-storitev-nastanitve-in-prehrane-v-DPU-Trzic-od-1.12.2025.pdf",
+    "extractedAt": "2026-12-19T19:44:59.780Z",
+    "script": "extract-pricing-data.js"
+  }
+}

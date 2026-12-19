@@ -1,0 +1,70 @@
+{
+  "slug": "deos-center-starejsih-cerknica",
+  "name": "DEOS Center starejših Cerknica",
+  "address": {
+    "street": "Cesta pod Slivnico",
+    "number": "1",
+    "post_code": "1380",
+    "city": "Cerknica"
+  },
+  "effective_date": "2025-12-01",
+  "room_pricing": [
+    {
+      "room_type": "Dvoposteljna soba s souporabo kopalnice",
+      "daily_rate": 25.71,
+      "monthly_rate": 782.02
+    },
+    {
+      "room_type": "Dvoposteljna soba nadstandardne velikosti in dodatno opremo s souporabo kopalnice",
+      "daily_rate": 28.28,
+      "monthly_rate": 860.19
+    },
+    {
+      "room_type": "Dvoposteljna soba s kopalnico in dodatno opremo",
+      "daily_rate": 29.56,
+      "monthly_rate": 899.13
+    },
+    {
+      "room_type": "Enoposteljna soba s dodatno opremo s souporabo kopalnice",
+      "daily_rate": 29.56,
+      "monthly_rate": 899.13
+    },
+    {
+      "room_type": "Dvoposteljna soba s kopalnico, balkonom in dodatno opremo",
+      "daily_rate": 30.85,
+      "monthly_rate": 938.36
+    },
+    {
+      "room_type": "Enoposteljna soba nadstandardne velikosti in dodatno opremo s souporabo kopalnice",
+      "daily_rate": 30.85,
+      "monthly_rate": 938.36
+    },
+    {
+      "room_type": "Enoposteljna soba s kopalnico in dodatno opremo",
+      "daily_rate": 32.13,
+      "monthly_rate": 977.3
+    },
+    {
+      "room_type": "Enoposteljna soba s kopalnico, balkonom in dodatno opremo",
+      "daily_rate": 33.42,
+      "monthly_rate": 1016.54
+    },
+    {
+      "room_type": "Enoposteljna soba nadstandardne velikosti s kopalnico in dodatno opremo",
+      "daily_rate": 33.42,
+      "monthly_rate": 1016.54
+    },
+    {
+      "room_type": "Enoposteljna soba nadstandardne velikosti s kopalnico, balkonom in dodatno opremo",
+      "daily_rate": 34.71,
+      "monthly_rate": 1055.77
+    }
+  ],
+  "absence_deduction_daily": 3.5,
+  "pricing_page": "https://www.deos.si/cerknica/",
+  "_metadata": {
+    "source": "https://www.deos.si/wp-content/uploads/2025/12/03-CE-CENIK-DO-1.12.2025.pdf",
+    "extractedAt": "2026-12-19T19:53:12.626Z",
+    "script": "extract-pricing-data.js"
+  }
+}

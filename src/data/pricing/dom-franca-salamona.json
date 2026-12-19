@@ -1,0 +1,55 @@
+{
+  "slug": "dom-franca-salamona",
+  "name": "Dom Franca Salamona Trbovlje",
+  "address": {
+    "street": "",
+    "number": "",
+    "post_code": "",
+    "city": "Trbovlje"
+  },
+  "effective_date": "2025-12-01",
+  "room_pricing": [
+    {
+      "room_type": "Štiriposteljna soba",
+      "daily_rate": 21.51,
+      "monthly_rate": 654.27
+    },
+    {
+      "room_type": "Triposteljna soba",
+      "daily_rate": 22.7,
+      "monthly_rate": 690.47
+    },
+    {
+      "room_type": "Dvoposteljna soba",
+      "daily_rate": 23.9,
+      "monthly_rate": 726.97
+    },
+    {
+      "room_type": "Enoposteljna soba",
+      "daily_rate": 26.29,
+      "monthly_rate": 799.66
+    },
+    {
+      "room_type": "Enoposteljna soba z lastnimi sanitarijami",
+      "daily_rate": 27.49,
+      "monthly_rate": 836.16
+    },
+    {
+      "room_type": "Enoposteljna soba z lastno kopalnico",
+      "daily_rate": 28.68,
+      "monthly_rate": 872.36
+    },
+    {
+      "room_type": "Apartma",
+      "daily_rate": 31.07,
+      "monthly_rate": 945.06
+    }
+  ],
+  "absence_deduction_daily": 5.62,
+  "pricing_page": "https://www.dufs.eu/informacije/cenik/cenik-trbovlje/",
+  "_metadata": {
+    "source": "https://www.dufs.eu/wp-content/uploads/2026/04/cenik-DO-NASTANITEV-in-PREHRANA-1.12.2025.pdf",
+    "extractedAt": "2026-12-19T19:53:45.720Z",
+    "script": "extract-pricing-data.js"
+  }
+}

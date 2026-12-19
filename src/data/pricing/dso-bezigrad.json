@@ -1,0 +1,105 @@
+{
+  "slug": "dso-bezigrad",
+  "name": "Dom starejših občanov Bežigrad",
+  "address": {
+    "street": "Komanova ulica",
+    "number": "1",
+    "post_code": "",
+    "city": "Ljubljana"
+  },
+  "effective_date": "2025-12-01",
+  "room_pricing": [
+    {
+      "room_type": "Štiriposteljna soba z dodatno opremo",
+      "daily_rate": 20.38,
+      "monthly_rate": 619.9
+    },
+    {
+      "room_type": "Triposteljna soba z dodatno opremo",
+      "daily_rate": 21.52,
+      "monthly_rate": 654.57
+    },
+    {
+      "room_type": "Dvoposteljna soba s souporabo sanitarij",
+      "daily_rate": 22.58,
+      "monthly_rate": 686.82
+    },
+    {
+      "room_type": "Dvoposteljna soba s souporabo sanitarij, z dodatno opremo",
+      "daily_rate": 22.69,
+      "monthly_rate": 690.16
+    },
+    {
+      "room_type": "Dvoposteljna soba s sanitarijem, z dodatno opremo",
+      "daily_rate": 23.25,
+      "monthly_rate": 707.2
+    },
+    {
+      "room_type": "Dvoposteljna nadstandardna soba s souporabo sanitarij, z dodatno opremo",
+      "daily_rate": 23.25,
+      "monthly_rate": 707.2
+    },
+    {
+      "room_type": "Dvoposteljna soba z balkonom, s sanitarijem, z dodatno opremo",
+      "daily_rate": 23.82,
+      "monthly_rate": 724.53
+    },
+    {
+      "room_type": "Dvoposteljna soba s kopalnico, z dodatno opremo",
+      "daily_rate": 23.82,
+      "monthly_rate": 724.53
+    },
+    {
+      "room_type": "Enoposteljna soba s souporabo sanitarij",
+      "daily_rate": 24.84,
+      "monthly_rate": 755.56
+    },
+    {
+      "room_type": "Enoposteljna soba s souporabo sanitarij, z dodatno opremo",
+      "daily_rate": 25.05,
+      "monthly_rate": 761.95
+    },
+    {
+      "room_type": "Dvoposteljni apartma",
+      "daily_rate": 25.97,
+      "monthly_rate": 789.93
+    },
+    {
+      "room_type": "Enoposteljna soba z balkonom, s souporabo sanitarij, z dodatno opremo",
+      "daily_rate": 26.18,
+      "monthly_rate": 796.32
+    },
+    {
+      "room_type": "Enoposteljna soba s sanitarijem, z dodatno opremo",
+      "daily_rate": 26.18,
+      "monthly_rate": 796.32
+    },
+    {
+      "room_type": "Enoposteljna soba z balkonom, s sanitarijem, z dodatno opremo",
+      "daily_rate": 27.31,
+      "monthly_rate": 830.69
+    },
+    {
+      "room_type": "Enoposteljna soba s kopalnico in dodatno opremo",
+      "daily_rate": 27.31,
+      "monthly_rate": 830.69
+    },
+    {
+      "room_type": "Enoposteljna soba z balkonom, kopalnico, z dodatno opremo",
+      "daily_rate": 28.44,
+      "monthly_rate": 865.06
+    },
+    {
+      "room_type": "Enoposteljni apartma",
+      "daily_rate": 29.35,
+      "monthly_rate": 892.74
+    }
+  ],
+  "absence_deduction_daily": 3.86,
+  "pricing_page": "https://www.dsolj-bezigrad.si/splosne-informacije/ceniki/",
+  "_metadata": {
+    "source": "https://www.dsolj-bezigrad.si/wp-content/uploads/2017/05/cenik-nastanitve-prehrane-do-od-1-12-2025.pdf",
+    "extractedAt": "2026-12-19T19:53:06.206Z",
+    "script": "extract-pricing-data.js"
+  }
+}

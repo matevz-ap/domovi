@@ -1,0 +1,70 @@
+{
+  "slug": "deos-center-starejsih-horjul",
+  "name": "DEOS Center starejših Horjul",
+  "address": {
+    "street": "Slovenska cesta",
+    "number": "17",
+    "post_code": "1354",
+    "city": "Horjul"
+  },
+  "effective_date": "2025-12-01",
+  "room_pricing": [
+    {
+      "room_type": "Dvoposteljna soba s souporabo kopalnice",
+      "daily_rate": 25.71,
+      "monthly_rate": 782.02
+    },
+    {
+      "room_type": "Triposteljna soba nadstandardne velikosti z balkonom in dodatno opremo",
+      "daily_rate": 28.28,
+      "monthly_rate": 860.19
+    },
+    {
+      "room_type": "Dvoposteljna soba s kopalnico in dodatno opremo",
+      "daily_rate": 29.56,
+      "monthly_rate": 899.13
+    },
+    {
+      "room_type": "Dvoposteljna soba nadstandardne velikosti s kopalnico in dodatno opremo",
+      "daily_rate": 30.85,
+      "monthly_rate": 938.36
+    },
+    {
+      "room_type": "Dvoposteljna soba s kopalnico, balkonom in dodatno opremo",
+      "daily_rate": 30.85,
+      "monthly_rate": 938.36
+    },
+    {
+      "room_type": "Dvoposteljna soba nadstandardne velikosti s kopalnico, balkonom in dodatno opremo",
+      "daily_rate": 32.13,
+      "monthly_rate": 977.3
+    },
+    {
+      "room_type": "Enoposteljna soba s kopalnico in dodatno opremo",
+      "daily_rate": 32.13,
+      "monthly_rate": 977.3
+    },
+    {
+      "room_type": "Enoposteljna soba s kopalnico, balkonom in dodatno opremo",
+      "daily_rate": 33.42,
+      "monthly_rate": 1016.54
+    },
+    {
+      "room_type": "Enoposteljna soba nadstandardne velikosti s kopalnico in dodatno opremo",
+      "daily_rate": 33.42,
+      "monthly_rate": 1016.54
+    },
+    {
+      "room_type": "Enoposteljna soba nadstandardne velikosti s kopalnico, balkonom in dodatno opremo",
+      "daily_rate": 34.71,
+      "monthly_rate": 1055.77
+    }
+  ],
+  "absence_deduction_daily": 3.5,
+  "pricing_page": "https://www.deos.si/horjul/",
+  "_metadata": {
+    "source": "https://www.deos.si/wp-content/uploads/2025/12/05-HO-CENIK-DO-1.12.2025.pdf",
+    "extractedAt": "2026-12-19T19:53:27.773Z",
+    "script": "extract-pricing-data.js"
+  }
+}

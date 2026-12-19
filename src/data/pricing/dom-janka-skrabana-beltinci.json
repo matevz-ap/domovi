@@ -1,0 +1,40 @@
+{
+  "slug": "dom-janka-skrabana-beltinci",
+  "name": "Dom Janka Škrabana Beltinci",
+  "address": {
+    "street": "Mladinska ulica",
+    "number": "1A",
+    "post_code": "9231",
+    "city": "Beltinci"
+  },
+  "effective_date": "2025-12-01",
+  "room_pricing": [
+    {
+      "room_type": "Dvoposteljna soba z lastno kopalnico",
+      "daily_rate": 26.99,
+      "monthly_rate": 820.95
+    },
+    {
+      "room_type": "Dvoposteljna soba z lastno kopalnico in balkonom",
+      "daily_rate": 27.64,
+      "monthly_rate": 840.73
+    },
+    {
+      "room_type": "Enoposteljna soba z lastno kopalnico",
+      "daily_rate": 30.85,
+      "monthly_rate": 938.36
+    },
+    {
+      "room_type": "Enoposteljna soba z lastno kopalnico in balkonom",
+      "daily_rate": 32.13,
+      "monthly_rate": 977.3
+    }
+  ],
+  "absence_deduction_daily": 4.56,
+  "pricing_page": "https://www.domjankaskrabana.com/index.php/cenik/cenik-oskrbe-2",
+  "_metadata": {
+    "source": "https://www.domjankaskrabana.com/images/dokumenti/Ceniki/Dolgotrajna_oskrba/ZCM-DO-NP_CENIK_od_1dec2025.pdf",
+    "extractedAt": "2026-12-19T19:54:15.901Z",
+    "script": "extract-pricing-data.js"
+  }
+}
