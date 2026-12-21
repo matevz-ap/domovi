@@ -1,0 +1,91 @@
+<a href="/zasebnost/" class="mt-4 mr-4 inline-block text-sm underline underline-offset-4">Obvestilo o zasebnosti</a>
+<button hidden id="analytics-settings" aria-controls="analytics-panel" class="mt-4 cursor-pointer text-sm underline underline-offset-4">
+  Nastavitve zasebnosti
+</button>
+<section hidden id="analytics-panel" aria-labelledby="analytics-heading"
+  class="fixed inset-x-3 bottom-3 z-50 max-h-[75dvh] max-w-md overflow-auto rounded-xl border border-border bg-background p-5 text-sm text-foreground shadow-lg sm:left-auto sm:right-6 sm:bottom-6">
+  <h2 id="analytics-heading" tabindex="-1" class="text-lg font-semibold">Merjenje obiska</h2>
+  <p class="mt-2">Ali dovolite, da z orodjem Umami merimo obiske posameznih strani? Spletno mesto lahko v celoti uporabljate tudi brez privolitve.</p>
+  <details class="mt-3">
+    <summary class="cursor-pointer underline underline-offset-4">Kako obdelujemo podatke?</summary>
+    <p class="mt-2">Če privolite, strežniku analytics.mapsoft.net pošljemo domeno in pot obiskane strani brez iskalnih parametrov in oznak za #. Strežnik ob povezavi prejme tudi naslov IP in podatke o brskalniku.</p>
+    <p class="mt-2">Izbiro si v tem brskalniku zapomnimo za 180 dni. Privolitev lahko kadar koli prekličete v nastavitvah zasebnosti na dnu strani. Preklic velja za prihodnje obiske.</p>
+  </details>
+  <a href="/zasebnost/" class="mt-2 inline-block underline underline-offset-4">Obvestilo o zasebnosti</a>
+  <p id="analytics-status" class="mt-2" role="status"></p>
+  <div class="mt-4 grid grid-cols-2 gap-3">
+    <button id="analytics-deny" class="cursor-pointer rounded-lg border border-current p-2 hover:bg-muted">Zavrni</button>
+    <button id="analytics-allow" class="cursor-pointer rounded-lg border border-current p-2 hover:bg-muted">Dovoli</button>
+  </div>
+</section>
+
+<script>
+  const key = "domovi.analytics.v1";
+  const website = "139e2bf6-efd2-4acd-87b7-84628740c0f2";
+  const settings = document.getElementById("analytics-settings")!;
+  const panel = document.getElementById("analytics-panel")!;
+  const status = document.getElementById("analytics-status")!;
+  const deny = document.getElementById("analytics-deny")!;
+  let requested = false;
+  let revoked = false;
+
+  function choice() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(key) ?? "null");
+      if (saved?.expires > Date.now() && typeof saved.allowed === "boolean") return saved.allowed;
+    } catch { /* Missing or inaccessible storage means no consent. */ }
+    return undefined;
+  }
+
+  function refresh() {
+    const allowed = choice();
+    const privacyPage = location.pathname.replace(/\/$/, "") === "/zasebnost";
+    panel.hidden = privacyPage || allowed !== undefined;
+    deny.textContent = allowed ? "Prekliči privolitev" : "Zavrni";
+    status.textContent = allowed === undefined ? "" : allowed ? "Merjenje ste dovolili." : "Merjenje ste zavrnili.";
+    if (privacyPage || !allowed || revoked || requested) return;
+    if (navigator.doNotTrack === "1" || navigator.doNotTrack === "yes") return;
+    requested = true;
+    const script = document.createElement("script");
+    script.src = "https://analytics.mapsoft.net/script.js";
+    script.defer = true;
+    script.referrerPolicy = "no-referrer";
+    script.dataset.websiteId = website;
+    script.dataset.doNotTrack = "true";
+    script.dataset.excludeSearch = "true";
+    script.dataset.excludeHash = "true";
+    // One explicit pageview prevents history events from tracking after withdrawal.
+    script.dataset.autoTrack = "false";
+    script.onload = () => {
+      if (revoked || !choice()) return;
+      const { umami } = window as Window & { umami?: { track(data: Record<string, string>): void } };
+      umami?.track({ website, hostname: location.hostname, url: location.pathname });
+    };
+    document.head.append(script);
+  }
+
+  function save(allowed: boolean) {
+    revoked = !allowed;
+    try {
+      localStorage.setItem(key, JSON.stringify({ allowed, expires: Date.now() + 180 * 86400000 }));
+    } catch {
+      status.textContent = "Izbire ni mogoče shraniti. Merjenje je izklopljeno za to stran.";
+      return;
+    }
+    refresh();
+    if (panel.contains(document.activeElement)) settings.focus();
+  }
+
+  settings.hidden = false;
+  settings.onclick = () => {
+    refresh();
+    panel.hidden = false;
+    document.getElementById("analytics-heading")!.focus();
+  };
+  deny.onclick = () => save(false);
+  document.getElementById("analytics-allow")!.onclick = () => save(true);
+  window.addEventListener("storage", (event) => {
+    if (event.key === key || event.key === null) refresh();
+  });
+  refresh();
+</script>

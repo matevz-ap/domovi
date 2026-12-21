@@ -1,0 +1,27 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import SiteFooter from "@/components/SiteFooter.astro";
+---
+
+<Layout title="Obvestilo o zasebnosti — domovi" description="Kako merimo obisk spletnega mesta domovi.mapsoft.net, katere podatke obdelujemo in kako lahko spremenite svojo izbiro.">
+  <main class="mx-auto max-w-3xl px-5 py-12 leading-7 sm:py-20 [&_a]:underline [&_a]:underline-offset-4 [&_h2]:mt-9 [&_h2]:text-xl [&_h2]:font-semibold [&_p]:mt-3">
+    <a href="/">← Nazaj na pregled domov</a>
+    <h1 class="mt-8 text-3xl font-semibold tracking-tight sm:text-4xl">Obvestilo o zasebnosti</h1>
+    <p>Spletno mesto domovi.mapsoft.net lahko uporabljate brez privolitve v merjenje obiska. Na tej strani obiska ne merimo.</p>
+
+    <h2>Delovanje spletnega mesta</h2>
+    <p>Spletno mesto gostuje na GitHub Pages. Ob obisku GitHub prejme tehnične podatke o zahtevi in beleži naslov IP zaradi varnosti. Naš zakoniti interes je zagotavljanje varnega in zanesljivega dostopa do spletnega mesta. Podrobnosti o hrambi in prenosih podatkov izven Evropskega gospodarskega prostora so v <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHubovem obvestilu o zasebnosti</a>.</p>
+
+    <h2>Merjenje obiska z orodjem Umami</h2>
+    <p>Če privolite, štejemo oglede posameznih strani, da ugotovimo, katere informacije so obiskovalcem najbolj koristne. Umami gostimo na lastnem strežniku v Nemčiji na naslovu analytics.mapsoft.net. Za merjenje ne uporabljamo piškotkov. Če je v brskalniku vklopljena možnost »Do Not Track«, merjenja ne zaženemo.</p>
+    <p>Brskalnik pošlje oznako spletnega mesta, domeno in pot obiskane strani brez poizvedbenih parametrov in dela za znakom #. Strežnik ob povezavi prejme tudi naslov IP in podatke o brskalniku. Umami lahko iz njih oceni približno lokacijo in prepozna vrsto naprave.</p>
+    <p>Umami za povezovanje ogledov ustvari začasno oznako iz naslova IP, podatkov o brskalniku, oznake spletnega mesta in vrednosti, ki se občasno spremeni. Naslova IP ne shrani v analitični zapis seje. Strežniški dnevniki ga lahko vsebujejo. Analitični zapisi ostanejo v zbirki do izbrisa. Sprememba začasne oznake jih ne izbriše.</p>
+
+    <h2>Kako spremenite izbiro</h2>
+    <p>V lokalno shrambo brskalnika shranimo vašo izbiro in datum izteka. Izbiro upoštevamo 180 dni. Kadar koli jo lahko spremenite z gumbom »Nastavitve zasebnosti« na dnu strani. Preklic ustavi nadaljnje merjenje in ne vpliva na zakonitost obdelave pred preklicem.</p>
+
+    <h2>Vaše pravice</h2>
+    <p>Glede na okoliščine lahko zahtevate dostop do osebnih podatkov, popravek, izbris, omejitev obdelave ali prenosljivost podatkov. Obdelavi na podlagi zakonitega interesa lahko ugovarjate. Pritožbo lahko vložite pri <a href="https://www.ip-rs.si/">Informacijskem pooblaščencu Republike Slovenije</a>.</p>
+  </main>
+  <SiteFooter />
+</Layout>

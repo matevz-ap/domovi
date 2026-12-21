@@ -1,4 +1,5 @@
 ---
+import AnalyticsConsent from "./AnalyticsConsent.astro";
 import { extractedAt, source } from "@/lib/data";
 const updated = new Date(extractedAt).toLocaleString("sl-SI", {
   dateStyle: "long",
@@ -14,6 +15,7 @@ const updated = new Date(extractedAt).toLocaleString("sl-SI", {
       <p class="mt-4 max-w-sm text-sm leading-relaxed opacity-70">
         Neodvisen pregled razpoložljivosti domov za starejše v Sloveniji. Podatki se vsak dan samodejno pridobijo iz javnega vira in so lahko netočni ali zastareli, zato jih pred odločitvijo preverite neposredno pri domu.
       </p>
+      <AnalyticsConsent />
     </div>
     <div class="text-sm">
       <p class="font-mono text-[0.7rem] uppercase tracking-[0.18em] opacity-60">Vir</p>
