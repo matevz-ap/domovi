@@ -6,12 +6,16 @@
   class="fixed inset-x-3 bottom-3 z-50 max-h-[75dvh] max-w-md overflow-auto rounded-xl border border-border bg-background p-5 text-sm text-foreground shadow-lg sm:left-auto sm:right-6 sm:bottom-6">
   <h2 id="analytics-heading" tabindex="-1" class="text-lg font-semibold">Merjenje obiska</h2>
   <p class="mt-2">Ali dovolite, da z orodjem Umami merimo obiske posameznih strani? Spletno mesto lahko v celoti uporabljate tudi brez privolitve.</p>
-  <details class="mt-3">
-    <summary class="cursor-pointer underline underline-offset-4">Kako obdelujemo podatke?</summary>
+  <div class="mt-3 flex items-center justify-between gap-2">
+    <button id="analytics-toggle" aria-expanded="false" aria-controls="analytics-details" class="group flex cursor-pointer items-center gap-1 underline underline-offset-4">
+      <span aria-hidden="true" class="group-aria-expanded:rotate-90">▸</span> Podrobnosti
+    </button>
+    <a href="/zasebnost/" class="underline underline-offset-4">Obvestilo o zasebnosti</a>
+  </div>
+  <div hidden id="analytics-details">
     <p class="mt-2">Če privolite, strežniku analytics.mapsoft.net pošljemo domeno in pot obiskane strani brez iskalnih parametrov in oznak za #. Strežnik ob povezavi prejme tudi naslov IP in podatke o brskalniku.</p>
     <p class="mt-2">Izbiro si v tem brskalniku zapomnimo za 180 dni. Privolitev lahko kadar koli prekličete v nastavitvah zasebnosti na dnu strani. Preklic velja za prihodnje obiske.</p>
-  </details>
-  <a href="/zasebnost/" class="mt-2 inline-block underline underline-offset-4">Obvestilo o zasebnosti</a>
+  </div>
   <p id="analytics-status" class="mt-2" role="status"></p>
   <div class="mt-4 grid grid-cols-2 gap-3">
     <button id="analytics-deny" class="cursor-pointer rounded-lg border border-current p-2 hover:bg-muted">Zavrni</button>
@@ -75,6 +79,13 @@
     refresh();
     if (panel.contains(document.activeElement)) settings.focus();
   }
+
+  const toggle = document.getElementById("analytics-toggle")!;
+  const details = document.getElementById("analytics-details")!;
+  toggle.onclick = () => {
+    details.hidden = !details.hidden;
+    toggle.setAttribute("aria-expanded", String(!details.hidden));
+  };
 
   settings.hidden = false;
   settings.onclick = () => {
