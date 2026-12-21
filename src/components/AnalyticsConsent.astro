@@ -44,7 +44,7 @@
   function refresh() {
     const allowed = choice();
     const privacyPage = location.pathname.replace(/\/$/, "") === "/zasebnost";
-    panel.hidden = privacyPage || allowed !== undefined;
+    panel.hidden = true;
     deny.textContent = allowed ? "Prekliči privolitev" : "Zavrni";
     status.textContent = allowed === undefined ? "" : allowed ? "Merjenje ste dovolili." : "Merjenje ste zavrnili.";
     if (privacyPage || !allowed || revoked || requested) return;
@@ -68,8 +68,6 @@
     document.head.append(script);
   }
 
-  let openedFromFooter = false;
-
   function save(allowed: boolean) {
     revoked = !allowed;
     try {
@@ -79,8 +77,7 @@
       return;
     }
     refresh();
-    if (openedFromFooter) settings.focus({ preventScroll: true });
-    openedFromFooter = false;
+    settings.focus({ preventScroll: true });
   }
 
   const toggle = document.getElementById("analytics-toggle")!;
@@ -92,7 +89,6 @@
 
   settings.hidden = false;
   settings.onclick = () => {
-    openedFromFooter = true;
     refresh();
     panel.hidden = false;
     document.getElementById("analytics-heading")!.focus({ preventScroll: true });
