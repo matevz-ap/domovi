@@ -1,54 +1,31 @@
 <a href="/zasebnost/" class="mt-4 mr-4 inline-block text-sm underline underline-offset-4">Obvestilo o zasebnosti</a>
-<button hidden id="analytics-settings" aria-controls="analytics-panel" class="mt-4 cursor-pointer text-sm underline underline-offset-4">
-  Nastavitve zasebnosti
-</button>
-<section hidden id="analytics-panel" aria-labelledby="analytics-heading"
-  class="fixed inset-x-3 bottom-3 z-50 max-h-[75dvh] max-w-md overflow-auto rounded-xl border border-border bg-background p-5 text-sm text-foreground shadow-lg sm:left-auto sm:right-6 sm:bottom-6">
-  <h2 id="analytics-heading" tabindex="-1" class="text-lg font-semibold">Merjenje obiska</h2>
-  <p class="mt-2">Ali dovolite, da z orodjem Umami merimo obiske posameznih strani? Spletno mesto lahko v celoti uporabljate tudi brez privolitve.</p>
-  <div class="mt-3 flex items-center justify-between gap-2">
-    <button id="analytics-toggle" aria-expanded="false" aria-controls="analytics-details" class="group flex cursor-pointer items-center gap-1 underline underline-offset-4">
-      <span aria-hidden="true" class="group-aria-expanded:rotate-90">▸</span> Podrobnosti
-    </button>
-    <a href="/zasebnost/" class="underline underline-offset-4">Obvestilo o zasebnosti</a>
-  </div>
-  <div hidden id="analytics-details">
-    <p class="mt-2">Če privolite, strežniku analytics.mapsoft.net pošljemo domeno in pot obiskane strani brez iskalnih parametrov in oznak za #. Strežnik ob povezavi prejme tudi naslov IP in podatke o brskalniku.</p>
-    <p class="mt-2">Izbiro si v tem brskalniku zapomnimo za 180 dni. Privolitev lahko kadar koli prekličete v nastavitvah zasebnosti na dnu strani. Preklic velja za prihodnje obiske.</p>
-  </div>
-  <p id="analytics-status" class="mt-2" role="status"></p>
-  <div class="mt-4 grid grid-cols-2 gap-3">
-    <button id="analytics-deny" class="cursor-pointer rounded-lg border border-current p-2 hover:bg-muted">Zavrni</button>
-    <button id="analytics-allow" class="cursor-pointer rounded-lg border border-current p-2 hover:bg-muted">Dovoli</button>
-  </div>
-</section>
+<button hidden id="analytics-settings" class="mt-4 cursor-pointer text-sm underline underline-offset-4"></button>
+<span id="analytics-status" role="status" class="text-sm"></span>
 
 <script>
   const key = "domovi.analytics.v1";
   const website = "139e2bf6-efd2-4acd-87b7-84628740c0f2";
   const settings = document.getElementById("analytics-settings")!;
-  const panel = document.getElementById("analytics-panel")!;
   const status = document.getElementById("analytics-status")!;
-  const deny = document.getElementById("analytics-deny")!;
+  const dnt = ["1", "yes"].includes(navigator.doNotTrack);
   let requested = false;
-  let revoked = false;
 
-  function choice() {
+  function enabled() {
+    if (dnt) return false;
     try {
-      const saved = JSON.parse(localStorage.getItem(key) ?? "null");
-      if (saved?.expires > Date.now() && typeof saved.allowed === "boolean") return saved.allowed;
-    } catch { /* Missing or inaccessible storage means no consent. */ }
-    return undefined;
+      // Respect refusals made under the previous consent banner, too.
+      return JSON.parse(localStorage.getItem(key) ?? "null")?.allowed !== false;
+    } catch {
+      return false;
+    }
   }
 
   function refresh() {
-    const allowed = choice();
-    const privacyPage = location.pathname.replace(/\/$/, "") === "/zasebnost";
-    panel.hidden = true;
-    deny.textContent = allowed ? "Prekliči privolitev" : "Zavrni";
-    status.textContent = allowed === undefined ? "" : allowed ? "Merjenje ste dovolili." : "Merjenje ste zavrnili.";
-    if (privacyPage || !allowed || revoked || requested) return;
-    if (navigator.doNotTrack === "1" || navigator.doNotTrack === "yes") return;
+    const allowed = enabled();
+    settings.hidden = dnt;
+    settings.textContent = allowed ? "Izklopi merjenje obiska" : "Vklopi merjenje obiska";
+    status.textContent = dnt ? "Merjenje je izklopljeno (Do Not Track)." : "";
+    if (!allowed || requested || location.pathname.replace(/\/$/, "") === "/zasebnost") return;
     requested = true;
     const script = document.createElement("script");
     script.src = "https://analytics.mapsoft.net/script.js";
@@ -61,40 +38,24 @@
     // One explicit pageview prevents history events from tracking after withdrawal.
     script.dataset.autoTrack = "false";
     script.onload = () => {
-      if (revoked || !choice()) return;
+      if (!enabled()) return;
       const { umami } = window as Window & { umami?: { track(data: Record<string, string>): void } };
       umami?.track({ website, hostname: location.hostname, url: location.pathname });
     };
     document.head.append(script);
   }
 
-  function save(allowed: boolean) {
-    revoked = !allowed;
-    try {
-      localStorage.setItem(key, JSON.stringify({ allowed, expires: Date.now() + 180 * 86400000 }));
-    } catch {
-      status.textContent = "Izbire ni mogoče shraniti. Merjenje je izklopljeno za to stran.";
-      return;
-    }
-    refresh();
-    settings.focus({ preventScroll: true });
-  }
-
-  const toggle = document.getElementById("analytics-toggle")!;
-  const details = document.getElementById("analytics-details")!;
-  toggle.onclick = () => {
-    details.hidden = !details.hidden;
-    toggle.setAttribute("aria-expanded", String(!details.hidden));
-  };
-
-  settings.hidden = false;
   settings.onclick = () => {
-    refresh();
-    panel.hidden = false;
-    document.getElementById("analytics-heading")!.focus({ preventScroll: true });
+    try {
+      if (enabled()) localStorage.setItem(key, JSON.stringify({ allowed: false }));
+      else localStorage.removeItem(key);
+      refresh();
+      status.textContent = enabled() ? "Merjenje je vklopljeno." : "Merjenje je izklopljeno.";
+    } catch {
+      status.textContent = "Izbire ni mogoče shraniti.";
+    }
   };
-  deny.onclick = () => save(false);
-  document.getElementById("analytics-allow")!.onclick = () => save(true);
+  window.addEventListener("pageshow", refresh);
   window.addEventListener("storage", (event) => {
     if (event.key === key || event.key === null) refresh();
   });
