@@ -1,6 +1,7 @@
 import fs from "fs";
 import path from "path";
 import { fileURLToPath } from "url";
+import { normalizeReport, validateReport } from "./normalize-report.js";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -81,7 +82,8 @@ async function extractDataWithOpenRouter() {
 
 async function main() {
   try {
-    const extractedData = await extractDataWithOpenRouter();
+    const extractedData = normalizeReport(await extractDataWithOpenRouter());
+    validateReport(extractedData);
 
     const output = {
       ...extractedData,

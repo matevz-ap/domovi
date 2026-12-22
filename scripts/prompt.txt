@@ -36,4 +36,6 @@ Return ONLY valid JSON with this exact structure:
   }
 }
 
+Homes with several units appear in the PDF as a parent row (e.g. "4 J Dom Danice Vogrinec Maribor 809") followed by unit rows (e.g. "4/1 - Enota Pobrežje - sedež zavoda"). Keep that structure exactly as printed: output the parent row with its integer id, then each unit row with its id as a string like "4/1" and its name as printed, including the leading "- ". Never leave a name empty or as just "-": if a unit's name is unreadable, copy it from the PDF text as best you can. Use null for any empty cell.
+
 Extract EVERY region and EVERY facility. Do not skip any pages or data.

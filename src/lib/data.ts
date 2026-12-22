@@ -4,7 +4,7 @@ import pricingSourcesRaw from "../../scripts/pricing-sources.json";
 export type FacilityType = "J" | "Z" | "P";
 
 export interface Facility {
-  id: number;
+  id: number | string;
   type: FacilityType;
   name: string;
   capacity: number;
@@ -286,10 +286,12 @@ export const slugify = (s: string) =>
     .replace(/^-+|-+$/g, "");
 
 const usedSlugs = new Set<string>();
-const uniqueSlug = (name: string, region: string) => {
-  let slug = slugify(name);
+const uniqueSlug = (name: string, region: string, id: number | string) => {
+  // A blank or punctuation-only name would give an empty slug and break the /dom/[slug] routes.
+  const base = slugify(name) || `dom-${slugify(region)}-${slugify(String(id))}`;
+  let slug = base;
   if (usedSlugs.has(slug)) slug = `${slug}-${slugify(region)}`;
-  for (let i = 2; usedSlugs.has(slug); i++) slug = `${slugify(name)}-${i}`;
+  for (let i = 2; usedSlugs.has(slug); i++) slug = `${base}-${i}`;
   usedSlugs.add(slug);
   return slug;
 };
@@ -298,7 +300,7 @@ export const facilities: FacilityRow[] = regions.flatMap((r) =>
   r.facilities.map((f) => ({
     ...f,
     region: titleCase(r.name),
-    slug: uniqueSlug(f.name, r.name),
+    slug: uniqueSlug(f.name, r.name, f.id),
     key: `${r.name}:${f.id}`,
     pressure:
       typeof f.activeApplications === "number" && f.capacity > 0

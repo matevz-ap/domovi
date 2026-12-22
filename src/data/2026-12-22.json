@@ -254,27 +254,18 @@
         "name": "KRANJ",
         "facilities": [
           {
-            "id": 1,
+            "id": 1.1,
             "type": "Z",
-            "name": "Mavida domovi d.o.o.",
-            "capacity": 291,
-            "freeSpots": null,
-            "registeredApplications": null,
-            "activeApplications": null
-          },
-          {
-            "id": "1/1",
-            "type": "Z",
-            "name": "- Podružnica Kranjska Gora",
+            "name": "Mavida domovi d.o.o. - Podružnica Kranjska Gora",
             "capacity": 134,
             "freeSpots": 0,
             "registeredApplications": 395,
             "activeApplications": 350
           },
           {
-            "id": "1/2",
+            "id": 1.2,
             "type": "Z",
-            "name": "- Podružnica Šenčur",
+            "name": "Mavida domovi d.o.o. - Podružnica Šenčur",
             "capacity": 157,
             "freeSpots": 0,
             "registeredApplications": 1387,
@@ -310,7 +301,7 @@
           {
             "id": 5,
             "type": "J",
-            "name": "Dom starejših občanov Preddvor, Enota Preddvor - sedež zavoda",
+            "name": "Dom starejših občanov Preddvor, Enota Preddvor",
             "capacity": 187,
             "freeSpots": 0,
             "registeredApplications": 1486,
@@ -324,24 +315,6 @@
             "freeSpots": 0,
             "registeredApplications": 1875,
             "activeApplications": 780
-          },
-          {
-            "id": "6/1",
-            "type": "J",
-            "name": "-",
-            "capacity": 222,
-            "freeSpots": null,
-            "registeredApplications": null,
-            "activeApplications": null
-          },
-          {
-            "id": "6/2",
-            "type": "J",
-            "name": "- Enota Naklo",
-            "capacity": 51,
-            "freeSpots": null,
-            "registeredApplications": null,
-            "activeApplications": null
           },
           {
             "id": 7,
@@ -406,36 +379,27 @@
             "activeApplications": 389
           },
           {
-            "id": 2,
+            "id": 2.1,
             "type": "J",
-            "name": "Dom upokojencev in oskrbovancev Impoljca, Sevnica",
-            "capacity": 556,
-            "freeSpots": null,
-            "registeredApplications": null,
-            "activeApplications": null
-          },
-          {
-            "id": "2/1",
-            "type": "J",
-            "name": "- Enota Brežice",
+            "name": "Dom upokojencev in oskrbovancev Impoljca, Sevnica - Enota Brežice",
             "capacity": 156,
             "freeSpots": 0,
             "registeredApplications": 328,
             "activeApplications": 318
           },
           {
-            "id": "2/2",
+            "id": 2.2,
             "type": "J",
-            "name": "- Enota Impoljca - sedež zavoda",
+            "name": "Dom upokojencev in oskrbovancev Impoljca, Sevnica - Enota Impoljca",
             "capacity": 305,
             "freeSpots": 0,
             "registeredApplications": 649,
             "activeApplications": 583
           },
           {
-            "id": "2/3",
+            "id": 2.3,
             "type": "J",
-            "name": "- Enota Sevnica",
+            "name": "Dom upokojencev in oskrbovancev Impoljca, Sevnica - Enota Sevnica",
             "capacity": 95,
             "freeSpots": 0,
             "registeredApplications": 282,
@@ -495,24 +459,6 @@
             "activeApplications": 1254
           },
           {
-            "id": "3/1",
-            "type": "J",
-            "name": "- Enota Grosuplje - sedež zavoda",
-            "capacity": 187,
-            "freeSpots": null,
-            "registeredApplications": null,
-            "activeApplications": null
-          },
-          {
-            "id": "3/2",
-            "type": "J",
-            "name": "- Enota Loški potok",
-            "capacity": 60,
-            "freeSpots": null,
-            "registeredApplications": null,
-            "activeApplications": null
-          },
-          {
             "id": 4,
             "type": "J",
             "name": "Dom starejših Hrastnik",
@@ -522,54 +468,36 @@
             "activeApplications": 15
           },
           {
-            "id": 5,
+            "id": 5.1,
             "type": "Z",
-            "name": "DOM UPOKOJENCEV IDRIJA",
-            "capacity": 295,
-            "freeSpots": null,
-            "registeredApplications": null,
-            "activeApplications": null
-          },
-          {
-            "id": "5/1",
-            "type": "Z",
-            "name": "- Enota Idrija - sedež zavoda",
+            "name": "DOM UPOKOJENCEV IDRIJA - Enota Idrija",
             "capacity": 153,
             "freeSpots": 0,
             "registeredApplications": 737,
             "activeApplications": 528
           },
           {
-            "id": "5/2",
+            "id": 5.2,
             "type": "Z",
-            "name": "- Enota Marof",
+            "name": "DOM UPOKOJENCEV IDRIJA - Enota Marof",
             "capacity": 142,
             "freeSpots": 0,
             "registeredApplications": 213,
             "activeApplications": 107
           },
           {
-            "id": 6,
+            "id": 6.1,
             "type": "Z",
-            "name": "SVZ Vitadom",
-            "capacity": 294,
-            "freeSpots": null,
-            "registeredApplications": null,
-            "activeApplications": null
-          },
-          {
-            "id": "6/1",
-            "type": "Z",
-            "name": "- PE Dom za starejše Bor, Črni vrh na Idrijo",
+            "name": "SVZ Vitadom - PE Dom za starejše Bor, Črni vrh na Idrijo",
             "capacity": 138,
             "freeSpots": 0,
             "registeredApplications": 749,
             "activeApplications": 66
           },
           {
-            "id": "6/2",
+            "id": 6.2,
             "type": "Z",
-            "name": "- PE DSO Škofljica",
+            "name": "SVZ Vitadom - PE DSO Škofljica",
             "capacity": 156,
             "freeSpots": 0,
             "registeredApplications": 1053,
@@ -648,27 +576,18 @@
             "activeApplications": 1086
           },
           {
-            "id": 15,
+            "id": 15.1,
             "type": "J",
-            "name": "Dom starejših občanov Ljubljana Vič-Rudnik",
-            "capacity": 570,
-            "freeSpots": null,
-            "registeredApplications": null,
-            "activeApplications": null
-          },
-          {
-            "id": "15/1",
-            "type": "J",
-            "name": "- Enota Bokalci, sedež zavoda",
+            "name": "Dom starejših občanov Ljubljana Vič-Rudnik - Enota Bokalci",
             "capacity": 378,
             "freeSpots": 0,
             "registeredApplications": 2997,
             "activeApplications": 1727
           },
           {
-            "id": "15/2",
+            "id": 15.2,
             "type": "J",
-            "name": "- Enota Kolezija",
+            "name": "Dom starejših občanov Ljubljana Vič-Rudnik - Enota Kolezija",
             "capacity": 192,
             "freeSpots": 0,
             "registeredApplications": 2231,
@@ -684,63 +603,54 @@
             "activeApplications": 1101
           },
           {
-            "id": 17,
+            "id": 17.1,
             "type": "Z",
-            "name": "DEOS Ljubljana",
-            "capacity": 1026,
-            "freeSpots": null,
-            "registeredApplications": null,
-            "activeApplications": null
-          },
-          {
-            "id": "17/1",
-            "type": "Z",
-            "name": "- PE Center starejših Cerknica",
+            "name": "DEOS Ljubljana - PE Center starejših Cerknica",
             "capacity": 157,
             "freeSpots": 0,
             "registeredApplications": 833,
             "activeApplications": 5
           },
           {
-            "id": "17/2",
+            "id": 17.2,
             "type": "Z",
-            "name": "- PE Center starejših Trnovo, Ljubljana",
+            "name": "DEOS Ljubljana - PE Center starejših Trnovo, Ljubljana",
             "capacity": 157,
             "freeSpots": 0,
             "registeredApplications": 2494,
             "activeApplications": 447
           },
           {
-            "id": "17/3",
+            "id": 17.3,
             "type": "Z",
-            "name": "- PE Center starejših Medvode",
+            "name": "DEOS Ljubljana - PE Center starejših Medvode",
             "capacity": 195,
             "freeSpots": 0,
             "registeredApplications": 2168,
             "activeApplications": 29
           },
           {
-            "id": "17/4",
+            "id": 17.4,
             "type": "Z",
-            "name": "- PE Center starejših Horjul",
+            "name": "DEOS Ljubljana - PE Center starejših Horjul",
             "capacity": 155,
             "freeSpots": 0,
             "registeredApplications": 1406,
             "activeApplications": 963
           },
           {
-            "id": "17/5",
+            "id": 17.5,
             "type": "Z",
-            "name": "- PE Center starejših Notranje Gorice",
+            "name": "DEOS Ljubljana - PE Center starejših Notranje Gorice",
             "capacity": 205,
             "freeSpots": 0,
             "registeredApplications": 2080,
             "activeApplications": 78
           },
           {
-            "id": "17/6",
+            "id": 17.6,
             "type": "Z",
-            "name": "- PE Center starejših Črnuče",
+            "name": "DEOS Ljubljana - PE Center starejših Črnuče",
             "capacity": 157,
             "freeSpots": 0,
             "registeredApplications": 1880,
@@ -774,24 +684,6 @@
             "activeApplications": 2372
           },
           {
-            "id": "20/1",
-            "type": "J",
-            "name": "- Enota Mengeš - sedež zavoda",
-            "capacity": 195,
-            "freeSpots": null,
-            "registeredApplications": null,
-            "activeApplications": null
-          },
-          {
-            "id": "20/2",
-            "type": "J",
-            "name": "- Enota Trzin",
-            "capacity": 57,
-            "freeSpots": null,
-            "registeredApplications": null,
-            "activeApplications": null
-          },
-          {
             "id": 21,
             "type": "Z",
             "name": "Mavida Ribnica d.o.o.",
@@ -801,27 +693,18 @@
             "activeApplications": 1115
           },
           {
-            "id": 22,
+            "id": 22.1,
             "type": "J",
-            "name": "Dom upokojencev \"Franca Salamona\" Trbovlje",
-            "capacity": 345,
-            "freeSpots": null,
-            "registeredApplications": null,
-            "activeApplications": null
-          },
-          {
-            "id": "22/1",
-            "type": "J",
-            "name": "- Enota Trbovlje",
+            "name": "Dom upokojencev \"Franca Salamona\" Trbovlje - Enota Trbovlje",
             "capacity": 190,
             "freeSpots": 0,
             "registeredApplications": 496,
             "activeApplications": 301
           },
           {
-            "id": "22/2",
+            "id": 22.2,
             "type": "J",
-            "name": "- Enota Prebold",
+            "name": "Dom upokojencev \"Franca Salamona\" Trbovlje - Enota Prebold",
             "capacity": 155,
             "freeSpots": 0,
             "registeredApplications": 762,
@@ -926,27 +809,18 @@
             "activeApplications": 14
           },
           {
-            "id": 4,
+            "id": 4.1,
             "type": "J",
-            "name": "Dom Danice Vogrinec Maribor",
-            "capacity": 809,
-            "freeSpots": null,
-            "registeredApplications": null,
-            "activeApplications": null
-          },
-          {
-            "id": "4/1",
-            "type": "J",
-            "name": "- Enota Pobrežje - sedež zavoda",
+            "name": "Dom Danice Vogrinec Maribor - Enota Pobrežje",
             "capacity": 609,
             "freeSpots": 0,
             "registeredApplications": 2738,
             "activeApplications": 9
           },
           {
-            "id": "4/2",
+            "id": 4.2,
             "type": "J",
-            "name": "- Enota Tabor",
+            "name": "Dom Danice Vogrinec Maribor - Enota Tabor",
             "capacity": 200,
             "freeSpots": 0,
             "registeredApplications": 156,
@@ -998,63 +872,18 @@
             "activeApplications": 181
           },
           {
-            "id": "9/1",
+            "id": 10.1,
             "type": "J",
-            "name": "- Enota Ptuj - sedež zavoda",
-            "capacity": 324,
-            "freeSpots": null,
-            "registeredApplications": null,
-            "activeApplications": null
-          },
-          {
-            "id": "9/2",
-            "type": "J",
-            "name": "- Enota Muretinci",
-            "capacity": 119,
-            "freeSpots": null,
-            "registeredApplications": null,
-            "activeApplications": null
-          },
-          {
-            "id": "9/3",
-            "type": "J",
-            "name": "- Enota Kidričevo",
-            "capacity": 69,
-            "freeSpots": null,
-            "registeredApplications": null,
-            "activeApplications": null
-          },
-          {
-            "id": "9/4",
-            "type": "J",
-            "name": "- Enota Juršinci",
-            "capacity": 151,
-            "freeSpots": null,
-            "registeredApplications": null,
-            "activeApplications": null
-          },
-          {
-            "id": 10,
-            "type": "J",
-            "name": "Dom dr. Jožeta Potrča Poljčane",
-            "capacity": 354,
-            "freeSpots": null,
-            "registeredApplications": null,
-            "activeApplications": null
-          },
-          {
-            "id": "10/1",
-            "type": "J",
-            "name": "- Enota Poljčane - sedež zavoda",
+            "name": "Dom dr. Jožeta Potrča Poljčane - Enota Poljčane",
             "capacity": 230,
             "freeSpots": 0,
             "registeredApplications": 674,
             "activeApplications": 166
           },
           {
-            "id": "10/2",
+            "id": 10.2,
             "type": "J",
-            "name": "- Enota Slovenska Bistrica",
+            "name": "Dom dr. Jožeta Potrča Poljčane - Enota Slovenska Bistrica",
             "capacity": 124,
             "freeSpots": 0,
             "registeredApplications": 554,
@@ -1141,24 +970,6 @@
             "activeApplications": 63
           },
           {
-            "id": "5/1",
-            "type": "J",
-            "name": "- Enota Ljutomer",
-            "capacity": 152,
-            "freeSpots": null,
-            "registeredApplications": null,
-            "activeApplications": null
-          },
-          {
-            "id": "5/2",
-            "type": "J",
-            "name": "- Enota Stročja vas",
-            "capacity": 24,
-            "freeSpots": null,
-            "registeredApplications": null,
-            "activeApplications": null
-          },
-          {
             "id": 6,
             "type": "J",
             "name": "Dom starejših Rakičan, Murska Sobot",
@@ -1166,33 +977,6 @@
             "freeSpots": 0,
             "registeredApplications": 520,
             "activeApplications": 445
-          },
-          {
-            "id": "6/1",
-            "type": "J",
-            "name": "- Enota Rakičan - sedež zavoda",
-            "capacity": 271,
-            "freeSpots": null,
-            "registeredApplications": null,
-            "activeApplications": null
-          },
-          {
-            "id": "6/2",
-            "type": "J",
-            "name": "- Enota Sv.Elizabeta, Rogašovci",
-            "capacity": 51,
-            "freeSpots": null,
-            "registeredApplications": null,
-            "activeApplications": null
-          },
-          {
-            "id": "6/3",
-            "type": "J",
-            "name": "- Enota Murska Sobota",
-            "capacity": 66,
-            "freeSpots": null,
-            "registeredApplications": null,
-            "activeApplications": null
           },
           {
             "id": 7,
@@ -1257,24 +1041,6 @@
             "activeApplications": 47
           },
           {
-            "id": "2/1",
-            "type": "J",
-            "name": "- Enota Nova Gorica - sedež zavoda",
-            "capacity": 201,
-            "freeSpots": null,
-            "registeredApplications": null,
-            "activeApplications": null
-          },
-          {
-            "id": "2/2",
-            "type": "J",
-            "name": "- Enota Podsabotin, Brda",
-            "capacity": 91,
-            "freeSpots": null,
-            "registeredApplications": null,
-            "activeApplications": null
-          },
-          {
             "id": 3,
             "type": "J",
             "name": "Dom upokojencev Gradišče",
@@ -1293,36 +1059,27 @@
             "activeApplications": 6
           },
           {
-            "id": 5,
+            "id": 5.1,
             "type": "J",
-            "name": "Dom upokojencev Podbrdo",
-            "capacity": 369,
-            "freeSpots": null,
-            "registeredApplications": null,
-            "activeApplications": null
-          },
-          {
-            "id": "5/1",
-            "type": "J",
-            "name": "- Enota Tolmin",
+            "name": "Dom upokojencev Podbrdo - Enota Tolmin",
             "capacity": 136,
             "freeSpots": 0,
             "registeredApplications": 155,
             "activeApplications": 134
           },
           {
-            "id": "5/2",
+            "id": 5.2,
             "type": "J",
-            "name": "- Enota Petrovo brdo",
+            "name": "Dom upokojencev Podbrdo - Enota Petrovo brdo",
             "capacity": 95,
             "freeSpots": 0,
             "registeredApplications": 99,
             "activeApplications": 74
           },
           {
-            "id": "5/3",
+            "id": 5.3,
             "type": "J",
-            "name": "- Enota Podbrdo - sedež zavoda",
+            "name": "Dom upokojencev Podbrdo - Enota Podbrdo",
             "capacity": 138,
             "freeSpots": 0,
             "registeredApplications": 292,
@@ -1400,27 +1157,18 @@
             "activeApplications": 1
           },
           {
-            "id": 5,
+            "id": 5.1,
             "type": "J",
-            "name": "Dom starejših občanov Trebnje",
-            "capacity": 214,
-            "freeSpots": null,
-            "registeredApplications": null,
-            "activeApplications": null
-          },
-          {
-            "id": "5/1",
-            "type": "J",
-            "name": "- Enota Trebnje - sedež zavoda",
+            "name": "Dom starejših občanov Trebnje - Enota Trebnje",
             "capacity": 178,
             "freeSpots": 0,
             "registeredApplications": 1323,
             "activeApplications": 40
           },
           {
-            "id": "5/2",
+            "id": 5.2,
             "type": "J",
-            "name": "- Enota Šmarješke Toplice",
+            "name": "Dom starejših občanov Trebnje - Enota Šmarješke Toplice",
             "capacity": 36,
             "freeSpots": 0,
             "registeredApplications": 0,
@@ -1444,27 +1192,18 @@
         "name": "RAVNE NA KOROŠKEM",
         "facilities": [
           {
-            "id": 1,
+            "id": 1.1,
             "type": "J",
-            "name": "Koroški dom starostnikov Dravograd",
-            "capacity": 355,
-            "freeSpots": null,
-            "registeredApplications": null,
-            "activeApplications": null
-          },
-          {
-            "id": "1/1",
-            "type": "J",
-            "name": "- Enota Črneče - sedež zavoda",
+            "name": "Koroški dom starostnikov Dravograd - Enota Črneče",
             "capacity": 263,
             "freeSpots": 0,
             "registeredApplications": 729,
             "activeApplications": 693
           },
           {
-            "id": "1/2",
+            "id": 1.2,
             "type": "J",
-            "name": "- Enota Slovenj Gradec",
+            "name": "Koroški dom starostnikov Dravograd - Enota Slovenj Gradec",
             "capacity": 92,
             "freeSpots": 0,
             "registeredApplications": 515,
@@ -1480,27 +1219,18 @@
             "activeApplications": 37
           },
           {
-            "id": 3,
+            "id": 3.1,
             "type": "Z",
-            "name": "DEOS Ljubljana",
-            "capacity": 359,
-            "freeSpots": null,
-            "registeredApplications": null,
-            "activeApplications": null
-          },
-          {
-            "id": "3/1",
-            "type": "Z",
-            "name": "- PE Center starejših Gornji grad",
+            "name": "DEOS Ljubljana - PE Center starejših Gornji grad",
             "capacity": 202,
             "freeSpots": 0,
             "registeredApplications": 836,
             "activeApplications": 9
           },
           {
-            "id": "3/2",
+            "id": 3.2,
             "type": "Z",
-            "name": "- PE Center za starejše Zimzelen",
+            "name": "DEOS Ljubljana - PE Center za starejše Zimzelen",
             "capacity": 157,
             "freeSpots": 0,
             "registeredApplications": 995,
