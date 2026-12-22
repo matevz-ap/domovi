@@ -1,8 +1,8 @@
 {
-  "extractedAt": "2026-12-21T00:00:00.000Z",
+  "extractedAt": "2026-12-22T00:00:00.000Z",
   "data": {
     "title": "PREGLED PROŠENJ IN PROSTIH MEST V DOMOVIH ZA STAREJŠE IN POSEBNIH SOCIALNO VARSTVENIH ZAVODIH",
-    "reportDate": "ponedeljek, 21. december 2026",
+    "reportDate": "torek, 22. december 2026",
     "legend": {
       "J": "javni zavod – dom za starejše",
       "Z": "zasebni dom za starejše s koncesijo",
@@ -18,7 +18,7 @@
             "name": "Dom ob Savinji, Celje",
             "capacity": 252,
             "freeSpots": 0,
-            "registeredApplications": 2058,
+            "registeredApplications": 2059,
             "activeApplications": 896
           },
           {
@@ -27,7 +27,7 @@
             "name": "Dom sveti Jožef, Celje",
             "capacity": 123,
             "freeSpots": 0,
-            "registeredApplications": 1347,
+            "registeredApplications": 1346,
             "activeApplications": 16
           },
           {
@@ -45,8 +45,8 @@
             "name": "\"Lambrechtov dom\" Slovenske Konjice",
             "capacity": 164,
             "freeSpots": 0,
-            "registeredApplications": 1112,
-            "activeApplications": 695
+            "registeredApplications": 1121,
+            "activeApplications": 703
           },
           {
             "id": 5,
@@ -54,7 +54,7 @@
             "name": "Dom starejših Šentjur",
             "capacity": 167,
             "freeSpots": 0,
-            "registeredApplications": 1170,
+            "registeredApplications": 1171,
             "activeApplications": 480
           },
           {
@@ -72,8 +72,8 @@
             "name": "Lipa Celje, Dom Štore",
             "capacity": 206,
             "freeSpots": 0,
-            "registeredApplications": 1080,
-            "activeApplications": 261
+            "registeredApplications": 1078,
+            "activeApplications": 259
           },
           {
             "id": 8,
@@ -81,8 +81,8 @@
             "name": "Dom upokojencev Polzela",
             "capacity": 224,
             "freeSpots": 0,
-            "registeredApplications": 1560,
-            "activeApplications": 157
+            "registeredApplications": 1556,
+            "activeApplications": 156
           },
           {
             "id": 9,
@@ -117,7 +117,7 @@
             "name": "Dom Nine Pokorn Grmovje, Žalec",
             "capacity": 255,
             "freeSpots": 0,
-            "registeredApplications": 181,
+            "registeredApplications": 179,
             "activeApplications": 43
           }
         ],
@@ -125,12 +125,12 @@
           "totalApplications": {
             "capacity": 2133,
             "freeSpots": 0,
-            "registered": 11282,
-            "active": 3338
+            "registered": 11284,
+            "active": 3343
           },
           "totalApplicants": {
-            "registered": 6353,
-            "active": 2534
+            "registered": 6351,
+            "active": 2536
           }
         }
       },
@@ -143,8 +143,8 @@
             "name": "DEOS Ljubljana, PE Center starejših Koper",
             "capacity": 214,
             "freeSpots": 0,
-            "registeredApplications": 1313,
-            "activeApplications": 412
+            "registeredApplications": 1319,
+            "activeApplications": 417
           },
           {
             "id": 2,
@@ -170,7 +170,7 @@
             "name": "Obalni dom upokojencev Koper",
             "capacity": 179,
             "freeSpots": 5,
-            "registeredApplications": 1460,
+            "registeredApplications": 1461,
             "activeApplications": 1445
           },
           {
@@ -179,8 +179,8 @@
             "name": "Center za starejše občane Lucija, Pira",
             "capacity": 164,
             "freeSpots": 0,
-            "registeredApplications": 972,
-            "activeApplications": 612
+            "registeredApplications": 976,
+            "activeApplications": 616
           },
           {
             "id": 6,
@@ -188,8 +188,8 @@
             "name": "Dom upokojencev Postojna",
             "capacity": 164,
             "freeSpots": 0,
-            "registeredApplications": 639,
-            "activeApplications": 353
+            "registeredApplications": 644,
+            "activeApplications": 356
           },
           {
             "id": 7,
@@ -206,7 +206,7 @@
             "name": "Dom upokojencev Sežana",
             "capacity": 196,
             "freeSpots": 0,
-            "registeredApplications": 693,
+            "registeredApplications": 694,
             "activeApplications": 634
           },
           {
@@ -224,7 +224,7 @@
             "name": "SeneCura d.o.o., Pivka",
             "capacity": 64,
             "freeSpots": 0,
-            "registeredApplications": 190,
+            "registeredApplications": 191,
             "activeApplications": 0
           },
           {
@@ -233,7 +233,7 @@
             "name": "Dom upokojencev Ptuj, Enota Olmo, Koper",
             "capacity": 150,
             "freeSpots": 0,
-            "registeredApplications": 905,
+            "registeredApplications": 906,
             "activeApplications": 732
           }
         ],
@@ -241,12 +241,12 @@
           "totalApplications": {
             "capacity": 1782,
             "freeSpots": 5,
-            "registered": 8116,
-            "active": 5544
+            "registered": 8135,
+            "active": 5556
           },
           "totalApplicants": {
-            "registered": 4553,
-            "active": 3489
+            "registered": 4561,
+            "active": 3496
           }
         }
       },
@@ -286,7 +286,7 @@
             "name": "Dom upokojencev dr. Franceta Bergelja Jesenice",
             "capacity": 200,
             "freeSpots": 0,
-            "registeredApplications": 879,
+            "registeredApplications": 880,
             "activeApplications": 286
           },
           {
@@ -295,7 +295,7 @@
             "name": "Dom upokojencev Kranj",
             "capacity": 214,
             "freeSpots": 0,
-            "registeredApplications": 2526,
+            "registeredApplications": 2525,
             "activeApplications": 366
           },
           {
@@ -304,7 +304,7 @@
             "name": "Dom starejših občanov Preddvor, Enota Preddvor",
             "capacity": 187,
             "freeSpots": 0,
-            "registeredApplications": 1486,
+            "registeredApplications": 1487,
             "activeApplications": 1231
           },
           {
@@ -313,8 +313,8 @@
             "name": "Dom dr. Janka Benedika Radovljica",
             "capacity": 273,
             "freeSpots": 0,
-            "registeredApplications": 1875,
-            "activeApplications": 780
+            "registeredApplications": 1883,
+            "activeApplications": 785
           },
           {
             "id": 7,
@@ -322,7 +322,7 @@
             "name": "Center slepih, slabovidnih in starejših Škofja Loka",
             "capacity": 220,
             "freeSpots": 0,
-            "registeredApplications": 1456,
+            "registeredApplications": 1457,
             "activeApplications": 575
           },
           {
@@ -331,7 +331,7 @@
             "name": "Dom Petra Uzarja Tržič",
             "capacity": 181,
             "freeSpots": 0,
-            "registeredApplications": 1809,
+            "registeredApplications": 1810,
             "activeApplications": 1065
           },
           {
@@ -357,12 +357,12 @@
           "totalApplications": {
             "capacity": 1848,
             "freeSpots": 0,
-            "registered": 13898,
-            "active": 7498
+            "registered": 13909,
+            "active": 7503
           },
           "totalApplicants": {
-            "registered": 7761,
-            "active": 4511
+            "registered": 7767,
+            "active": 4516
           }
         }
       },
@@ -411,7 +411,7 @@
             "name": "Trubarjev dom upokojencev Loka pri Zidanem mostu",
             "capacity": 221,
             "freeSpots": 0,
-            "registeredApplications": 849,
+            "registeredApplications": 850,
             "activeApplications": 818
           }
         ],
@@ -419,11 +419,11 @@
           "totalApplications": {
             "capacity": 991,
             "freeSpots": 0,
-            "registered": 2649,
+            "registered": 2650,
             "active": 2378
           },
           "totalApplicants": {
-            "registered": 1876,
+            "registered": 1877,
             "active": 1651
           }
         }
@@ -437,8 +437,8 @@
             "name": "Dom upokojencev Domžale",
             "capacity": 170,
             "freeSpots": 0,
-            "registeredApplications": 1661,
-            "activeApplications": 820
+            "registeredApplications": 1677,
+            "activeApplications": 836
           },
           {
             "id": 2,
@@ -456,7 +456,7 @@
             "capacity": 247,
             "freeSpots": 0,
             "registeredApplications": 1591,
-            "activeApplications": 1254
+            "activeApplications": 1253
           },
           {
             "id": 4,
@@ -491,7 +491,7 @@
             "name": "SVZ Vitadom - PE Dom za starejše Bor, Črni vrh na Idrijo",
             "capacity": 138,
             "freeSpots": 0,
-            "registeredApplications": 749,
+            "registeredApplications": 752,
             "activeApplications": 66
           },
           {
@@ -500,8 +500,8 @@
             "name": "SVZ Vitadom - PE DSO Škofljica",
             "capacity": 156,
             "freeSpots": 0,
-            "registeredApplications": 1053,
-            "activeApplications": 574
+            "registeredApplications": 1052,
+            "activeApplications": 573
           },
           {
             "id": 7,
@@ -509,7 +509,7 @@
             "name": "Dom starejših občanov Kamnik",
             "capacity": 191,
             "freeSpots": 0,
-            "registeredApplications": 1668,
+            "registeredApplications": 1671,
             "activeApplications": 13
           },
           {
@@ -527,8 +527,8 @@
             "name": "Dom \"Tisje\" Šmartno pri Litiji",
             "capacity": 249,
             "freeSpots": 0,
-            "registeredApplications": 1159,
-            "activeApplications": 1143
+            "registeredApplications": 1180,
+            "activeApplications": 1163
           },
           {
             "id": 10,
@@ -536,7 +536,7 @@
             "name": "Dom starejših občanov Ljubljana - Bežigrad",
             "capacity": 220,
             "freeSpots": 0,
-            "registeredApplications": 2755,
+            "registeredApplications": 2757,
             "activeApplications": 545
           },
           {
@@ -546,7 +546,7 @@
             "capacity": 477,
             "freeSpots": 0,
             "registeredApplications": 3402,
-            "activeApplications": 1418
+            "activeApplications": 1417
           },
           {
             "id": 12,
@@ -554,7 +554,7 @@
             "name": "Dom starejših občanov Fužine, Ljubljana",
             "capacity": 214,
             "freeSpots": 0,
-            "registeredApplications": 4768,
+            "registeredApplications": 4769,
             "activeApplications": 2006
           },
           {
@@ -563,8 +563,8 @@
             "name": "Dom starejših občanov Ljubljana Moste-Polje",
             "capacity": 212,
             "freeSpots": 0,
-            "registeredApplications": 2484,
-            "activeApplications": 1080
+            "registeredApplications": 2490,
+            "activeApplications": 1085
           },
           {
             "id": 14,
@@ -572,7 +572,7 @@
             "name": "Dom starejših občanov Ljubljana - Šiška",
             "capacity": 230,
             "freeSpots": 0,
-            "registeredApplications": 3023,
+            "registeredApplications": 3024,
             "activeApplications": 1086
           },
           {
@@ -590,7 +590,7 @@
             "name": "Dom starejših občanov Ljubljana Vič-Rudnik - Enota Kolezija",
             "capacity": 192,
             "freeSpots": 0,
-            "registeredApplications": 2231,
+            "registeredApplications": 2232,
             "activeApplications": 694
           },
           {
@@ -608,7 +608,7 @@
             "name": "DEOS Ljubljana - PE Center starejših Cerknica",
             "capacity": 157,
             "freeSpots": 0,
-            "registeredApplications": 833,
+            "registeredApplications": 832,
             "activeApplications": 5
           },
           {
@@ -617,7 +617,7 @@
             "name": "DEOS Ljubljana - PE Center starejših Trnovo, Ljubljana",
             "capacity": 157,
             "freeSpots": 0,
-            "registeredApplications": 2494,
+            "registeredApplications": 2493,
             "activeApplications": 447
           },
           {
@@ -626,7 +626,7 @@
             "name": "DEOS Ljubljana - PE Center starejših Medvode",
             "capacity": 195,
             "freeSpots": 0,
-            "registeredApplications": 2168,
+            "registeredApplications": 2169,
             "activeApplications": 29
           },
           {
@@ -635,8 +635,8 @@
             "name": "DEOS Ljubljana - PE Center starejših Horjul",
             "capacity": 155,
             "freeSpots": 0,
-            "registeredApplications": 1406,
-            "activeApplications": 963
+            "registeredApplications": 1404,
+            "activeApplications": 961
           },
           {
             "id": 17.5,
@@ -644,7 +644,7 @@
             "name": "DEOS Ljubljana - PE Center starejših Notranje Gorice",
             "capacity": 205,
             "freeSpots": 0,
-            "registeredApplications": 2080,
+            "registeredApplications": 2079,
             "activeApplications": 78
           },
           {
@@ -653,8 +653,8 @@
             "name": "DEOS Ljubljana - PE Center starejših Črnuče",
             "capacity": 157,
             "freeSpots": 0,
-            "registeredApplications": 1880,
-            "activeApplications": 522
+            "registeredApplications": 1881,
+            "activeApplications": 524
           },
           {
             "id": 18,
@@ -662,7 +662,7 @@
             "name": "Dom starejših Logatec",
             "capacity": 159,
             "freeSpots": 0,
-            "registeredApplications": 1493,
+            "registeredApplications": 1502,
             "activeApplications": 15
           },
           {
@@ -671,7 +671,7 @@
             "name": "Dom Marije in Marte Logatec",
             "capacity": 76,
             "freeSpots": 0,
-            "registeredApplications": 603,
+            "registeredApplications": 604,
             "activeApplications": 268
           },
           {
@@ -689,8 +689,8 @@
             "name": "Mavida Ribnica d.o.o.",
             "capacity": 154,
             "freeSpots": 0,
-            "registeredApplications": 1122,
-            "activeApplications": 1115
+            "registeredApplications": 1121,
+            "activeApplications": 1114
           },
           {
             "id": 22.1,
@@ -698,7 +698,7 @@
             "name": "Dom upokojencev \"Franca Salamona\" Trbovlje - Enota Trbovlje",
             "capacity": 190,
             "freeSpots": 0,
-            "registeredApplications": 496,
+            "registeredApplications": 499,
             "activeApplications": 301
           },
           {
@@ -716,8 +716,8 @@
             "name": "Dom upokojencev Vrhnika",
             "capacity": 242,
             "freeSpots": 0,
-            "registeredApplications": 1563,
-            "activeApplications": 835
+            "registeredApplications": 1560,
+            "activeApplications": 832
           },
           {
             "id": 24,
@@ -725,7 +725,7 @@
             "name": "Dom starejših občanov \"Polde Eberl-Jamski\" Izlake",
             "capacity": 186,
             "freeSpots": 0,
-            "registeredApplications": 991,
+            "registeredApplications": 992,
             "activeApplications": 23
           },
           {
@@ -734,7 +734,7 @@
             "name": "Delovnovarstveni zavod Prizma, Ponikve, Dobrepolje",
             "capacity": 144,
             "freeSpots": 0,
-            "registeredApplications": 169,
+            "registeredApplications": 168,
             "activeApplications": 145
           },
           {
@@ -752,7 +752,7 @@
             "name": "IMP, d.d., medgeneracijski center Bistrica, Domžale",
             "capacity": 100,
             "freeSpots": 0,
-            "registeredApplications": 1287,
+            "registeredApplications": 1288,
             "activeApplications": 1139
           },
           {
@@ -761,7 +761,7 @@
             "name": "SeneCura d.o.o., Komenda",
             "capacity": 68,
             "freeSpots": 0,
-            "registeredApplications": 716,
+            "registeredApplications": 717,
             "activeApplications": 0
           }
         ],
@@ -769,12 +769,12 @@
           "totalApplications": {
             "capacity": 6629,
             "freeSpots": 1,
-            "registered": 54860,
-            "active": 23304
+            "registered": 54921,
+            "active": 23338
           },
           "totalApplicants": {
-            "registered": 19870,
-            "active": 10384
+            "registered": 19883,
+            "active": 10390
           }
         }
       },
@@ -796,8 +796,8 @@
             "name": "Dom Lenart",
             "capacity": 235,
             "freeSpots": 0,
-            "registeredApplications": 1195,
-            "activeApplications": 321
+            "registeredApplications": 1196,
+            "activeApplications": 323
           },
           {
             "id": 3,
@@ -814,7 +814,7 @@
             "name": "Dom Danice Vogrinec Maribor - Enota Pobrežje",
             "capacity": 609,
             "freeSpots": 0,
-            "registeredApplications": 2738,
+            "registeredApplications": 2739,
             "activeApplications": 9
           },
           {
@@ -832,7 +832,7 @@
             "name": "Dom starejših občanov Tezno, Maribor",
             "capacity": 222,
             "freeSpots": 0,
-            "registeredApplications": 1465,
+            "registeredApplications": 1466,
             "activeApplications": 898
           },
           {
@@ -841,7 +841,7 @@
             "name": "SeneCura Maribor, Maribor",
             "capacity": 166,
             "freeSpots": 0,
-            "registeredApplications": 1148,
+            "registeredApplications": 1149,
             "activeApplications": 36
           },
           {
@@ -859,7 +859,7 @@
             "name": "Center za starejše občane Ormož",
             "capacity": 193,
             "freeSpots": 0,
-            "registeredApplications": 710,
+            "registeredApplications": 711,
             "activeApplications": 35
           },
           {
@@ -868,7 +868,7 @@
             "name": "Dom upokojencev Ptuj",
             "capacity": 663,
             "freeSpots": 0,
-            "registeredApplications": 1932,
+            "registeredApplications": 1926,
             "activeApplications": 181
           },
           {
@@ -886,7 +886,7 @@
             "name": "Dom dr. Jožeta Potrča Poljčane - Enota Slovenska Bistrica",
             "capacity": 124,
             "freeSpots": 0,
-            "registeredApplications": 554,
+            "registeredApplications": 561,
             "activeApplications": 195
           },
           {
@@ -895,7 +895,7 @@
             "name": "Zavod Hrastovec - Trate, Lenart",
             "capacity": 686,
             "freeSpots": 16,
-            "registeredApplications": 508,
+            "registeredApplications": 506,
             "activeApplications": 25
           },
           {
@@ -912,12 +912,12 @@
           "totalApplications": {
             "capacity": 3782,
             "freeSpots": 16,
-            "registered": 13310,
-            "active": 2465
+            "registered": 13314,
+            "active": 2467
           },
           "totalApplicants": {
-            "registered": 7409,
-            "active": 2166
+            "registered": 7410,
+            "active": 2169
           }
         }
       },
@@ -930,7 +930,7 @@
             "name": "Zavod sv.Cirila in Metoda, Beltinci",
             "capacity": 85,
             "freeSpots": 0,
-            "registeredApplications": 160,
+            "registeredApplications": 161,
             "activeApplications": 29
           },
           {
@@ -981,10 +981,10 @@
           {
             "id": 7,
             "type": "Z",
-            "name": "SenCura Dom starejših Radenci d..o.o.",
+            "name": "SenCura Dom starejših Radenci d.o.o.",
             "capacity": 178,
             "freeSpots": 0,
-            "registeredApplications": 393,
+            "registeredApplications": 394,
             "activeApplications": 21
           },
           {
@@ -993,7 +993,7 @@
             "name": "Zavod Karion, Dom Velika Polana",
             "capacity": 66,
             "freeSpots": 0,
-            "registeredApplications": 121,
+            "registeredApplications": 120,
             "activeApplications": 27
           },
           {
@@ -1010,11 +1010,11 @@
           "totalApplications": {
             "capacity": 1600,
             "freeSpots": 0,
-            "registered": 1897,
+            "registered": 1898,
             "active": 1110
           },
           "totalApplicants": {
-            "registered": 1538,
+            "registered": 1539,
             "active": 1030
           }
         }
@@ -1037,7 +1037,7 @@
             "name": "Dom upokojencev Nova Gorica",
             "capacity": 292,
             "freeSpots": 0,
-            "registeredApplications": 276,
+            "registeredApplications": 275,
             "activeApplications": 47
           },
           {
@@ -1108,11 +1108,11 @@
           "totalApplications": {
             "capacity": 1263,
             "freeSpots": 0,
-            "registered": 3555,
+            "registered": 3554,
             "active": 2061
           },
           "totalApplicants": {
-            "registered": 2273,
+            "registered": 2272,
             "active": 1463
           }
         }
@@ -1135,7 +1135,7 @@
             "name": "Dom počitka Metlika",
             "capacity": 172,
             "freeSpots": 0,
-            "registeredApplications": 606,
+            "registeredApplications": 605,
             "activeApplications": 3
           },
           {
@@ -1144,7 +1144,7 @@
             "name": "Dom starejših občanov Novo mesto",
             "capacity": 350,
             "freeSpots": 0,
-            "registeredApplications": 1433,
+            "registeredApplications": 1434,
             "activeApplications": 176
           },
           {
@@ -1162,7 +1162,7 @@
             "name": "Dom starejših občanov Trebnje - Enota Trebnje",
             "capacity": 178,
             "freeSpots": 0,
-            "registeredApplications": 1323,
+            "registeredApplications": 1326,
             "activeApplications": 40
           },
           {
@@ -1179,11 +1179,11 @@
           "totalApplications": {
             "capacity": 965,
             "freeSpots": 0,
-            "registered": 4057,
+            "registered": 4060,
             "active": 386
           },
           "totalApplicants": {
-            "registered": 2727,
+            "registered": 2730,
             "active": 380
           }
         }
@@ -1224,7 +1224,7 @@
             "name": "DEOS Ljubljana - PE Center starejših Gornji grad",
             "capacity": 202,
             "freeSpots": 0,
-            "registeredApplications": 836,
+            "registeredApplications": 839,
             "activeApplications": 9
           },
           {
@@ -1233,7 +1233,7 @@
             "name": "DEOS Ljubljana - PE Center za starejše Zimzelen",
             "capacity": 157,
             "freeSpots": 0,
-            "registeredApplications": 995,
+            "registeredApplications": 992,
             "activeApplications": 6
           },
           {
@@ -1242,7 +1242,7 @@
             "name": "Dom starejših na Fari, Prevalje",
             "capacity": 190,
             "freeSpots": 0,
-            "registeredApplications": 672,
+            "registeredApplications": 673,
             "activeApplications": 49
           },
           {
@@ -1268,11 +1268,11 @@
           "totalApplications": {
             "capacity": 1267,
             "freeSpots": 0,
-            "registered": 5094,
+            "registered": 5095,
             "active": 2485
           },
           "totalApplicants": {
-            "registered": 3314,
+            "registered": 3316,
             "active": 1971
           }
         }
@@ -1282,18 +1282,18 @@
       "allApplications": {
         "capacity": 22260,
         "freeSpots": 22,
-        "registered": 118718,
-        "active": 50569
+        "registered": 118820,
+        "active": 50627
       },
       "allApplicants": {
-        "registered": 44714,
-        "active": 23110
+        "registered": 44726,
+        "active": 23119
       }
     }
   },
   "_metadata": {
     "source": "https://servis.ssz-slo.si/porocilo.pdf",
-    "extractedAt": "2026-12-22T10:16:11.311Z",
+    "extractedAt": "2026-12-22T16:53:03.026Z",
     "script": "extract-pdf-data.js"
   }
 }
