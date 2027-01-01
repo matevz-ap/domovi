@@ -1533,5 +1533,10 @@
     "date": "2026-12-31",
     "freeSpots": 22,
     "activeApplications": 51034
+  },
+  {
+    "date": "2027-01-01",
+    "freeSpots": 22,
+    "activeApplications": 51034
   }
 ]
